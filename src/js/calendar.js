@@ -25,27 +25,29 @@ function projectLanes(P) {
   });
 }
 
-const LANES_LEFT = 46,
-  LANE_GAP = 3,
-  LANES_ROOM = 184;
+const LANES_LEFT = 2 * SQUARE,
+  LANES_ROOM = 9 * SQUARE;
+
+const barPlace = ([a, b]) => `top:${(a / 12) * 100}%;height:calc(${((b - a + 1) / 12) * 100}% - 1px)`;
 
 function narrowBars(P) {
   const lane = projectLanes(P),
     n = Math.max(0, ...lane) + 1,
-    W = Math.min(20, LANES_ROOM / n - LANE_GAP);
-  $('time').style.setProperty('--year', Math.max(112, LANES_LEFT + n * (W + LANE_GAP) + 8) + 'px');
-  return P.map((p, i) => {
-    const [a, b] = clipToYear(p);
-    return `<button class="vb ${projectDone(p) ? 'fin' : ''}" data-a="see" data-v="${p.id}" data-bar="${p.id}" style="${colorVar(p)};left:${LANES_LEFT + lane[i] * (W + LANE_GAP)}px;width:${W}px;top:${(a / 12) * 100}%;height:calc(${((b - a + 1) / 12) * 100}% - 6px)" title="${escapeHtml(p.t)}" aria-label="${escapeHtml(p.t)}">${W < 17 ? '' : escapeHtml(p.t)}</button>`;
-  }).join('');
+    W = Math.min(SQUARE, LANES_ROOM / n);
+  yearWidth = Math.max(6 * SQUARE, LANES_LEFT + Math.ceil((n * W) / SQUARE + 1) * SQUARE);
+  return P.map(
+    (p, i) =>
+      `<button class="vb ${projectDone(p) ? 'fin' : ''}" data-a="see" data-v="${p.id}" data-bar="${p.id}" style="${colorVar(p)};left:${LANES_LEFT + lane[i] * W}px;width:${W - 1}px;${barPlace(clipToYear(p))}" title="${escapeHtml(p.t)}" aria-label="${escapeHtml(p.t)}">${W < 18 ? '' : escapeHtml(p.t)}</button>`,
+  ).join('');
 }
 
 function wideBars(P) {
-  const W = Math.min(64, (innerWidth - 110) / (P.length || 1) - 6);
-  return P.map((p, i) => {
-    const [a, b] = clipToYear(p);
-    return `<div class="vb ${projectDone(p) ? 'fin' : ''}" style="${colorVar(p)};left:${58 + i * (W + 6)}px;width:${W}px;top:${(a / 12) * 100}%;height:calc(${((b - a + 1) / 12) * 100}% - 6px)" title="${escapeHtml(p.t)}">${escapeHtml(p.t)}</div>`;
-  }).join('');
+  const room = (innerWidth - 100) / (P.length || 1),
+    W = Math.min(4 * SQUARE, inSquares(room) || room);
+  return P.map(
+    (p, i) =>
+      `<div class="vb ${projectDone(p) ? 'fin' : ''}" style="${colorVar(p)};left:${3 * SQUARE + i * W}px;width:${W - 1}px;${barPlace(clipToYear(p))}" title="${escapeHtml(p.t)}">${escapeHtml(p.t)}</div>`,
+  ).join('');
 }
 
 function yearStrip(big) {
@@ -71,9 +73,11 @@ const monthHeading = () => {
 const columnHeader = (v, t, x = '') =>
   `<div class="hd hh"><button data-a="up" data-v="${v}"><span class="b"><span class="bk">‹ </span>${t}</span></button>${x}</div>`;
 
-function hourStrip(k, H) {
-  const u = H / 24,
-    Y = h => (((h - 5 + 24) % 24) + 0.5) * u;
+// One square for each hour, from five in the morning
+function hourStrip(k) {
+  const u = SQUARE,
+    H = 24 * u,
+    Y = h => ((h - 5 + 24) % 24) * u;
   let last = -99;
   const E = state.T.filter(t => t.s[k] != null && t.hr?.[k])
     .map(t => ({
@@ -89,10 +93,10 @@ function hourStrip(k, H) {
     },
     (_, i) => {
       const n = (i + 5) % 24;
-      return `<div class="tc" style="top:${(i + 0.5) * u}px">${n % 3 ? '<i></i>' : `<span class="b">${n}</span>`}</div>`;
+      return `<div class="tc" style="top:${i * u}px">${n % 3 ? '<i></i>' : `<span class="b">${n}</span>`}</div>`;
     },
   ).join('')}${E.map((e, i) => {
-    const L = Math.max(e.y, last + 21);
+    const L = Math.max(e.y, last + SQUARE);
     last = L;
     const lap = E.slice(0, i).filter(o => o.y + o.d * u > e.y).length;
     return `<div class="ev" style="${colorVar(projectById(e.t.r))};top:${e.y}px;height:${Math.min(e.d * u, H - e.y)}px;margin-left:${(lap % 2) * 6}px" data-ev="${e.t.id}" title="${tr('dragMove')}"><i data-rz="1" title="${tr('dragSize')}"></i></div><div class="tk el hh ${e.t.s[k] === 2 ? 'dn' : ''}" style="${colorVar(projectById(e.t.r))};top:${L}px" data-ev="${e.t.id}">${taskRow(e.t, k)}</div>`;
@@ -125,12 +129,18 @@ function renderCalendar() {
   if (D0 === 0) {
     const P = projectsThisYear(),
       n = P.length,
-      Y0 = yearStart();
+      Y0 = yearStart(),
+      // Squares for each project, with one of them as the space between two
+      band = Math.max(
+        2,
+        Math.min(5, Math.floor((document.querySelector('main').clientHeight / SQUARE - 10) / (n || 1))),
+      ),
+      gap = band > 3 ? SQUARE : 1;
     $('year').innerHTML =
       `<div class="yr1"><h1 class="yh b">${yearNav()}</h1><span class="b">${escapeHtml(settings.name)}</span></div>` +
       (ph
         ? yearStrip(1)
-        : `<div class="yg" id="yg" data-sc="y" style="grid-template-rows:100px repeat(${Math.max(1, n)},minmax(34px,${n > 5 ? 56 : 80}px)) minmax(20px,1fr);row-gap:${n > 5 ? 8 : 20}px">${tr(
+        : `<div class="yg" id="yg" data-sc="y" style="grid-template-rows:${5 * SQUARE - gap}px repeat(${Math.max(1, n)},${band * SQUARE - gap}px) minmax(0,1fr);row-gap:${gap}px">${tr(
             'months',
           )
             .map(
@@ -188,7 +198,12 @@ function renderCalendar() {
       byProject,
     ),
     left = state.T.filter(t => taskInWeek(t, w) && t.st < 2 && !t.ev).length,
-    ask = state.N.filter(n => n.k === 'maybe' && n.rw === w && n.ok == null);
+    ask = state.N.filter(n => n.k === 'maybe' && n.rw === w && n.ok == null),
+    // What each day holds, so that the seven share the height of the window
+    needs = [0, 1, 2, 3, 4, 5, 6].map(
+      d => dayTasks(w + '-' + d).length + ((state.J[w + '-' + d] || '').trim() ? 1 : 0),
+    ),
+    dayRows = rowsOfDay(ask.length + (free.length ? free.length + 1 : 0), needs);
   renderingColumn = 'week';
   $('week').innerHTML =
     D0 < 2 || D0 > 3
@@ -202,7 +217,7 @@ function renderCalendar() {
               : '') +
             addButton('w:' + w, tr('addWeek')),
         ) +
-        `<div class="sc" data-sc="w${w}"><div class="tray" data-drop="w:${w}" style="padding:0">${free.map(t => taskLine(t)).join('')}${adderHtml('w:' + w)}</div>${ask.map(n => `<div class="ask"><span class="b">${escapeHtml(n.t)}${arrowOf(n)}${tr('cameTrue')}</span><button class="b" data-a="ok" data-v="${n.id}" data-d="1">${tr('yes')}</button><button class="b" data-a="ok" data-v="${n.id}" data-d="0">${tr('no')}</button></div>`).join('')}${[
+        `<div class="sc" data-sc="w${w}" style="--rows:${dayRows}"><div class="tray" data-drop="w:${w}">${free.map(t => taskLine(t)).join('')}${adderHtml('w:' + w)}</div>${ask.map(n => `<div class="ask"><span class="b">${escapeHtml(n.t)}${arrowOf(n)}${tr('cameTrue')}</span><button class="b" data-a="ok" data-v="${n.id}" data-d="1">${tr('yes')}</button><button class="b" data-a="ok" data-v="${n.id}" data-d="0">${tr('no')}</button></div>`).join('')}${[
           ...tr('dayInitials'),
         ]
           .map((l, d) => {
@@ -224,8 +239,8 @@ function renderCalendar() {
             addButton('d:' + k, tr('addDay')) +
               `<button class="ib" data-a="sheet" aria-label="${tr('openSheet')}" title="${tr('openSheet')}">${ICONS.open}</button>`,
           ) +
-          `<div class="sc" data-sc="d${k}"><div data-drop="d:${k}" style="border-top:1px solid var(--line);padding:9px 0 6px;min-height:20px">${untimedTasks(k)}</div>${hourStrip(k, 320)}<div style="height:14px;flex:none"></div>${logBox(k)}${ink[k]?.length ? `<button class="th" data-a="sheet" aria-label="${tr('openDrawing')}"><svg viewBox="${pageViewBox(k, 1)}"><rect ${pageRect(k)} fill="none" stroke="var(--line)" vector-effect="non-scaling-stroke"/>${strokesSvg(k)}</svg></button>` : ''}</div>`
-        : `<div class="full"><div class="fl" data-sc="f${k}"><button class="mut b" data-a="up" data-v="3">‹ ${tr('week', { n: weekNumber(w) })}</button><div class="hh" style="display:flex;align-items:center;gap:6px"><h1 class="b">${name}</h1>${addButton('d:' + k, tr('addDay'))}</div><div data-drop="d:${k}" style="min-height:20px">${untimedTasks(k)}</div>${hourStrip(k, Math.max(380, Math.min(600, innerHeight - 270)))}</div><div class="fr"><div class="tl">${tr(
+          `<div class="sc" data-sc="d${k}"><div class="un" data-drop="d:${k}">${untimedTasks(k)}</div>${hourStrip(k)}${logBox(k)}${ink[k]?.length ? `<button class="th" data-a="sheet" aria-label="${tr('openDrawing')}"><svg viewBox="${pageViewBox(k, 1)}"><rect ${pageRect(k)} fill="none" stroke="var(--line)" vector-effect="non-scaling-stroke"/>${strokesSvg(k)}</svg></button>` : ''}</div>`
+        : `<div class="full"><div class="fl" data-sc="f${k}"><button class="mut b" data-a="up" data-v="3">‹ ${tr('week', { n: weekNumber(w) })}</button><div class="hh fh"><h1 class="b">${name}</h1>${addButton('d:' + k, tr('addDay'))}</div><div class="un" data-drop="d:${k}">${untimedTasks(k)}</div>${hourStrip(k)}</div><div class="fr"><div class="tl">${tr(
             'pens',
           )
             .map(
@@ -235,4 +250,5 @@ function renderCalendar() {
             .join(
               '',
             )}<button class="ib" data-a="inkback" aria-label="${tr('undoStroke')}" title="${tr('undoStroke')}">${ICONS.undo}</button><small class="b" id="tip" aria-live="polite">${tip}</small></div>${logBox(k, Math.min(8, Math.max(2, (state.J[k] || '').split('\n').length + 1)))}<svg id="sheet" viewBox="${pageViewBox(k, 1)}" preserveAspectRatio="xMinYMin meet" role="img" aria-label="${tr('drawArea')}"><rect ${pageRect(k)} fill="transparent" stroke="var(--mut)" vector-effect="non-scaling-stroke"/><g id="ig">${strokesSvg(k)}</g><path id="lv" d="M0 0" fill="${INK_COLORS[penTool] || 'transparent'}"/></svg></div></div>`;
+  fitCalendar();
 }

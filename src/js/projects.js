@@ -85,6 +85,7 @@ function renderProjects() {
         },
       ).join('')}</div>`;
   });
+  fitProjects();
 }
 
 function renderDialog() {

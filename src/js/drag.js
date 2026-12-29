@@ -1,6 +1,6 @@
 const hourAt = (el, y) => {
   const r = el.getBoundingClientRect(),
-    h = Math.round((((y - r.top) / r.height) * 24 + 4.5) * 2) / 2;
+    h = Math.floor((((y - r.top) / r.height) * 24 + 5) * 2) / 2;
   return Math.max(5, Math.min(28.5, h)) % 24;
 };
 

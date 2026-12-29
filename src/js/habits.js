@@ -93,4 +93,5 @@ function renderHabits() {
       }<button class="hq" id="hq-${h.id}" data-a="habitMark" data-v="${h.id}" data-k="${today}" aria-label="${habitLabel(h, t)}">${statusIcon(habitDone(h, today) ? 2 : 0)}${h.k === 'amount' && h.d[today] && !habitDone(h, today) ? `<b>${h.d[today]}</b>` : ''}</button></div>${editingHabit === h.id ? habitEditor(h) : ''}`;
   $('hab').innerHTML =
     `<div class="hh1 ${year ? 'y' : ''}"><h1 class="yh b">${year ? yearNav() : monthName(state.month)}</h1>${strip}${year ? '' : numbers}</div><div class="sc" data-sc="hab">${state.H.map(row).join('')}<label class="ha"><span class="b">${ICONS.plus}</span><input class="li" id="hnew" maxlength="80" placeholder="${tr('newHabit')}" aria-label="${tr('newHabit')}" autocomplete="off"></label></div>`;
+  fitHabits();
 }

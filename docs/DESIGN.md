@@ -4,7 +4,7 @@ The reference is a Japanese paper planner: quiet, precise, one ink, plenty of pa
 
 - **Type:** Zen Kaku Gothic New. Body 16 px on a 20 px line, which matches the 20 px paper grid.
 - **Shape:** square corners and 1 px rules. No shadows, gradients or cards inside cards.
-- **Paper:** dots by default. Text sits on a paper-coloured backing so that dots never touch letters.
+- **Paper:** dots by default. They sit where rows meet, so they never touch letters. See [the square](#the-square).
 - **Colour:** each project keeps one of six palette colours. Nothing else uses them, except the pens, the
   current day and warnings.
 - **In the list of projects, what is left to do is bold.** Done items are regular and muted.
@@ -29,3 +29,10 @@ The reference is a Japanese paper planner: quiet, precise, one ink, plenty of pa
 | Column | Habits, year | A week; full height means the target was met |
 
 A click on a day symbol goes ○, ⊗, ⊙, ○. This order is deliberate.
+
+## The square
+
+Every row is a whole number of 20 px squares: 1 for a day of the month, a task or an hour, 2 for the number of a day,
+3 for a heading or a card. Draw lines between rows with `box-shadow: inset`, which takes no space, and never with a
+border. Text sits between the lines of the paper, so it needs no background. Widths of columns come from `paper.js`.
+Exceptions: the months of the year and the days of Habits may use half squares, and the map moves freely.

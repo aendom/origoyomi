@@ -1,6 +1,5 @@
 #proj {
   display: grid;
-  grid-template-columns: 1.1fr 1fr 1fr 1fr;
   grid-template-rows: minmax(0, 1fr);
   padding: 0 40px;
 }
@@ -24,8 +23,8 @@
   padding-inline-end: 6px;
 }
 .pj {
-  border-top: 1px solid var(--line);
-  padding: 4px 0;
+  box-shadow: inset 0 1px var(--line);
+  padding-bottom: 20px;
   flex: none;
 }
 .pj.off {
@@ -34,12 +33,13 @@
 .ph {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
 }
 .ph .fq {
   flex: none;
   width: 16px;
   height: 16px;
+  margin-inline: 2px;
   background: var(--c);
 }
 .ph .fq:hover {
@@ -51,18 +51,17 @@
   flex: 1;
   font-weight: 700;
   font-size: 18px;
-  min-height: 36px;
+  min-height: 40px;
   overflow-wrap: anywhere;
 }
 .ph .nm span {
-  background: var(--bg);
   padding-inline-end: 6px;
 }
 .sp {
   position: relative;
-  height: 12px;
-  border-bottom: 1px solid var(--line);
-  margin: 2px 0 10px;
+  height: 20px;
+  box-shadow: inset 0 -1px var(--line);
+  margin-bottom: 20px;
 }
 .sp i {
   position: absolute;
@@ -73,12 +72,11 @@
 .yr {
   display: grid;
   grid-template-columns: repeat(12, 1fr);
-  margin: 4px 0 10px;
-  gap: 1px;
-  background: var(--bg);
+  margin-bottom: 20px;
+  gap: 0 1px;
 }
 .yr button {
-  height: 26px;
+  height: 20px;
   text-align: center;
   font-size: 14px;
   color: var(--mut);
@@ -89,9 +87,9 @@
 }
 .gl {
   display: flex;
-  gap: 12px;
+  gap: 10px;
   align-items: center;
-  min-height: 30px;
+  min-height: 20px;
 }
 .gl > i {
   flex: none;
@@ -104,14 +102,10 @@
 .gl > span {
   flex: 1;
 }
-.gl > span span {
-  background: var(--bg);
-}
 .gl .gw {
   flex: none;
   width: auto;
   color: var(--mut);
-  background: var(--bg);
 }
 .gl .gw:hover {
   color: var(--ink);
@@ -123,24 +117,28 @@
   background: var(--bg);
 }
 .gl .ib {
-  width: 22px;
-  height: 22px;
+  width: 20px;
+  height: 20px;
 }
 .li {
   border-bottom: 1px solid var(--ink);
   background: var(--bg);
-  height: 26px;
-  margin-bottom: 8px;
+  height: 20px;
+}
+.ph .nm.li {
+  height: 40px;
 }
 .cs {
   display: flex;
   gap: 10px;
   align-items: center;
-  padding: 8px 0 8px 5px;
+  height: 40px;
+  margin-top: 20px;
+  padding-inline-start: 5px;
 }
 .cs button {
-  width: 22px;
-  height: 22px;
+  width: 20px;
+  height: 20px;
   background: var(--c);
 }
 .cs [aria-pressed='true'] {
@@ -157,11 +155,15 @@
   background: var(--bg);
   border: 1px solid var(--line);
   border-top: 4px solid var(--c, var(--mut));
-  padding: 8px 12px 9px;
-  margin-bottom: 10px;
+  padding: 6px 12px 9px;
+  margin-bottom: 20px;
   display: flex;
   gap: 8px;
   cursor: pointer;
+}
+#proj .sc > .ad {
+  flex: none;
+  margin-bottom: 20px;
 }
 .cd .tx {
   flex: 1;
@@ -170,11 +172,11 @@
 .cd .tx small {
   display: block;
   font-weight: 400;
-  margin-top: 3px;
 }
 .cd.dn {
   border-top-width: 1px;
   border-top-color: var(--line);
+  padding-top: 9px;
 }
 .cd.dn .tx {
   color: var(--mut);
@@ -459,8 +461,12 @@ dialog input {
   #proj {
     padding-inline: 20px;
     overflow-y: auto;
-    grid-template-columns: repeat(3, 1fr);
-    grid-template-rows: auto minmax(420px, 1fr);
+    background-image: var(--pp);
+    background-color: var(--bg);
+    background-size: 20px 20px;
+    background-position: var(--po) var(--po);
+    background-attachment: local;
+    grid-template-rows: fit-content(var(--list, 400px)) minmax(420px, 1fr);
   }
   #proj > :first-child {
     grid-column: 1/-1;
@@ -496,7 +502,7 @@ dialog input {
   align-items: center;
   gap: 8px;
   padding-inline-start: 24px;
-  min-height: 28px;
+  min-height: 20px;
 }
 .pk .tx {
   flex: 1;
@@ -506,8 +512,8 @@ dialog input {
   text-decoration: underline;
 }
 .pk .ib {
-  width: 24px;
-  height: 24px;
+  width: 20px;
+  height: 20px;
   color: var(--mut);
 }
 .pk .ib:hover {
@@ -529,6 +535,10 @@ dialog input {
   cursor: grab;
 }
 @media (hover: none) {
+  .pk,
+  .gl {
+    min-height: 40px;
+  }
   .pk .ib,
   .gl .ib {
     width: 36px;
@@ -574,9 +584,9 @@ dialog input {
 }
 .gb {
   flex: none;
-  width: 24px;
-  height: 24px;
-  margin-inline: -5px -3px;
+  width: 20px;
+  height: 20px;
+  margin-inline: 0 -5px;
   display: grid;
   place-items: center;
 }
@@ -634,14 +644,9 @@ dialog input {
 .pk.lo {
   padding-inline-start: 0;
 }
-.pk.lo .ks {
-  margin-inline-start: -3px;
-}
 .pk:not(.lo) + .pk.lo,
 .gl + .pk.lo {
-  margin-top: 8px;
-  border-top: 1px solid color-mix(in srgb, var(--line) 45%, transparent);
-  padding-top: 6px;
+  margin-top: 20px;
 }
 .gl input[type='number'] {
   flex: none;
@@ -654,10 +659,6 @@ dialog input {
 .gl select {
   flex: none;
   width: 44px;
-}
-.gl + .pk.lo,
-.pk:not(.lo) + .pk.lo {
-  min-height: 35px;
 }
 .first {
   grid-row: 2;
@@ -712,5 +713,6 @@ dialog input {
   width: 32px;
 }
 .ask button {
+  flex: none;
   white-space: nowrap;
 }

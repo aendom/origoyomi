@@ -8,6 +8,9 @@ What has been decided and why. What comes next is in [ROADMAP.md](ROADMAP.md).
 - **A colour never appears without its name nearby.** In the narrow year the name goes inside the bar, as in the full
   year. A separate legend and the name on every task were designed and refused: one sends the eyes away, the other
   repeats itself.
+- **One square for everything.** Rows, columns and paper share a 20 px square, as in a Hobonichi. A 24 px square was
+  designed and refused because the month no longer fits a screen, and so was paper only behind notes and drawings
+  because the planner stops feeling like a notebook.
 - **One general kanban.** Each card carries its project's colour.
 - **Tasks can wait inside a project.** They reach the kanban only when sent there.
 - **Status by shape, not colour.** Colour already identifies the project.

@@ -452,6 +452,34 @@ def test_project_names_beside_the_month(browser):
     assert state(p)["tab"] == "proj"
 
 
+def test_everything_sits_on_the_paper(browser):
+    """Each row starts on a line of the paper and is a whole number of squares high."""
+    rows = {
+        "time": ".md, .wm, .dy, .tray .tk, .dy .tk, .un .tk, .mn, .dn7, .h24, .el, .ev, .st12 > button, .ask, .bn",
+        "proj": ".pj, .gl, .pk, .sp, .cd, .ph",
+        "hab": ".hr, .hl, .hh1",
+    }
+    find = """s => { const top = document.querySelector('#app').getBoundingClientRect().top;
+        return [...document.querySelectorAll(s)].filter(e => e.offsetParent).filter(e => {
+          const area = e.closest('.sc'), r = e.getBoundingClientRect(),
+            off = v => Math.abs(v / 20 - Math.round(v / 20)) > 0.06;
+          return off(r.top - top + (area ? area.scrollTop : 0)) || off(r.height);
+        }).map(e => e.className + ': ' + e.textContent.slice(0, 20)) }"""
+    for width, height in ((1360, 860), (1920, 1080), (800, 1000), (390, 800)):
+        p = open_page(browser)
+        p.set_viewport_size({"width": width, "height": height})
+        p.click("#now button >> nth=0")
+        for selector in (None, "#year [data-a=month] >> nth=2", '.wb:has-text("W12")', ".dn7 >> nth=1"):
+            if selector:
+                p.click(selector)
+            p.wait_for_timeout(400)
+            assert p.evaluate(find, rows["time"]) == [], (width, selector)
+        for tab in ("proj", "hab"):
+            p.click(f"#tab-{tab}")
+            p.wait_for_timeout(200)
+            assert p.evaluate(find, rows[tab]) == [], (width, tab)
+
+
 def test_calendar_file(browser):
     p = open_page(browser)
     p.click("#gear")

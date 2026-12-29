@@ -119,6 +119,9 @@ function applyLook() {
     s.setProperty('--' + n, c[i]),
   );
   s.setProperty('--pp', paperImage(settings.paper, c[4]));
+  // Dots sit where the lines would cross; squares and lines already divide the days of a month
+  s.setProperty('--po', settings.paper === 'dots' ? SQUARE / -2 + 'px' : '0px');
+  s.setProperty('--sep', ['dots', 'blank'].includes(settings.paper) ? '45%' : '0%');
   s.colorScheme = isDark() ? 'dark' : 'light';
   try {
     localStorage.agendaLook = JSON.stringify(settings);

@@ -73,6 +73,8 @@ const ro = new ResizeObserver(() => {
 
 ro.observe(mapCanvas);
 
+new ResizeObserver(fitPaper).observe(document.querySelector('main'));
+
 let lastSize = innerWidth + 'x' + innerHeight;
 
 addEventListener('resize', () => {

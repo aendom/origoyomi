@@ -28,9 +28,6 @@ body {
   display: flex;
   flex-direction: column;
   background-color: var(--bg);
-  background-image: var(--pp);
-  background-size: 20px 20px;
-  background-position: 0 11px;
   color: var(--ink);
   font:
     16px/20px 'Zen Kaku Gothic New',
@@ -169,6 +166,24 @@ main {
 main > section {
   flex: 1;
 }
+/* The paper. It moves with whatever scrolls, and every row is one square high: see paper.js */
+#app,
+.sc,
+.fl {
+  background-image: var(--pp);
+  background-size: 20px 20px;
+  background-position: var(--po) var(--po);
+}
+.sc,
+.fl {
+  background-color: var(--bg);
+  background-attachment: local;
+}
+#time .b,
+#proj .b,
+#hab .b {
+  background: none;
+}
 .sc {
   flex: 1;
   min-height: 0;
@@ -180,7 +195,6 @@ main > section {
 .yn {
   display: inline-flex;
   align-items: center;
-  background: var(--bg);
   white-space: nowrap;
 }
 .yn button {
@@ -211,15 +225,8 @@ header {
 #time {
   display: grid;
   grid-template-rows: minmax(0, 1fr);
-  grid-template-columns: var(--year, 112px) 1fr 0fr 0fr;
   padding: 0 40px;
   transition: grid-template-columns 0.3s;
-}
-#time.d2 {
-  grid-template-columns: var(--year, 112px) 1fr 1.15fr 0fr;
-}
-#time.d3 {
-  grid-template-columns: var(--year, 112px) 1fr 1.15fr 1.25fr;
 }
 #time.d0,
 #time.d4 {
@@ -236,7 +243,7 @@ header {
 }
 .col + .col:not(:empty) {
   border-inline-start: 1px solid var(--ink);
-  padding-inline: 20px;
+  padding-inline: 19px 20px;
 }
 #time.d3 #day {
   padding-inline-end: 0;
@@ -278,13 +285,14 @@ header {
   overflow-y: auto;
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  margin-bottom: 30px;
+  width: var(--months, 100%);
+  margin-bottom: 20px;
   position: relative;
 }
 .ym {
   grid-row: 1/-1;
   border-inline-start: 1px solid var(--line);
-  padding: 10px;
+  padding: 0 9px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -298,7 +306,6 @@ header {
   margin-left: -6px;
 }
 .ym span {
-  margin-top: 10px;
   padding: 0 6px;
   margin-left: -6px;
 }
@@ -313,10 +320,10 @@ header {
 }
 .bn > button:first-child {
   flex: 1;
-  padding: min(10px, 1vh) 14px;
+  padding: 0 14px;
   font-weight: 700;
   font-size: 20px;
-  line-height: 26px;
+  line-height: 40px;
   white-space: nowrap;
   overflow: hidden;
   display: flex;
@@ -354,12 +361,11 @@ header {
   background: color-mix(in srgb, var(--on) 45%, transparent);
 }
 .st12 {
-  flex: 1;
-  min-height: 0;
+  flex: none;
+  height: calc(var(--month) * 12);
   position: relative;
   display: flex;
   flex-direction: column;
-  margin-bottom: 20px;
 }
 .st12 > button {
   flex: 1;
@@ -367,8 +373,8 @@ header {
   align-items: flex-start;
 }
 .st12 > button span {
-  padding: 0 5px;
-  margin-left: -5px;
+  padding: 0 3px;
+  margin-left: -3px;
 }
 .st12 > button:hover span {
   text-decoration: underline;
@@ -407,35 +413,17 @@ button.vb {
 #time .faint {
   opacity: 0.25;
 }
-.wk {
-  border-top: 1px solid var(--line);
-  padding: 9px 0 10px;
-  cursor: pointer;
-  flex: 1 0 auto;
-}
-.wh {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 10px;
-  width: 100%;
-}
-.wh b {
-  padding: 0 5px;
-  margin-left: -5px;
-}
-.wk:hover .wh b {
-  text-decoration: underline;
-}
 .tray {
   flex: none;
-  padding-bottom: 10px;
+  margin-bottom: 20px;
+}
+.tray:empty {
+  margin: 0;
 }
 .tk {
   display: flex;
-  gap: 10px;
   align-items: flex-start;
-  margin-bottom: 8px;
+  min-height: 20px;
   position: relative;
 }
 .tk > i,
@@ -443,11 +431,11 @@ button.vb {
   flex: none;
   width: 10px;
   height: 10px;
-  margin: 5px 0;
+  margin: 5px;
   background: var(--c, var(--mut));
 }
 .tk .tx {
-  background: var(--bg);
+  padding-inline-start: 5px;
   overflow-wrap: anywhere;
 }
 .tk .tx:hover {
@@ -461,18 +449,20 @@ button.vb {
   width: 20px;
   height: 20px;
   color: var(--c, var(--ink));
-  background: var(--bg);
 }
 .tk .cr svg {
   display: block;
   width: 20px;
   height: 20px;
-  stroke-width: 1.8;
+  padding: 1.5px;
+  stroke-width: 1.9;
 }
 .tk .ib {
+  position: absolute;
+  right: 0;
   width: 20px;
   height: 20px;
-  margin-inline-start: auto;
+  background: var(--bg);
 }
 .go {
   color: var(--c);
@@ -482,31 +472,30 @@ button.vb {
   transform: rotate(45deg);
   width: 9px;
   height: 9px;
-  margin: 5px 1px;
+  margin: 5.5px;
 }
 .dy {
-  flex: 1 0 auto;
-  min-height: 62px;
-  border-top: 1px solid var(--line);
-  padding: 9px 0 2px;
+  flex: none;
+  min-height: calc(var(--rows, 4) * 20px);
+  box-shadow: inset 0 1px var(--line);
   display: flex;
-  gap: 16px;
+  gap: 20px;
+  position: relative;
   cursor: text;
 }
 .dn7 {
   flex: none;
   width: 40px;
-  height: 44px;
+  height: 40px;
   text-align: center;
-  background: var(--bg);
   font-size: 20px;
   font-weight: 500;
-  line-height: 24px;
+  line-height: 21px;
 }
 .dn7 span {
   display: block;
   font-size: 14px;
-  line-height: 20px;
+  line-height: 17px;
   font-weight: 400;
 }
 .dn7:hover {
@@ -518,21 +507,26 @@ button.vb {
 .dy > div {
   flex: 1;
 }
+.dy > .ib {
+  position: absolute;
+  right: 0;
+}
 .jl {
+  display: block;
+  height: 20px;
+  padding-inline-start: 25px;
   font-size: 14px;
   color: var(--mut);
-  background: var(--bg);
   max-width: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  margin-bottom: 6px;
 }
 .ad {
   display: flex;
-  gap: 10px;
+  gap: 5px;
   align-items: center;
-  margin-bottom: 8px;
+  height: 20px;
 }
 .ad button {
   flex: none;
@@ -551,16 +545,16 @@ button.vb {
 .ad input {
   background: var(--bg);
   border-bottom: 1px solid var(--ink);
-  height: 22px;
+  height: 20px;
 }
 .over {
   box-shadow: 0 0 0 2px var(--ink);
 }
 .ask {
+  flex: none;
   display: flex;
-  gap: 14px;
-  border-top: 1px solid var(--line);
-  padding: 9px 0;
+  gap: 20px;
+  box-shadow: inset 0 1px var(--line);
 }
 .ask button {
   font-weight: 700;
@@ -594,7 +588,7 @@ button.vb {
 .h24::before {
   content: '';
   position: absolute;
-  left: 30px;
+  left: 40px;
   top: 0;
   bottom: 0;
   border-left: 1px solid var(--line);
@@ -602,9 +596,8 @@ button.vb {
 .tc {
   position: absolute;
   left: 0;
-  width: 24px;
+  width: 30px;
   height: 20px;
-  margin-top: -10px;
   display: grid;
   place-items: center;
   font-size: 14px;
@@ -620,7 +613,7 @@ button.vb {
 .ev {
   position: absolute;
   width: 18px;
-  left: 21px;
+  left: 31px;
   cursor: grab;
   touch-action: none;
   color: var(--c, var(--mut));
@@ -644,16 +637,14 @@ button.vb {
 }
 .el {
   position: absolute;
-  left: 44px;
+  left: 60px;
   right: 0;
-  margin: -10px 0 0 !important;
   touch-action: none;
 }
 .h24 .ad {
   position: absolute;
-  left: 44px;
+  left: 60px;
   right: 0;
-  margin-top: -11px;
 }
 .log {
   width: 100%;
@@ -670,10 +661,32 @@ button.vb {
 }
 .lg {
   position: relative;
-  flex: 1 0 60px;
+  flex: 1 0 auto;
   display: flex;
-  border-top: 1px solid var(--line);
-  padding-top: 10px;
+  margin-top: 20px;
+  box-shadow: inset 0 1px var(--line);
+}
+.lg:has(+ .th) {
+  flex: none;
+}
+.sc .log {
+  field-sizing: content;
+  min-height: 60px;
+}
+.un {
+  flex: none;
+  min-height: 20px;
+  margin-bottom: 20px;
+}
+#day .sc > .un {
+  box-shadow: inset 0 1px var(--line);
+}
+.fh {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 40px;
+  margin-bottom: 20px;
 }
 .lg > .ib {
   position: absolute;
@@ -685,12 +698,12 @@ button.vb {
   flex: none;
   display: block;
   width: 100%;
-  margin-bottom: 16px;
+  padding: 20px 0;
 }
 .th svg {
   display: block;
   width: 100%;
-  max-height: 26vh;
+  max-height: 240px;
 }
 .full {
   flex: 1;
@@ -701,23 +714,22 @@ button.vb {
 }
 .fl {
   overflow-y: auto;
-  padding: 14px 0 16px;
+  padding: 20px 0;
 }
 .fl h1 {
   font-size: 34px;
   line-height: 40px;
-  margin: 6px 0 16px;
   width: fit-content;
 }
 .fr {
   display: flex;
   flex-direction: column;
-  padding: 8px 0 16px;
+  padding: 20px 0;
 }
 .fr .lg {
   flex: none;
-  border: 0;
-  padding: 4px 0 6px;
+  box-shadow: none;
+  margin: 20px 0;
   font-size: 18px;
 }
 .tl {
@@ -726,7 +738,6 @@ button.vb {
   align-items: center;
 }
 .tl .ib {
-  background: var(--bg);
   width: 40px;
   height: 40px;
 }
@@ -748,9 +759,6 @@ button.vb {
   header,
   #time {
     padding-inline: 20px;
-  }
-  #time.d3 {
-    grid-template-columns: 0 0 1fr 1.2fr;
   }
   #time.d3 #year,
   #time.d3 #month {
@@ -800,10 +808,9 @@ button.vb {
 }
 .wm {
   display: grid;
-  grid-template-columns: 44px 1fr;
-  border-top: 1px solid var(--ink);
-  flex: 1 0 auto;
-  padding: 5px 0;
+  grid-template-columns: 40px 1fr;
+  box-shadow: inset 0 1px var(--ink);
+  flex: none;
 }
 .wm > div {
   display: flex;
@@ -813,7 +820,6 @@ button.vb {
   align-self: stretch;
   display: block;
   height: 100%;
-  padding-top: 2px;
   vertical-align: top;
 }
 .wb b {
@@ -821,6 +827,18 @@ button.vb {
   width: fit-content;
   padding: 0 5px;
   margin-left: -5px;
+}
+.wb b.on {
+  width: 40px;
+  margin: 0;
+  padding: 0;
+  text-align: center;
+}
+/* Room to stop on a whole row at the end of the month */
+#month .sc::after {
+  content: '';
+  flex: none;
+  height: 20px;
 }
 .wb:hover b {
   text-decoration: underline;
@@ -833,48 +851,33 @@ button.vb {
   flex: 1;
   display: flex;
   flex-wrap: wrap;
-  gap: 0 16px;
+  gap: 0 20px;
 }
 .mw .tk {
-  margin: 0;
-  gap: 7px;
   max-width: 100%;
-  min-height: 20px;
-}
-.mw .tk .cr,
-.mw .tk .cr svg {
-  width: 16px;
-  height: 20px;
-}
-.mw .go > i {
-  margin: 6px 3px;
 }
 .mw .ad {
-  margin: 0;
   flex: 1 1 160px;
 }
 .wm > div > .mw {
   flex: none;
-  padding-bottom: 3px;
 }
 .md {
-  flex: 1 0 auto;
-  min-height: 21px;
+  flex: none;
+  min-height: 20px;
   display: flex;
-  gap: 12px;
   cursor: text;
-  padding-top: 1px;
 }
 .md + .md {
-  border-top: 1px solid color-mix(in srgb, var(--line) 45%, transparent);
+  box-shadow: inset 0 1px color-mix(in srgb, var(--line) var(--sep), transparent);
 }
 .mn {
   align-self: flex-start;
   flex: none;
-  width: 44px;
+  width: 40px;
   height: 20px;
   display: flex;
-  gap: 7px;
+  gap: 5px;
   font-size: 14px;
   color: var(--mut);
 }
@@ -901,47 +904,6 @@ button.vb {
   color: var(--mut);
   opacity: 0.65;
 }
-#time.d2 {
-  grid-template-columns: var(--year, 112px) 1.25fr 1fr 0fr;
-}
-#time.d3 {
-  grid-template-columns: var(--year, 112px) 1.25fr 1fr 1.15fr;
-}
-@media (max-width: 1000px) {
-  #time.d2 {
-    grid-template-columns: var(--year, 112px) 1.25fr 1fr 0fr;
-  }
-  #time.d3 {
-    grid-template-columns: 0 0 1fr 1.2fr;
-  }
-}
-@media (max-width: 640px) {
-  #time[class] {
-    grid-template-columns: 1fr;
-  }
-}
-@media (max-height: 900px) and (min-width: 641px) {
-  .md {
-    min-height: 19px;
-    padding: 0;
-  }
-  .mw .tk,
-  .mw .tk .cr,
-  .mw .tk .cr svg,
-  .mn {
-    min-height: 18px;
-    height: auto;
-    line-height: 18px;
-  }
-  .mw .tk .cr,
-  .mw .tk .cr svg {
-    height: 18px;
-  }
-  .wm {
-    padding: 3px 0;
-  }
-}
-
 .yh .yn button {
   width: 32px;
   height: 40px;
@@ -974,7 +936,7 @@ button.vb {
   white-space: nowrap;
 }
 :lang(de) .wm {
-  grid-template-columns: 58px 1fr;
+  grid-template-columns: 60px 1fr;
 }
 @media (max-width: 640px) {
   .yt {
@@ -1000,10 +962,23 @@ button.vb {
   opacity: 1;
   color: var(--bg);
 }
+/* In the month the button of a task waits in the space after it */
+.mw .tk .ib {
+  right: -20px;
+}
+@media (hover: none) {
+  .dy {
+    padding-inline-end: 44px;
+  }
+  .dy .tk,
+  .tray .tk,
+  .un .tk {
+    padding-inline-end: 20px;
+  }
+}
 
 #proj {
   display: grid;
-  grid-template-columns: 1.1fr 1fr 1fr 1fr;
   grid-template-rows: minmax(0, 1fr);
   padding: 0 40px;
 }
@@ -1027,8 +1002,8 @@ button.vb {
   padding-inline-end: 6px;
 }
 .pj {
-  border-top: 1px solid var(--line);
-  padding: 4px 0;
+  box-shadow: inset 0 1px var(--line);
+  padding-bottom: 20px;
   flex: none;
 }
 .pj.off {
@@ -1037,12 +1012,13 @@ button.vb {
 .ph {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
 }
 .ph .fq {
   flex: none;
   width: 16px;
   height: 16px;
+  margin-inline: 2px;
   background: var(--c);
 }
 .ph .fq:hover {
@@ -1054,18 +1030,17 @@ button.vb {
   flex: 1;
   font-weight: 700;
   font-size: 18px;
-  min-height: 36px;
+  min-height: 40px;
   overflow-wrap: anywhere;
 }
 .ph .nm span {
-  background: var(--bg);
   padding-inline-end: 6px;
 }
 .sp {
   position: relative;
-  height: 12px;
-  border-bottom: 1px solid var(--line);
-  margin: 2px 0 10px;
+  height: 20px;
+  box-shadow: inset 0 -1px var(--line);
+  margin-bottom: 20px;
 }
 .sp i {
   position: absolute;
@@ -1076,12 +1051,11 @@ button.vb {
 .yr {
   display: grid;
   grid-template-columns: repeat(12, 1fr);
-  margin: 4px 0 10px;
-  gap: 1px;
-  background: var(--bg);
+  margin-bottom: 20px;
+  gap: 0 1px;
 }
 .yr button {
-  height: 26px;
+  height: 20px;
   text-align: center;
   font-size: 14px;
   color: var(--mut);
@@ -1092,9 +1066,9 @@ button.vb {
 }
 .gl {
   display: flex;
-  gap: 12px;
+  gap: 10px;
   align-items: center;
-  min-height: 30px;
+  min-height: 20px;
 }
 .gl > i {
   flex: none;
@@ -1107,14 +1081,10 @@ button.vb {
 .gl > span {
   flex: 1;
 }
-.gl > span span {
-  background: var(--bg);
-}
 .gl .gw {
   flex: none;
   width: auto;
   color: var(--mut);
-  background: var(--bg);
 }
 .gl .gw:hover {
   color: var(--ink);
@@ -1126,24 +1096,28 @@ button.vb {
   background: var(--bg);
 }
 .gl .ib {
-  width: 22px;
-  height: 22px;
+  width: 20px;
+  height: 20px;
 }
 .li {
   border-bottom: 1px solid var(--ink);
   background: var(--bg);
-  height: 26px;
-  margin-bottom: 8px;
+  height: 20px;
+}
+.ph .nm.li {
+  height: 40px;
 }
 .cs {
   display: flex;
   gap: 10px;
   align-items: center;
-  padding: 8px 0 8px 5px;
+  height: 40px;
+  margin-top: 20px;
+  padding-inline-start: 5px;
 }
 .cs button {
-  width: 22px;
-  height: 22px;
+  width: 20px;
+  height: 20px;
   background: var(--c);
 }
 .cs [aria-pressed='true'] {
@@ -1160,11 +1134,15 @@ button.vb {
   background: var(--bg);
   border: 1px solid var(--line);
   border-top: 4px solid var(--c, var(--mut));
-  padding: 8px 12px 9px;
-  margin-bottom: 10px;
+  padding: 6px 12px 9px;
+  margin-bottom: 20px;
   display: flex;
   gap: 8px;
   cursor: pointer;
+}
+#proj .sc > .ad {
+  flex: none;
+  margin-bottom: 20px;
 }
 .cd .tx {
   flex: 1;
@@ -1173,11 +1151,11 @@ button.vb {
 .cd .tx small {
   display: block;
   font-weight: 400;
-  margin-top: 3px;
 }
 .cd.dn {
   border-top-width: 1px;
   border-top-color: var(--line);
+  padding-top: 9px;
 }
 .cd.dn .tx {
   color: var(--mut);
@@ -1462,8 +1440,12 @@ dialog input {
   #proj {
     padding-inline: 20px;
     overflow-y: auto;
-    grid-template-columns: repeat(3, 1fr);
-    grid-template-rows: auto minmax(420px, 1fr);
+    background-image: var(--pp);
+    background-color: var(--bg);
+    background-size: 20px 20px;
+    background-position: var(--po) var(--po);
+    background-attachment: local;
+    grid-template-rows: fit-content(var(--list, 400px)) minmax(420px, 1fr);
   }
   #proj > :first-child {
     grid-column: 1/-1;
@@ -1499,7 +1481,7 @@ dialog input {
   align-items: center;
   gap: 8px;
   padding-inline-start: 24px;
-  min-height: 28px;
+  min-height: 20px;
 }
 .pk .tx {
   flex: 1;
@@ -1509,8 +1491,8 @@ dialog input {
   text-decoration: underline;
 }
 .pk .ib {
-  width: 24px;
-  height: 24px;
+  width: 20px;
+  height: 20px;
   color: var(--mut);
 }
 .pk .ib:hover {
@@ -1532,6 +1514,10 @@ dialog input {
   cursor: grab;
 }
 @media (hover: none) {
+  .pk,
+  .gl {
+    min-height: 40px;
+  }
   .pk .ib,
   .gl .ib {
     width: 36px;
@@ -1577,9 +1563,9 @@ dialog input {
 }
 .gb {
   flex: none;
-  width: 24px;
-  height: 24px;
-  margin-inline: -5px -3px;
+  width: 20px;
+  height: 20px;
+  margin-inline: 0 -5px;
   display: grid;
   place-items: center;
 }
@@ -1637,14 +1623,9 @@ dialog input {
 .pk.lo {
   padding-inline-start: 0;
 }
-.pk.lo .ks {
-  margin-inline-start: -3px;
-}
 .pk:not(.lo) + .pk.lo,
 .gl + .pk.lo {
-  margin-top: 8px;
-  border-top: 1px solid color-mix(in srgb, var(--line) 45%, transparent);
-  padding-top: 6px;
+  margin-top: 20px;
 }
 .gl input[type='number'] {
   flex: none;
@@ -1657,10 +1638,6 @@ dialog input {
 .gl select {
   flex: none;
   width: 44px;
-}
-.gl + .pk.lo,
-.pk:not(.lo) + .pk.lo {
-  min-height: 35px;
 }
 .first {
   grid-row: 2;
@@ -1715,6 +1692,7 @@ dialog input {
   width: 32px;
 }
 .ask button {
+  flex: none;
   white-space: nowrap;
 }
 
@@ -1722,25 +1700,27 @@ dialog input {
   display: flex;
   flex-direction: column;
   padding: 0 40px;
-  --hg: 200px minmax(0, 1fr) 40px;
+  --hg: 220px minmax(0, 1fr) 40px;
 }
 .hh1,
 .hr {
   display: grid;
   grid-template-columns: var(--hg);
-  column-gap: 28px;
-  align-items: center;
+  align-items: start;
 }
 .hh1 {
-  padding: 12px 0 6px;
-  border-bottom: 1px solid var(--ink);
-  row-gap: 8px;
+  padding-top: 20px;
+  box-shadow: inset 0 -1px var(--ink);
+  row-gap: 20px;
 }
 .hh1 .yh {
   margin: 0;
-  min-height: 44px;
+  height: 40px;
   display: flex;
   align-items: center;
+}
+.hh1.y {
+  padding-bottom: 20px;
 }
 .hh1.y .yh {
   grid-column: 1;
@@ -1755,7 +1735,7 @@ dialog input {
 }
 .hs button {
   flex: 1 1 0;
-  height: 44px;
+  height: 40px;
   color: var(--mut);
 }
 .hs button span {
@@ -1793,9 +1773,8 @@ dialog input {
   flex: 1 1 0;
   text-align: center;
   font-size: 14px;
-  line-height: 18px;
+  line-height: 20px;
   color: var(--mut);
-  background: var(--bg);
 }
 .hd7 b {
   display: block;
@@ -1820,16 +1799,16 @@ dialog input {
   border-inline-start: 1px solid var(--line);
 }
 .hr {
-  min-height: 76px;
+  min-height: 80px;
   flex: none;
-  border-bottom: 1px solid var(--line);
+  box-shadow: inset 0 -1px var(--line);
 }
 .hl {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  justify-content: center;
-  min-height: 44px;
+  min-height: 40px;
+  padding: 20px 20px 0 0;
 }
 .hl span {
   font-weight: 700;
@@ -1840,10 +1819,10 @@ dialog input {
 }
 .hc button {
   flex: 1 1 0;
-  height: 60px;
+  height: 79px;
   display: flex;
   align-items: flex-end;
-  padding: 18px 0;
+  padding: 20px 0 39px;
 }
 .hc button:hover {
   background: color-mix(in srgb, var(--line) 35%, transparent);
@@ -1857,6 +1836,7 @@ dialog input {
 .ht {
   font-size: 20px;
   text-align: end;
+  margin-top: 20px;
 }
 .hq {
   display: none;
@@ -1865,8 +1845,8 @@ dialog input {
   grid-column: 2;
   display: flex;
   align-items: flex-end;
-  height: 56px;
-  border-bottom: 1px solid var(--line);
+  height: 60px;
+  box-shadow: inset 0 -1px var(--line);
 }
 .hw i {
   flex: 1 1 0;
@@ -1878,10 +1858,10 @@ dialog input {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px 28px;
-  padding: 10px 0 12px;
+  gap: 0 28px;
+  padding: 10px 0;
   background: var(--bg);
-  border-bottom: 1px solid var(--ink);
+  box-shadow: inset 0 -1px var(--ink);
 }
 .he .li {
   height: 40px;
@@ -1908,8 +1888,8 @@ dialog input {
   font-weight: 500;
 }
 .hn button {
-  width: 44px;
-  height: 44px;
+  width: 40px;
+  height: 40px;
   text-align: center;
   font-size: 20px;
 }
@@ -1924,7 +1904,7 @@ dialog input {
   gap: 24px;
 }
 .hx button {
-  min-height: 44px;
+  min-height: 40px;
 }
 .hb {
   font-weight: 700;
@@ -1935,12 +1915,12 @@ dialog input {
   align-items: center;
   gap: 8px;
   width: 200px;
-  margin: 12px 0 20px;
+  margin: 20px 0;
   color: var(--mut);
 }
 .ha .li {
   height: 40px;
-  background: var(--bg);
+  background: none;
   color: var(--ink);
 }
 .ha .li:focus {
@@ -1953,11 +1933,7 @@ dialog input {
 @media (max-width: 1000px) {
   #hab {
     padding: 0 20px;
-    --hg: 132px minmax(0, 1fr) 28px;
-  }
-  .hh1,
-  .hr {
-    column-gap: 14px;
+    --hg: 140px minmax(0, 1fr) 40px;
   }
   .hd7 b,
   .hd7 span {
@@ -1982,9 +1958,10 @@ dialog input {
     display: block;
   }
   .hr {
-    grid-template-columns: 1fr 44px;
-    padding: 6px 0 0;
-    row-gap: 0;
+    grid-template-columns: 1fr 40px;
+  }
+  .hl {
+    padding: 0;
   }
   .hc,
   .hw,
@@ -1995,13 +1972,13 @@ dialog input {
     order: 3;
   }
   .hc button {
-    height: 44px;
+    height: 40px;
     padding: 10px 0;
   }
   .hw {
     order: 3;
-    height: 44px;
-    margin-bottom: 6px;
+    height: 40px;
+    margin: 0;
   }
   .ht {
     display: none;
@@ -2010,8 +1987,8 @@ dialog input {
     display: grid;
     place-items: center;
     position: relative;
-    width: 44px;
-    height: 44px;
+    width: 40px;
+    height: 40px;
   }
   .hq svg {
     width: 34px;
@@ -2060,7 +2037,7 @@ dialog input {
   }
 }
 .hh1.y + .sc .hr {
-  border-bottom: 0;
+  box-shadow: none;
 }
 @media (max-width: 640px) {
   header nav {
@@ -3618,6 +3595,9 @@ function applyLook() {
     s.setProperty('--' + n, c[i]),
   );
   s.setProperty('--pp', paperImage(settings.paper, c[4]));
+  // Dots sit where the lines would cross; squares and lines already divide the days of a month
+  s.setProperty('--po', settings.paper === 'dots' ? SQUARE / -2 + 'px' : '0px');
+  s.setProperty('--sep', ['dots', 'blank'].includes(settings.paper) ? '45%' : '0%');
   s.colorScheme = isDark() ? 'dark' : 'light';
   try {
     localStorage.agendaLook = JSON.stringify(settings);
@@ -3871,6 +3851,89 @@ function addSampleDrawing() {
   if (!ink['12-1'] && isSampleLog(state.J['12-1'])) ink['12-1'] = sampleDrawing();
 }
 
+// --- paper: rows, columns and pattern share one square, so that the content sits on the paper
+const SQUARE = 20;
+
+const inSquares = px => Math.floor(px / SQUARE) * SQUARE;
+
+let yearWidth = 120,
+  fittedDepth = -1;
+
+// Splits a width into whole squares; the last column takes what is left over
+function splitWidth(width, shares) {
+  const total = shares.reduce((a, b) => a + b, 0),
+    cols = shares.slice(0, -1).map(s => Math.round((width * s) / total / SQUARE) * SQUARE);
+  return [...cols, width - cols.reduce((a, b) => a + b, 0)];
+}
+
+const roomInside = el => {
+  const s = getComputedStyle(el);
+  return document.querySelector('main').clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight);
+};
+
+const asTracks = cols => cols.map(c => c + 'px').join(' ');
+
+function fitCalendar() {
+  const time = $('time'),
+    depth = state.depth,
+    room = roomInside(time);
+  let tracks = '';
+  if (innerWidth > 640 && depth > 0 && depth < 4) {
+    if (innerWidth <= 1000 && depth === 3) tracks = asTracks([0, 0, ...splitWidth(room, [1, 1.2])]);
+    else {
+      const open = splitWidth(room - yearWidth, [1.25, 1, 1.15].slice(0, depth));
+      tracks = asTracks([yearWidth, ...open, 0, 0].slice(0, 4));
+    }
+  }
+  // Columns slide when one opens, not when the window changes
+  time.style.transition = depth === fittedDepth ? 'none' : '';
+  time.style.gridTemplateColumns = tracks;
+  fittedDepth = depth;
+  // The narrow year: every month the same whole number of squares, or of half squares on low screens
+  const height = document.querySelector('main').clientHeight - (depth ? 3 : 4) * SQUARE - SQUARE,
+    month = height / 12;
+  time.style.setProperty(
+    '--month',
+    (month >= 2 * SQUARE ? inSquares(month) : Math.max(SQUARE, Math.floor(month / 10) * 10)) + 'px',
+  );
+  // The wide year: months of whole squares when little width is lost that way
+  const whole = inSquares(room / 12) * 12;
+  time.style.setProperty('--months', (whole > room * 0.92 ? whole : Math.floor(room / 120) * 120) + 'px');
+}
+
+function fitProjects() {
+  const proj = $('proj'),
+    room = roomInside(proj),
+    shares = innerWidth <= 1000 ? [1, 1, 1] : [1.1, 1, 1, 1];
+  proj.style.setProperty(
+    '--list',
+    Math.max(200, inSquares(document.querySelector('main').clientHeight - 420)) + 'px',
+  );
+  proj.style.gridTemplateColumns = innerWidth <= 640 ? '' : asTracks(splitWidth(room, shares));
+}
+
+// Days of a month in half squares, and the names of the habits in whole ones
+function fitHabits() {
+  const hab = $('hab'),
+    room = roomInside(hab),
+    n = habitDays().length,
+    days = Math.floor((room - 13 * SQUARE) / n / 10) * 10 * n;
+  hab.style.setProperty(
+    '--hg',
+    innerWidth <= 1000 ? '' : `${inSquares(room - 2 * SQUARE - days)}px ${days}px minmax(0,1fr)`,
+  );
+  if (innerWidth <= 1000) hab.style.removeProperty('--hg');
+}
+
+const fitPaper = () => ({ time: fitCalendar, proj: fitProjects, hab: fitHabits })[state.tab]?.();
+
+// Rows for each day of the week: as many as fit, the same for every day that does not need more
+function rowsOfDay(above, needs) {
+  const room = Math.floor(document.querySelector('main').clientHeight / SQUARE) - 3 - above;
+  for (let r = 6; r > 3; r--) if (needs.reduce((sum, n) => sum + Math.max(r, n), 0) <= room) return r;
+  return 3;
+}
+
 // --- pieces
 let adderKey = null,
   adderColumn = null,
@@ -3953,27 +4016,29 @@ function projectLanes(P) {
   });
 }
 
-const LANES_LEFT = 46,
-  LANE_GAP = 3,
-  LANES_ROOM = 184;
+const LANES_LEFT = 2 * SQUARE,
+  LANES_ROOM = 9 * SQUARE;
+
+const barPlace = ([a, b]) => `top:${(a / 12) * 100}%;height:calc(${((b - a + 1) / 12) * 100}% - 1px)`;
 
 function narrowBars(P) {
   const lane = projectLanes(P),
     n = Math.max(0, ...lane) + 1,
-    W = Math.min(20, LANES_ROOM / n - LANE_GAP);
-  $('time').style.setProperty('--year', Math.max(112, LANES_LEFT + n * (W + LANE_GAP) + 8) + 'px');
-  return P.map((p, i) => {
-    const [a, b] = clipToYear(p);
-    return `<button class="vb ${projectDone(p) ? 'fin' : ''}" data-a="see" data-v="${p.id}" data-bar="${p.id}" style="${colorVar(p)};left:${LANES_LEFT + lane[i] * (W + LANE_GAP)}px;width:${W}px;top:${(a / 12) * 100}%;height:calc(${((b - a + 1) / 12) * 100}% - 6px)" title="${escapeHtml(p.t)}" aria-label="${escapeHtml(p.t)}">${W < 17 ? '' : escapeHtml(p.t)}</button>`;
-  }).join('');
+    W = Math.min(SQUARE, LANES_ROOM / n);
+  yearWidth = Math.max(6 * SQUARE, LANES_LEFT + Math.ceil((n * W) / SQUARE + 1) * SQUARE);
+  return P.map(
+    (p, i) =>
+      `<button class="vb ${projectDone(p) ? 'fin' : ''}" data-a="see" data-v="${p.id}" data-bar="${p.id}" style="${colorVar(p)};left:${LANES_LEFT + lane[i] * W}px;width:${W - 1}px;${barPlace(clipToYear(p))}" title="${escapeHtml(p.t)}" aria-label="${escapeHtml(p.t)}">${W < 18 ? '' : escapeHtml(p.t)}</button>`,
+  ).join('');
 }
 
 function wideBars(P) {
-  const W = Math.min(64, (innerWidth - 110) / (P.length || 1) - 6);
-  return P.map((p, i) => {
-    const [a, b] = clipToYear(p);
-    return `<div class="vb ${projectDone(p) ? 'fin' : ''}" style="${colorVar(p)};left:${58 + i * (W + 6)}px;width:${W}px;top:${(a / 12) * 100}%;height:calc(${((b - a + 1) / 12) * 100}% - 6px)" title="${escapeHtml(p.t)}">${escapeHtml(p.t)}</div>`;
-  }).join('');
+  const room = (innerWidth - 100) / (P.length || 1),
+    W = Math.min(4 * SQUARE, inSquares(room) || room);
+  return P.map(
+    (p, i) =>
+      `<div class="vb ${projectDone(p) ? 'fin' : ''}" style="${colorVar(p)};left:${3 * SQUARE + i * W}px;width:${W - 1}px;${barPlace(clipToYear(p))}" title="${escapeHtml(p.t)}">${escapeHtml(p.t)}</div>`,
+  ).join('');
 }
 
 function yearStrip(big) {
@@ -3999,9 +4064,11 @@ const monthHeading = () => {
 const columnHeader = (v, t, x = '') =>
   `<div class="hd hh"><button data-a="up" data-v="${v}"><span class="b"><span class="bk">‹ </span>${t}</span></button>${x}</div>`;
 
-function hourStrip(k, H) {
-  const u = H / 24,
-    Y = h => (((h - 5 + 24) % 24) + 0.5) * u;
+// One square for each hour, from five in the morning
+function hourStrip(k) {
+  const u = SQUARE,
+    H = 24 * u,
+    Y = h => ((h - 5 + 24) % 24) * u;
   let last = -99;
   const E = state.T.filter(t => t.s[k] != null && t.hr?.[k])
     .map(t => ({
@@ -4017,10 +4084,10 @@ function hourStrip(k, H) {
     },
     (_, i) => {
       const n = (i + 5) % 24;
-      return `<div class="tc" style="top:${(i + 0.5) * u}px">${n % 3 ? '<i></i>' : `<span class="b">${n}</span>`}</div>`;
+      return `<div class="tc" style="top:${i * u}px">${n % 3 ? '<i></i>' : `<span class="b">${n}</span>`}</div>`;
     },
   ).join('')}${E.map((e, i) => {
-    const L = Math.max(e.y, last + 21);
+    const L = Math.max(e.y, last + SQUARE);
     last = L;
     const lap = E.slice(0, i).filter(o => o.y + o.d * u > e.y).length;
     return `<div class="ev" style="${colorVar(projectById(e.t.r))};top:${e.y}px;height:${Math.min(e.d * u, H - e.y)}px;margin-left:${(lap % 2) * 6}px" data-ev="${e.t.id}" title="${tr('dragMove')}"><i data-rz="1" title="${tr('dragSize')}"></i></div><div class="tk el hh ${e.t.s[k] === 2 ? 'dn' : ''}" style="${colorVar(projectById(e.t.r))};top:${L}px" data-ev="${e.t.id}">${taskRow(e.t, k)}</div>`;
@@ -4053,12 +4120,18 @@ function renderCalendar() {
   if (D0 === 0) {
     const P = projectsThisYear(),
       n = P.length,
-      Y0 = yearStart();
+      Y0 = yearStart(),
+      // Squares for each project, with one of them as the space between two
+      band = Math.max(
+        2,
+        Math.min(5, Math.floor((document.querySelector('main').clientHeight / SQUARE - 10) / (n || 1))),
+      ),
+      gap = band > 3 ? SQUARE : 1;
     $('year').innerHTML =
       `<div class="yr1"><h1 class="yh b">${yearNav()}</h1><span class="b">${escapeHtml(settings.name)}</span></div>` +
       (ph
         ? yearStrip(1)
-        : `<div class="yg" id="yg" data-sc="y" style="grid-template-rows:100px repeat(${Math.max(1, n)},minmax(34px,${n > 5 ? 56 : 80}px)) minmax(20px,1fr);row-gap:${n > 5 ? 8 : 20}px">${tr(
+        : `<div class="yg" id="yg" data-sc="y" style="grid-template-rows:${5 * SQUARE - gap}px repeat(${Math.max(1, n)},${band * SQUARE - gap}px) minmax(0,1fr);row-gap:${gap}px">${tr(
             'months',
           )
             .map(
@@ -4116,7 +4189,12 @@ function renderCalendar() {
       byProject,
     ),
     left = state.T.filter(t => taskInWeek(t, w) && t.st < 2 && !t.ev).length,
-    ask = state.N.filter(n => n.k === 'maybe' && n.rw === w && n.ok == null);
+    ask = state.N.filter(n => n.k === 'maybe' && n.rw === w && n.ok == null),
+    // What each day holds, so that the seven share the height of the window
+    needs = [0, 1, 2, 3, 4, 5, 6].map(
+      d => dayTasks(w + '-' + d).length + ((state.J[w + '-' + d] || '').trim() ? 1 : 0),
+    ),
+    dayRows = rowsOfDay(ask.length + (free.length ? free.length + 1 : 0), needs);
   renderingColumn = 'week';
   $('week').innerHTML =
     D0 < 2 || D0 > 3
@@ -4130,7 +4208,7 @@ function renderCalendar() {
               : '') +
             addButton('w:' + w, tr('addWeek')),
         ) +
-        `<div class="sc" data-sc="w${w}"><div class="tray" data-drop="w:${w}" style="padding:0">${free.map(t => taskLine(t)).join('')}${adderHtml('w:' + w)}</div>${ask.map(n => `<div class="ask"><span class="b">${escapeHtml(n.t)}${arrowOf(n)}${tr('cameTrue')}</span><button class="b" data-a="ok" data-v="${n.id}" data-d="1">${tr('yes')}</button><button class="b" data-a="ok" data-v="${n.id}" data-d="0">${tr('no')}</button></div>`).join('')}${[
+        `<div class="sc" data-sc="w${w}" style="--rows:${dayRows}"><div class="tray" data-drop="w:${w}">${free.map(t => taskLine(t)).join('')}${adderHtml('w:' + w)}</div>${ask.map(n => `<div class="ask"><span class="b">${escapeHtml(n.t)}${arrowOf(n)}${tr('cameTrue')}</span><button class="b" data-a="ok" data-v="${n.id}" data-d="1">${tr('yes')}</button><button class="b" data-a="ok" data-v="${n.id}" data-d="0">${tr('no')}</button></div>`).join('')}${[
           ...tr('dayInitials'),
         ]
           .map((l, d) => {
@@ -4152,8 +4230,8 @@ function renderCalendar() {
             addButton('d:' + k, tr('addDay')) +
               `<button class="ib" data-a="sheet" aria-label="${tr('openSheet')}" title="${tr('openSheet')}">${ICONS.open}</button>`,
           ) +
-          `<div class="sc" data-sc="d${k}"><div data-drop="d:${k}" style="border-top:1px solid var(--line);padding:9px 0 6px;min-height:20px">${untimedTasks(k)}</div>${hourStrip(k, 320)}<div style="height:14px;flex:none"></div>${logBox(k)}${ink[k]?.length ? `<button class="th" data-a="sheet" aria-label="${tr('openDrawing')}"><svg viewBox="${pageViewBox(k, 1)}"><rect ${pageRect(k)} fill="none" stroke="var(--line)" vector-effect="non-scaling-stroke"/>${strokesSvg(k)}</svg></button>` : ''}</div>`
-        : `<div class="full"><div class="fl" data-sc="f${k}"><button class="mut b" data-a="up" data-v="3">‹ ${tr('week', { n: weekNumber(w) })}</button><div class="hh" style="display:flex;align-items:center;gap:6px"><h1 class="b">${name}</h1>${addButton('d:' + k, tr('addDay'))}</div><div data-drop="d:${k}" style="min-height:20px">${untimedTasks(k)}</div>${hourStrip(k, Math.max(380, Math.min(600, innerHeight - 270)))}</div><div class="fr"><div class="tl">${tr(
+          `<div class="sc" data-sc="d${k}"><div class="un" data-drop="d:${k}">${untimedTasks(k)}</div>${hourStrip(k)}${logBox(k)}${ink[k]?.length ? `<button class="th" data-a="sheet" aria-label="${tr('openDrawing')}"><svg viewBox="${pageViewBox(k, 1)}"><rect ${pageRect(k)} fill="none" stroke="var(--line)" vector-effect="non-scaling-stroke"/>${strokesSvg(k)}</svg></button>` : ''}</div>`
+        : `<div class="full"><div class="fl" data-sc="f${k}"><button class="mut b" data-a="up" data-v="3">‹ ${tr('week', { n: weekNumber(w) })}</button><div class="hh fh"><h1 class="b">${name}</h1>${addButton('d:' + k, tr('addDay'))}</div><div class="un" data-drop="d:${k}">${untimedTasks(k)}</div>${hourStrip(k)}</div><div class="fr"><div class="tl">${tr(
             'pens',
           )
             .map(
@@ -4163,6 +4241,7 @@ function renderCalendar() {
             .join(
               '',
             )}<button class="ib" data-a="inkback" aria-label="${tr('undoStroke')}" title="${tr('undoStroke')}">${ICONS.undo}</button><small class="b" id="tip" aria-live="polite">${tip}</small></div>${logBox(k, Math.min(8, Math.max(2, (state.J[k] || '').split('\n').length + 1)))}<svg id="sheet" viewBox="${pageViewBox(k, 1)}" preserveAspectRatio="xMinYMin meet" role="img" aria-label="${tr('drawArea')}"><rect ${pageRect(k)} fill="transparent" stroke="var(--mut)" vector-effect="non-scaling-stroke"/><g id="ig">${strokesSvg(k)}</g><path id="lv" d="M0 0" fill="${INK_COLORS[penTool] || 'transparent'}"/></svg></div></div>`;
+  fitCalendar();
 }
 
 // --- projects and kanban
@@ -4252,6 +4331,7 @@ function renderProjects() {
         },
       ).join('')}</div>`;
   });
+  fitProjects();
 }
 
 function renderDialog() {
@@ -4421,10 +4501,11 @@ function renderHabits() {
       }<button class="hq" id="hq-${h.id}" data-a="habitMark" data-v="${h.id}" data-k="${today}" aria-label="${habitLabel(h, t)}">${statusIcon(habitDone(h, today) ? 2 : 0)}${h.k === 'amount' && h.d[today] && !habitDone(h, today) ? `<b>${h.d[today]}</b>` : ''}</button></div>${editingHabit === h.id ? habitEditor(h) : ''}`;
   $('hab').innerHTML =
     `<div class="hh1 ${year ? 'y' : ''}"><h1 class="yh b">${year ? yearNav() : monthName(state.month)}</h1>${strip}${year ? '' : numbers}</div><div class="sc" data-sc="hab">${state.H.map(row).join('')}<label class="ha"><span class="b">${ICONS.plus}</span><input class="li" id="hnew" maxlength="80" placeholder="${tr('newHabit')}" aria-label="${tr('newHabit')}" autocomplete="off"></label></div>`;
+  fitHabits();
 }
 
 // About: a full page over the planner, opened from the last line of the settings.
-const VERSION = '0.18.1';
+const VERSION = '0.19.0';
 
 // The folded strip shows today's date; the bands on it are only a drawing.
 // Each band is [left, width, top, project colour], in percent.
@@ -4986,10 +5067,13 @@ const commitAdder = x => {
 };
 
 const scrollToWeek = () => {
-  const f = () =>
-    document.querySelector('.wb .on')?.closest('.wm').scrollIntoView({
-      block: 'nearest',
-    });
+  const f = () => {
+    const week = document.querySelector('.wb .on')?.closest('.wm'),
+      area = week?.closest('.sc');
+    if (!area) return;
+    week.scrollIntoView({ block: 'nearest' });
+    area.scrollTop = Math.ceil(area.scrollTop / SQUARE) * SQUARE;
+  };
   f();
   setTimeout(f, 340);
 };
@@ -5706,7 +5790,7 @@ document.addEventListener('pointerover', e => {
 
 const hourAt = (el, y) => {
   const r = el.getBoundingClientRect(),
-    h = Math.round((((y - r.top) / r.height) * 24 + 4.5) * 2) / 2;
+    h = Math.floor((((y - r.top) / r.height) * 24 + 5) * 2) / 2;
   return Math.max(5, Math.min(28.5, h)) % 24;
 };
 
@@ -6400,6 +6484,8 @@ const ro = new ResizeObserver(() => {
 });
 
 ro.observe(mapCanvas);
+
+new ResizeObserver(fitPaper).observe(document.querySelector('main'));
 
 let lastSize = innerWidth + 'x' + innerHeight;
 

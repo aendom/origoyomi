@@ -9,8 +9,7 @@ Five improvements the owner asked for on 2026-12-29, solved one at a time and in
 *design first* are drawn on the design canvas and approved before any code. Nothing is pushed to GitHub until he says that
 the group is ready.
 
-1. **Paper that fits the content** (*design first*). Dots, grid and lines repeat every 20 px, but the rows do not: 19 px in
-   the month, 28 px between the tasks of a week, 13.3 px for each hour. Rows and paper should share one measure.
+1. **Paper that fits the content.** Done in 0.19.0.
 2. **Today and weekends** (*design first*). Today as a filled box in the month and in the week, always clear beside
    the box of the selected day. In Appearance, "Semana inglesa" with three choices: every day the same; Saturday and Sunday
    different; Saturday faint and Sunday stronger. The difference can be a tint or a faint pattern of dots or lines.

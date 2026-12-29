@@ -15,10 +15,13 @@ const commitAdder = x => {
 };
 
 const scrollToWeek = () => {
-  const f = () =>
-    document.querySelector('.wb .on')?.closest('.wm').scrollIntoView({
-      block: 'nearest',
-    });
+  const f = () => {
+    const week = document.querySelector('.wb .on')?.closest('.wm'),
+      area = week?.closest('.sc');
+    if (!area) return;
+    week.scrollIntoView({ block: 'nearest' });
+    area.scrollTop = Math.ceil(area.scrollTop / SQUARE) * SQUARE;
+  };
   f();
   setTimeout(f, 340);
 };

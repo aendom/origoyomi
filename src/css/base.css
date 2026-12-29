@@ -12,9 +12,6 @@ body {
   display: flex;
   flex-direction: column;
   background-color: var(--bg);
-  background-image: var(--pp);
-  background-size: 20px 20px;
-  background-position: 0 11px;
   color: var(--ink);
   font:
     16px/20px 'Zen Kaku Gothic New',
@@ -153,6 +150,24 @@ main {
 main > section {
   flex: 1;
 }
+/* The paper. It moves with whatever scrolls, and every row is one square high: see paper.js */
+#app,
+.sc,
+.fl {
+  background-image: var(--pp);
+  background-size: 20px 20px;
+  background-position: var(--po) var(--po);
+}
+.sc,
+.fl {
+  background-color: var(--bg);
+  background-attachment: local;
+}
+#time .b,
+#proj .b,
+#hab .b {
+  background: none;
+}
 .sc {
   flex: 1;
   min-height: 0;
@@ -164,7 +179,6 @@ main > section {
 .yn {
   display: inline-flex;
   align-items: center;
-  background: var(--bg);
   white-space: nowrap;
 }
 .yn button {

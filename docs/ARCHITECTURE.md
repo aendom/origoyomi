@@ -22,6 +22,7 @@ Drawings are the exception: strokes go to `ink` and IndexedDB, and have their ow
 | `state.js` | Loading, `save`, `snapshot`, `change`, `emptyData`, lookups |
 | `look.js` | Palettes, papers, light and dark, the settings panel |
 | `ink.js` | Drawings: stroke shapes and IndexedDB |
+| `paper.js` | The square that rows, columns and paper share, and fitting the columns to it |
 | `pieces.js` | Small HTML pieces shared by views, goal and project status |
 | `calendar.js` | Year, month, week, day and the 24-hour strip |
 | `projects.js` | Project list, kanban, task dialog |

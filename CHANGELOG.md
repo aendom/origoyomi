@@ -2,6 +2,13 @@
 
 Versions follow [Semantic Versioning](https://semver.org). Before 1.0, features may change.
 
+## 0.19.0 - 2026-12-29
+
+- The paper fits the content: a day of the month, a task or an hour is one square, and the lines between year, month,
+  week and day fall on the paper too. The same in Projects, Habits, the drawing page and on phones.
+- The paper moves with what scrolls, and names no longer cover it with a patch of plain colour.
+- An hour takes a whole row, and its bar starts at the top of that row.
+
 ## 0.18.1 - 2026-12-28
 
 - Opening a week or a day no longer breaks its words while the column grows.

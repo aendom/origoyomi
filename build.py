@@ -12,7 +12,7 @@ CSS = ["base.css", "calendar.css", "projects-map.css", "habits.css", "about.css"
 # and anything at all inside functions that run later.
 LANGS = ["es", "en", "fr", "de", "it", "ja"]
 JS = [
-    "icons.js", "i18n.js", "dates.js", "sample.js", "state.js", "look.js", "ink.js", "pieces.js", "calendar.js",
+    "icons.js", "i18n.js", "dates.js", "sample.js", "state.js", "look.js", "ink.js", "paper.js", "pieces.js", "calendar.js",
     "projects.js", "habits.js", "about.js", "today.js", "tasks.js", "map.js", "render.js", "map-view.js", "actions.js", "events.js", "drag.js",
     "pen.js", "map-pointer.js", "files.js", "main.js",
 ]
