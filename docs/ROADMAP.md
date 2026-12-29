@@ -17,6 +17,9 @@ now. Nothing is pushed to GitHub until he says so; then remake the README pictur
 
 ## Later
 
+- A full week, to weigh with the owner before drawing anything: he thinks in weeks. His reference is the Hobonichi Weeks,
+  with the seven days on one page and a page of squared paper beside them. It must improve the design without making it
+  more complicated.
 - Yearly review: [proposal](proposals/0002-yearly-review.md), on hold while what exists is polished.
 - Desktop app with Tauri, with the data in a file of the user's.
 - The same planner on several devices: a file in the user's Google Drive, or a home server.

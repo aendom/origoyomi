@@ -69,7 +69,7 @@ const TODAY_MARKS = ['box', 'row'];
 
 const WEEKENDS = ['none', 'step', 'full'];
 
-// The lines between year, month, week and day
+// The lines between areas: under the header, between columns and beside the settings
 const RULES = ['thin', 'medium', 'thick'];
 
 const root = document.documentElement;

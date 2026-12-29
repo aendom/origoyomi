@@ -62,7 +62,7 @@ const sampleDrawing = () => {
   ];
 };
 
-// p: points [x, y, pressure]. size: how wide the pen is, 1 for the one in the middle
+// p: points [x, y, pressure]. size: how wide the pen is, 1 for drawings made before there were three
 const strokePath = (p, size = 1) => {
   const w = q => (0.7 + 4.6 * q) * size,
     n = p.length,

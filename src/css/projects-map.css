@@ -362,7 +362,7 @@ dialog select {
   flex: none;
   width: 340px;
   background: var(--bg);
-  border-inline-start: 1px solid var(--ink);
+  border-inline-start: var(--rule, 1px) solid var(--ink);
   padding: 20px;
   overflow-y: auto;
 }

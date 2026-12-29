@@ -73,5 +73,5 @@ of a backup. Files made before the name was chosen say `digital-agenda` and stil
 
 ### Drawing
 
-Key `"week-day"`, value `[{i: ink 0 to 2, p: [[x, y, pressure], ...], w: width}]`. `w` is 0.5 or 2.2; a stroke
-without it has the normal width. The page is 960 wide and at least 640 high: it grows with the window and the drawing.
+Key `"week-day"`, value `[{i: ink 0 to 2, p: [[x, y, pressure], ...], w: width}]`. `w` is 0.5, 2.2 or 5; a
+stroke without it, from before the three widths, counts as 1. The page is 960 wide and at least 640 high: it grows with the window and the drawing.

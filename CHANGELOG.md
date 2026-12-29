@@ -2,6 +2,14 @@
 
 Versions follow [Semantic Versioning](https://semver.org). Before 1.0, features may change.
 
+## 0.21.1 - 2026-12-29
+
+- The width of the dividing lines also applies to the line under the header, the columns of the projects and the
+  settings.
+- Drawing: the widest pen of before is now the middle one, and the new widest is more than twice as wide.
+- "Full day" is written on every day, also on those with a drawing.
+- The way out of the full day is "Close day", in the place where "Full day" was.
+
 ## 0.21.0 - 2026-12-29
 
 - Full day: hours, tasks and notes, and a drawing as tall as the window. "Full day" opens it from the day.

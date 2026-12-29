@@ -16,22 +16,19 @@
   display: flex;
   flex-direction: column;
 }
-.wx {
-  display: flex;
-  width: 320px;
-  height: 40px;
-}
 .shut {
-  width: 40px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  /* Tall enough to touch, with its word on the first row of the page */
   height: 40px;
-  display: grid;
-  place-items: center;
-  border: 1px solid var(--ink);
-  background: var(--bg);
+  margin-block: -10px 10px;
+  padding-inline-end: 20px;
+  font-weight: 700;
 }
 .shut:hover {
-  background: var(--ink);
-  color: var(--bg);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .fd {
   display: flex;
@@ -198,10 +195,10 @@
   height: 2px;
 }
 .wide1 {
-  height: 4px;
+  height: 6px;
 }
 .wide2 {
-  height: 8px;
+  height: 12px;
 }
 .tl small {
   margin-inline-start: auto;
@@ -277,12 +274,13 @@
   .fb {
     display: contents;
   }
-  .wx,
+  .shut,
   .fd {
     flex: none;
   }
-  .wx {
-    margin-top: 20px;
+  .shut {
+    align-self: flex-start;
+    margin-top: 10px;
   }
   .full .h24 {
     order: 1;
@@ -338,16 +336,20 @@
   justify-content: space-evenly;
   width: 100%;
   height: 100%;
+  border-top: var(--rule, 1px) solid var(--ink);
 }
 .rlp i {
-  width: 1px;
+  width: var(--rule, 1px);
   background: var(--ink);
 }
-.rlp.medium i {
-  width: 2px;
+.rlp.thin {
+  --rule: 1px;
 }
-.rlp.thick i {
-  width: 4px;
+.rlp.medium {
+  --rule: 2px;
+}
+.rlp.thick {
+  --rule: 4px;
 }
 .bxp {
   display: grid;

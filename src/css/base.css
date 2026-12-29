@@ -112,12 +112,19 @@ small {
   scrollbar-width: thin;
   scrollbar-color: var(--line) transparent;
 }
+/* The lines between areas: the one under the header and the ones between columns */
+[data-lines='medium'] {
+  --rule: 2px;
+}
+[data-lines='thick'] {
+  --rule: 4px;
+}
 header {
   display: flex;
   align-items: center;
-  padding: 4px 40px;
+  padding: 4px 40px calc(5px - var(--rule, 1px));
   background: var(--bg);
-  border-bottom: 1px solid var(--ink);
+  border-bottom: var(--rule, 1px) solid var(--ink);
   gap: 28px;
 }
 header nav {

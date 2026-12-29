@@ -236,7 +236,7 @@ function renderCalendar() {
         ? columnHeader(
             2,
             name,
-            `<button class="ib go-full" data-a="sheet" aria-label="${tr('fullDay')}" title="${tr('fullDay')}">${ICONS.open}${ink[k]?.length ? '' : `<span>${tr('fullDay')}</span>`}</button>`,
+            `<button class="ib go-full" data-a="sheet">${ICONS.open}<span>${tr('fullDay')}</span></button>`,
           ) +
           `<div class="sc" data-sc="d${k}"><div class="un" data-drop="d:${k}">${untimedTasks(k)}${freePlace('d:' + k)}</div>${hourStrip(k)}${logBox(k)}${ink[k]?.length ? `<button class="th" data-a="sheet" aria-label="${tr('openDrawing')}" title="${tr('fullDay')}"><svg viewBox="${pageViewBox(k, 1)}"><rect ${pageRect(k)} fill="none" stroke="var(--line)" vector-effect="non-scaling-stroke"/>${strokesSvg(k)}</svg></button>` : ''}</div>`
         : fullDay(k);

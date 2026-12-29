@@ -18,8 +18,8 @@
   flex-direction: column;
 }
 .col + .col:not(:empty) {
-  border-inline-start: 1px solid var(--ink);
-  padding-inline: 19px 20px;
+  border-inline-start: var(--rule, 1px) solid var(--ink);
+  padding-inline: calc(20px - var(--rule, 1px)) 20px;
 }
 #time.d3 #day {
   padding-inline-end: 0;
@@ -702,17 +702,6 @@ button.vb {
 }
 [data-today='row'] #time :is(.md, .dy):has(> .now) {
   background-color: color-mix(in srgb, var(--p1) 12%, transparent);
-}
-/* The lines between year, month, week and day take their width from the space beside them */
-[data-lines='medium'] #time {
-  --rule: 2px;
-}
-[data-lines='thick'] #time {
-  --rule: 4px;
-}
-#time > .col + .col:not(:empty) {
-  border-inline-start-width: var(--rule, 1px);
-  padding-inline-start: calc(20px - var(--rule, 1px));
 }
 /* An empty place after the last task */
 .free {

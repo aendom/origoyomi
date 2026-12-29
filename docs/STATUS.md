@@ -1,6 +1,6 @@
 # Status
 
-**Version:** 0.21.0. **Stage:** working prototype, used and adjusted by the owner. Public on
+**Version:** 0.21.1. **Stage:** working prototype, used and adjusted by the owner. Public on
 GitHub, not final. GitHub has 0.18.1; later versions wait for the owner's word.
 
 ## Works today
@@ -14,8 +14,8 @@ The full day with its drawing tools, settings in a new order, today as a box of 
 
 ## Waiting for the owner
 
-- Try the way out of the full day. If the week beside the button does not convince him, the alternatives he liked are the
-  larger text "‹ Week 12" and "Close the day".
+- Try "Close day" as the way out of the full day. The week beside a button was tried first and replaced; the other one he
+  liked is the larger text "‹ Week 12".
 - Say when the five improvements can go to GitHub. The README pictures must be remade then.
 - Try Habits with real ones.
 - Try the pen on a drawing tablet: drawing has only been tested with a simulated pen.

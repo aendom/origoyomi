@@ -543,10 +543,8 @@ def test_full_day(browser):
     # In by the word, out by the button, by Escape and by the month and the year of the date
     p.click("#day .go-full")
     _, week, day = here()
-    p.click(f".wx .dn7 >> nth={(day + 1) % 7}")
-    assert here() == [4, week, (day + 1) % 7], "another day of the week keeps the page open"
     p.click(".shut")
-    assert here()[0] == 3
+    assert here() == [3, week, day]
     p.click("#day .go-full")
     p.fill("#log", "One line")
     p.press("#log", "Escape")
@@ -567,9 +565,25 @@ def test_full_day(browser):
             p.click("#set-date")
         p.click(f"#l-dayDate-{look}")
         assert p.locator(f".day-{look} .hot:not(.other)").count() == 1
-        p.click(f".wx .dn7 >> nth={(day + 1) % 7}")
-        assert p.locator(f".day-{look} .hot.other").count() == 1
         p.click("#gear")
+        p.click(".shut")
+        p.click(f"#week .dn7 >> nth={(day + 1) % 7}")
+        assert "Full day" in p.inner_text("#day .go-full"), "the word is there on every day"
+        p.click("#day .go-full")
+        assert p.locator(f".day-{look} .hot.other").count() == 1
+
+
+def test_lines_between_areas(browser):
+    p = open_page(browser)
+    p.click('#now [data-v="3"]')
+    p.click("#gear")
+    p.click("#set-look")
+    side = lambda s, edge: p.eval_on_selector(s, f"e => getComputedStyle(e).border{edge}Width")
+    tall = p.locator("header").bounding_box()["height"]
+    for look, width in (("medium", "2px"), ("thick", "4px"), ("thin", "1px")):
+        p.click(f"#l-lines-{look}")
+        assert side("header", "Bottom") == side("#month", "Left") == side("#set", "Left") == width
+        assert p.locator("header").bounding_box()["height"] == tall, "nothing moves"
 
 
 def test_drawing_tools(browser):
@@ -610,7 +624,7 @@ def test_drawing_tools(browser):
     with p.expect_download() as d:
         p.click("#w-backup")
     saved = json.load(open(d.value.path()))
-    assert [s.get("w") for s in next(v for v in saved["ink"].values() if len(v) == 4)] == [0.5, None, 2.2, 2.2], saved["ink"].keys()
+    assert [s.get("w") for s in next(v for v in saved["ink"].values() if len(v) == 4)] == [0.5, 2.2, 5, 5], saved["ink"].keys()
     p.click("#gear")
     # Erasing everything asks, a touch elsewhere calls it off, and undo brings it back
     p.click("#inkclear")

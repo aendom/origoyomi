@@ -1,9 +1,9 @@
 // --- the full day: hours, tasks and notes, and a sheet to draw on
 const DAY_DATES = ['strip', 'box', 'folds'];
 
-const PEN_WIDTHS = [0.5, 1, 2.2];
+const PEN_WIDTHS = [0.5, 2.2, 5];
 
-let penWidth = 1,
+let penWidth = 0,
   clearAsked = false,
   // Height of the sheet for each unit of width; the page to draw on takes this shape
   sheetShape = 2 / 3;
@@ -34,16 +34,8 @@ const dayDate = date => {
   return `<div class="folded day-${settings.dayDate}" data-rise="${settings.dayDate === 'folds' ? 12 : 9}">${[...settings.order].map(k => part[k]).join('')}</div>`;
 };
 
-// The way out, beside the seven days of the week: moving to another one does not leave the page
-const dayWeek = () =>
-  `<nav class="wx" aria-label="${tr('week', { n: weekNumber(state.week) })}"><button class="shut" data-a="up" data-v="3" aria-label="${tr('closeDay')}" title="${tr('closeDay')}">${ICONS.shut}</button>${[
-    ...tr('dayInitials'),
-  ]
-    .map((l, d) => {
-      const date = dateOf(state.week, d);
-      return `<button class="dn7 ${state.day === d ? 'on' : ''} ${isT(date) ? 'now' : ''}" data-a="day" data-v="${d}" ${state.day === d ? 'aria-current="date"' : ''} aria-label="${tr('open', { x: dayTitle(date) })}">${date.getDate()}<span>${l}</span></button>`;
-    })
-    .join('')}</nav>`;
+// The way out says the opposite of the way in, in the same place of the page
+const closeDay = () => `<button class="shut" data-a="up" data-v="3">${ICONS.shut}${tr('closeDay')}</button>`;
 
 // One empty place always waits after the last task
 const freePlace = key =>
@@ -72,7 +64,7 @@ const drawingTools = () => {
 };
 
 const fullDay = k =>
-  `<div class="full" data-sc="p"><div class="fa" data-sc="f${k}">${dayWeek()}<div class="fd">${dayDate(dateOf(state.week, state.day))}</div>${hourStrip(k)}</div><div class="fb" data-sc="n${k}"><h2 class="t1">${tr('tasks')}</h2><div class="un" data-drop="d:${k}">${untimedTasks(k)}${freePlace('d:' + k)}</div><h2 class="t2">${tr('notes')}</h2>${logBox(k)}</div><div class="fc">${drawingTools()}<div class="fs2"><svg id="sheet" preserveAspectRatio="xMinYMin meet" role="img" aria-label="${tr('drawArea')}"><g id="ig">${strokesSvg(k)}</g><path id="lv" d="M0 0" fill="${INK_COLORS[penTool] || 'transparent'}"/></svg><p id="hint" ${ink[k]?.length ? 'hidden' : ''}>${ICONS.pen}${tr('drawHere')}</p></div></div></div>`;
+  `<div class="full" data-sc="p"><div class="fa" data-sc="f${k}">${closeDay()}<div class="fd">${dayDate(dateOf(state.week, state.day))}</div>${hourStrip(k)}</div><div class="fb" data-sc="n${k}"><h2 class="t1">${tr('tasks')}</h2><div class="un" data-drop="d:${k}">${untimedTasks(k)}${freePlace('d:' + k)}</div><h2 class="t2">${tr('notes')}</h2>${logBox(k)}</div><div class="fc">${drawingTools()}<div class="fs2"><svg id="sheet" preserveAspectRatio="xMinYMin meet" role="img" aria-label="${tr('drawArea')}"><g id="ig">${strokesSvg(k)}</g><path id="lv" d="M0 0" fill="${INK_COLORS[penTool] || 'transparent'}"/></svg><p id="hint" ${ink[k]?.length ? 'hidden' : ''}>${ICONS.pen}${tr('drawHere')}</p></div></div></div>`;
 
 // What the sheet shows: the page, as tall as its frame, grown to hold every stroke
 const sheetBounds = k => {

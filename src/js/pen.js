@@ -73,7 +73,7 @@ for (const v of ['pointerup', 'pointercancel'])
         ...s.a,
         ...[...s.g, s.p].map(p => ({
           i: penTool,
-          ...(penWidth !== 1 && { w: PEN_WIDTHS[penWidth] }),
+          w: PEN_WIDTHS[penWidth],
           p,
         })),
       ]);
