@@ -22,10 +22,11 @@ document.addEventListener('pointerdown', e => {
     er: penTool === 3 || e.button === 5,
     p: [penPoint(e)],
     g: [],
-    b: pageBounds(dayKey()),
+    b: sheetBounds(dayKey()),
     a: ink[dayKey()] || [],
   };
   if (!stroke.er && !insidePage(stroke.p[0])) stroke = null;
+  if (stroke && !stroke.er) $('hint').hidden = true;
 });
 
 document.addEventListener('pointermove', e => {
@@ -42,7 +43,11 @@ document.addEventListener('pointermove', e => {
       stroke.p.push(v);
     } else stroke.out = 1;
   });
-  if (!stroke.er) return $('lv').setAttribute('d', [...stroke.g, stroke.p].map(strokePath).join(''));
+  if (!stroke.er)
+    return $('lv').setAttribute(
+      'd',
+      [...stroke.g, stroke.p].map(p => strokePath(p, PEN_WIDTHS[penWidth])).join(''),
+    );
   const n = stroke.p.slice(-6),
     k = dayKey(),
     L = (ink[k] || []).filter(s => !s.p.some(([x, y]) => n.some(q => Math.hypot(q[0] - x, q[1] - y) < 9)));
@@ -68,6 +73,7 @@ for (const v of ['pointerup', 'pointercancel'])
         ...s.a,
         ...[...s.g, s.p].map(p => ({
           i: penTool,
+          ...(penWidth !== 1 && { w: PEN_WIDTHS[penWidth] }),
           p,
         })),
       ]);

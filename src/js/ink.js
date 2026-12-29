@@ -62,8 +62,9 @@ const sampleDrawing = () => {
   ];
 };
 
-const strokePath = p => {
-  const w = q => 0.7 + 4.6 * q,
+// p: points [x, y, pressure]. size: how wide the pen is, 1 for the one in the middle
+const strokePath = (p, size = 1) => {
+  const w = q => (0.7 + 4.6 * q) * size,
     n = p.length,
     f = v => v.toFixed(1);
   if (n < 2) {
@@ -88,16 +89,16 @@ const strokePath = p => {
 const INK_COLORS = ['var(--ink)', 'var(--p0)', 'var(--p1)'];
 
 const strokesSvg = k =>
-  (ink[k] || []).map(s => `<path d="${(s.d ??= strokePath(s.p))}" fill="${INK_COLORS[s.i]}"/>`).join('');
+  (ink[k] || []).map(s => `<path d="${(s.d ??= strokePath(s.p, s.w))}" fill="${INK_COLORS[s.i]}"/>`).join('');
 
 const dayKey = () => state.week + '-' + state.day;
 
-// The page is 960 x 640; it only grows to hold strokes that were already outside it
-const pageBounds = k => {
+// The page is 960 wide and at least as tall as asked; it grows to hold strokes that are outside it
+const pageBounds = (k, height = 640) => {
   let a = 0,
     b = 0,
     c = 960,
-    d = 640;
+    d = height;
   for (const s of ink[k] || [])
     for (const [x, y] of s.p) {
       if (x < a) a = x - 12;
@@ -123,8 +124,9 @@ const saveInk = k => {
     db?.transaction('ink', 'readwrite')
       .objectStore('ink')
       .put(
-        ink[k].map(({ i, p }) => ({
+        ink[k].map(({ i, p, w }) => ({
           i,
+          ...(w && { w }),
           p: p.map(q => [+q[0].toFixed(1), +q[1].toFixed(1), +q[2].toFixed(2)]),
         })),
         k,
@@ -151,6 +153,7 @@ const setInk = (k, v) => {
 const drawInk = () => {
   const g = $('ig');
   if (g) g.innerHTML = strokesSvg(dayKey());
+  if ($('hint')) $('hint').hidden = !!ink[dayKey()]?.length;
 };
 
 const undoInk = () => {

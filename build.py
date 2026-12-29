@@ -7,13 +7,13 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-CSS = ["base.css", "calendar.css", "projects-map.css", "habits.css", "about.css", "today.css"]
+CSS = ["base.css", "calendar.css", "projects-map.css", "habits.css", "about.css", "today.css", "day.css"]
 # The scripts share one scope, in this order. A file may use anything from an earlier one while loading,
 # and anything at all inside functions that run later.
 LANGS = ["es", "en", "fr", "de", "it", "ja"]
 JS = [
     "icons.js", "i18n.js", "dates.js", "sample.js", "state.js", "look.js", "ink.js", "paper.js", "pieces.js", "calendar.js",
-    "projects.js", "habits.js", "about.js", "today.js", "tasks.js", "map.js", "render.js", "map-view.js", "actions.js", "events.js", "drag.js",
+    "projects.js", "habits.js", "about.js", "today.js", "logo.js", "day.js", "tasks.js", "map.js", "render.js", "map-view.js", "actions.js", "events.js", "drag.js",
     "pen.js", "map-pointer.js", "files.js", "main.js",
 ]
 

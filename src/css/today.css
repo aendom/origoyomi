@@ -37,7 +37,8 @@
 }
 .now-strip > .hot,
 .now-text > .hot {
-  background: var(--ink);
+  border-color: var(--p1);
+  background: var(--p1);
   color: var(--bg);
 }
 .now-text > .hot {
@@ -66,6 +67,7 @@
   white-space: nowrap;
 }
 .now-day b {
+  color: var(--p1);
   font-size: 32px;
   font-weight: 500;
 }
@@ -208,23 +210,6 @@ main {
   margin: -10px 0 8px;
   font-weight: 700;
 }
-.prev {
-  display: grid;
-  place-items: center;
-  height: 76px;
-  margin: 6px 0 20px;
-  border: 1px solid var(--line);
-  background-image: var(--pp);
-  background-size: 20px 20px;
-}
-.prev .now-text {
-  gap: 10px;
-  font-size: 14px;
-}
-.prev .now-text,
-.prev .now-day {
-  background: var(--bg);
-}
 #set .g.four {
   grid-template-columns: repeat(4, 1fr);
 }
@@ -267,7 +252,8 @@ main {
   transform: skewY(-14deg);
 }
 .fs i:last-child {
-  background: var(--ink);
+  border-color: var(--p1);
+  background: var(--p1);
   transform: skewY(14deg);
 }
 .mk {

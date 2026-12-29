@@ -129,10 +129,7 @@
   "cameTrue": ", si è avverato?",
   "yes": "Sì",
   "no": "No",
-  "openSheet": "Apri la pagina",
   "openDrawing": "Apri il disegno",
-  "write": "Scrivi",
-  "log": "Diario del giorno",
   "lineToMap": "Porta la riga sulla mappa",
   "hours24": "Orario di 24 ore",
   "dragMove": "Trascina per spostare",
@@ -271,7 +268,6 @@
     "Restano solo in questo browser. Se ne cancelli i dati, l’agenda va persa: salva una copia di tanto in tanto.",
     "折暦 si legge «origoyomi» e significa calendario piegato: una striscia di carta che si piega a fisarmonica."
   ],
-  "dateAndName": "Data e nome",
   "date": "Data",
   "dateLooks": [
     "Striscia",
@@ -393,5 +389,31 @@
     "Senza tono",
     "Sabato tenue",
     "Due giorni"
-  ]
+  ],
+  "fullDay": "Giorno intero",
+  "closeDay": "Chiudi il giorno",
+  "tasks": "Attività",
+  "notes": "Note",
+  "drawHere": "Disegna qui",
+  "dates": "Date",
+  "dateTop": "In alto",
+  "dayDates": [
+    "Striscia",
+    "Riquadro",
+    "Tre pieghe"
+  ],
+  "rules": "Linee divisorie",
+  "ruleWidths": [
+    "Sottile",
+    "Media",
+    "Spessa"
+  ],
+  "widths": [
+    "Tratto sottile",
+    "Tratto medio",
+    "Tratto spesso"
+  ],
+  "saveDrawing": "Scarica il disegno",
+  "clearInk": "Cancella tutto",
+  "clearAsk": "Cancellare tutto?"
 }

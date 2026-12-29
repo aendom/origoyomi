@@ -129,10 +129,7 @@
   "cameTrue": ", ¿se cumplió?",
   "yes": "Sí",
   "no": "No",
-  "openSheet": "Abrir la hoja",
   "openDrawing": "Abrir el dibujo",
-  "write": "Escribe",
-  "log": "Bitácora del día",
   "lineToMap": "Llevar la línea al mapa",
   "hours24": "Horario de 24 horas",
   "dragMove": "Arrastra para mover",
@@ -271,7 +268,6 @@
     "Se guardan solo en este navegador. Si borras sus datos, la agenda se pierde, así que guarda un respaldo de vez en cuando.",
     "折暦 se lee «origoyomi» y significa calendario plegado: una tira de papel que se dobla como acordeón."
   ],
-  "dateAndName": "Fecha y nombre",
   "date": "Fecha",
   "dateLooks": [
     "Tira",
@@ -325,5 +321,31 @@
     "Sin tono",
     "Sábado suave",
     "Completa"
-  ]
+  ],
+  "fullDay": "Día completo",
+  "closeDay": "Cerrar el día",
+  "tasks": "Tareas",
+  "notes": "Notas",
+  "drawHere": "Dibuja aquí",
+  "dates": "Fechas",
+  "dateTop": "Arriba",
+  "dayDates": [
+    "Tira",
+    "Recuadro",
+    "Tres dobleces"
+  ],
+  "rules": "Líneas divisorias",
+  "ruleWidths": [
+    "Fina",
+    "Media",
+    "Gruesa"
+  ],
+  "widths": [
+    "Trazo fino",
+    "Trazo medio",
+    "Trazo grueso"
+  ],
+  "saveDrawing": "Descargar el dibujo",
+  "clearInk": "Borrar todo",
+  "clearAsk": "¿Borrar todo?"
 }

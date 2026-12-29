@@ -69,6 +69,9 @@ const TODAY_MARKS = ['box', 'row'];
 
 const WEEKENDS = ['none', 'step', 'full'];
 
+// The lines between year, month, week and day
+const RULES = ['thin', 'medium', 'thick'];
+
 const root = document.documentElement;
 
 const darkQuery = matchMedia('(prefers-color-scheme:dark)');
@@ -84,6 +87,8 @@ let settings = {
     mark: 'foot',
     today: 'box',
     weekend: 'none',
+    dayDate: 'strip',
+    lines: 'thin',
   },
   settingsOpen = false,
   settingsPage = '',
@@ -140,7 +145,8 @@ function applyLook() {
   // The panel is drawn again: keep the keyboard where it was
   const focused = document.activeElement?.id;
   $('set').innerHTML =
-    { look: appearanceHtml, date: dateSettingsHtml, data: dataHtml }[settingsPage]?.(c) ?? settingsHtml();
+    ({ look: appearanceHtml, date: dateSettingsHtml, data: dataHtml }[settingsPage]?.(c) ?? settingsHtml()) +
+    `<div class="foot">${COMPACT_LOGO}</div>`;
   if (focused && $('set').contains($(focused))) $(focused).focus({ preventScroll: true });
   showToday();
 }
@@ -164,11 +170,11 @@ const appearanceHtml = c => {
       )
       .join('');
   return `${settingsBack('appearance')}
-<h3>${tr('paper')}</h3><div class="g" style="grid-template-columns:repeat(4,1fr)">${papers}</div>
-<h3>${tr('todayMark')}</h3>${choices('today', TODAY_MARKS, tr('todayMarks'), v => `<span class="tdp ${v}"><b>${new Date().getDate()}</b></span>`)}
-<h3>${tr('weekend')}</h3>${choices('weekend', WEEKENDS, tr('weekends'), v => `<span class="wkp w-${v}">${'<i></i>'.repeat(7)}</span>`)}
+<h3>${tr('light')}</h3><div class="g" style="grid-template-columns:1fr 1fr">${lights}</div>
 <h3>${tr('color')}</h3><div class="g" style="grid-template-columns:1fr 1fr">${palettes}</div>
-<h3>${tr('light')}</h3><div class="g" style="grid-template-columns:1fr 1fr">${lights}</div>`;
+<h3>${tr('paper')}</h3><div class="g" style="grid-template-columns:repeat(4,1fr)">${papers}</div>
+<h3>${tr('rules')}</h3>${choices('lines', RULES, tr('ruleWidths'), v => `<span class="rlp ${v}"><i></i><i></i></span>`)}
+<div class="marks"><h3>${tr('appName')}</h3>${choices('mark', MARKS, tr('marks'), v => `<span class="mk ${v}"><i></i></span>`)}</div>`;
 };
 
 // The first line of a page of the settings: its name, and the way back
@@ -185,5 +191,5 @@ const settingsHtml = () => {
     .join('');
   return `<label class="one"><b>${tr('title')}</b><input id="nm" maxlength="40" value="${escapeHtml(settings.name)}" placeholder="${tr('titleHint')}" autocomplete="off"></label>
 <label class="one"><b>${tr('language')}</b><select id="lng">${languages}</select></label>
-<div class="pages">${settingsLine('look', 'appearance', `${PALETTES[settings.pal][0]}, ${tr(isDark() ? 'lightOff' : 'lightOn').toLowerCase()}`)}${settingsLine('date', 'dateAndName', tr('dateLooks')[DATE_LOOKS.indexOf(settings.date)])}${settingsLine('data', 'data', settings.saved ? tr('lastBackup', { d: dayMonth(new Date(settings.saved + 'T12:00')) }) : tr('noBackup'))}<button class="set2" id="abl" data-a="about"><span>${tr('about')}</span><svg width="10" height="16" viewBox="0 0 10 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 2l6 6-6 6"/></svg></button></div>`;
+<div class="pages">${settingsLine('look', 'appearance', `${PALETTES[settings.pal][0]}, ${tr(isDark() ? 'lightOff' : 'lightOn').toLowerCase()}`)}${settingsLine('date', 'dates', tr('orders')[DATE_ORDERS.indexOf(settings.order)])}${settingsLine('data', 'data', settings.saved ? tr('lastBackup', { d: dayMonth(new Date(settings.saved + 'T12:00')) }) : tr('noBackup'))}<button class="set2" id="abl" data-a="about"><span>${tr('about')}</span><svg width="10" height="16" viewBox="0 0 10 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 2l6 6-6 6"/></svg></button></div>`;
 };

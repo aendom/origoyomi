@@ -15,6 +15,11 @@ What has been decided and why. What comes next is in [ROADMAP.md](ROADMAP.md).
   Ink for today with an outline for the chosen day was refused. The box along the whole row is a choice, for people who
   need more help to find the day.
 - **Weekends are shaded, not patterned.** Diagonal lines compete with the text and fine dots mix with dotted paper.
+- **The full day has one job for each column:** hours, writing, drawing. One sheet for text and drawing was refused because
+  it was not clear where to do each thing, and a fold that hides tasks and notes because they must always be seen.
+- **The date of the full day speaks the planner's own language**, the fold and the box, not Hobonichi's. A written line was
+  refused. Its look is chosen in the settings, not by clicking on it: a click on a date always takes you somewhere.
+- **Settings answer one question for each page:** how the planner looks (Appearance) and how days look (Dates).
 - **One general kanban.** Each card carries its project's colour.
 - **Tasks can wait inside a project.** They reach the kanban only when sent there.
 - **Status by shape, not colour.** Colour already identifies the project.

@@ -454,13 +454,6 @@ button.vb {
 #day .sc > .un {
   box-shadow: inset 0 1px var(--line);
 }
-.fh {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  height: 40px;
-  margin-bottom: 20px;
-}
 .lg > .ib {
   position: absolute;
   right: 0;
@@ -478,53 +471,6 @@ button.vb {
   width: 100%;
   max-height: 240px;
 }
-.full {
-  flex: 1;
-  min-height: 0;
-  display: grid;
-  grid-template-columns: 320px 1fr;
-  gap: 20px;
-}
-.fl {
-  overflow-y: auto;
-  padding: 20px 0;
-}
-.fl h1 {
-  font-size: 34px;
-  line-height: 40px;
-  width: fit-content;
-}
-.fr {
-  display: flex;
-  flex-direction: column;
-  padding: 20px 0;
-}
-.fr .lg {
-  flex: none;
-  box-shadow: none;
-  margin: 20px 0;
-  font-size: 18px;
-}
-.tl {
-  display: flex;
-  gap: 4px;
-  align-items: center;
-}
-.tl .ib {
-  width: 40px;
-  height: 40px;
-}
-.tl small {
-  margin-inline-start: auto;
-}
-#sheet {
-  flex: 1;
-  min-height: 0;
-  width: 100%;
-  touch-action: none;
-  cursor: crosshair;
-  user-select: none;
-}
 .bk {
   display: none;
 }
@@ -541,9 +487,6 @@ button.vb {
   #time.d3 #week {
     border: 0;
     padding-inline-start: 0;
-  }
-  .full {
-    grid-template-columns: 230px 1fr;
   }
 }
 @media (max-width: 640px) {
@@ -570,13 +513,6 @@ button.vb {
   }
   .bk {
     display: inline;
-  }
-  .full {
-    display: block;
-    overflow-y: auto;
-  }
-  .fr {
-    min-height: 80vh;
   }
 }
 .wm {
@@ -766,4 +702,39 @@ button.vb {
 }
 [data-today='row'] #time :is(.md, .dy):has(> .now) {
   background-color: color-mix(in srgb, var(--p1) 12%, transparent);
+}
+/* The lines between year, month, week and day take their width from the space beside them */
+[data-lines='medium'] #time {
+  --rule: 2px;
+}
+[data-lines='thick'] #time {
+  --rule: 4px;
+}
+#time > .col + .col:not(:empty) {
+  border-inline-start-width: var(--rule, 1px);
+  padding-inline-start: calc(20px - var(--rule, 1px));
+}
+/* An empty place after the last task */
+.free {
+  display: block;
+  width: 100%;
+  height: 20px;
+  color: var(--line);
+}
+.free svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+  padding: 1.5px;
+}
+.free:hover {
+  color: var(--mut);
+}
+#day .hd .go-full {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: auto;
+  min-width: 32px;
+  font-weight: 700;
 }

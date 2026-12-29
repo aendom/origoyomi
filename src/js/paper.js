@@ -43,6 +43,11 @@ function fitCalendar() {
     '--month',
     (month >= 2 * SQUARE ? inSquares(month) : Math.max(SQUARE, Math.floor(month / 10) * 10)) + 'px',
   );
+  time.style.setProperty(
+    '--sheet',
+    inSquares(document.querySelector('main').clientHeight - (settings.mark === 'foot' ? 3 : 2) * SQUARE) +
+      'px',
+  );
   // The wide year: months of whole squares when little width is lost that way
   const whole = inSquares(room / 12) * 12;
   time.style.setProperty('--months', (whole > room * 0.92 ? whole : Math.floor(room / 120) * 120) + 'px');
@@ -72,7 +77,10 @@ function fitHabits() {
   if (innerWidth <= 1000) hab.style.removeProperty('--hg');
 }
 
-const fitPaper = () => ({ time: fitCalendar, proj: fitProjects, hab: fitHabits })[state.tab]?.();
+const fitPaper = () => {
+  ({ time: fitCalendar, proj: fitProjects, hab: fitHabits })[state.tab]?.();
+  if (!stroke) fitSheet();
+};
 
 // Rows for each day of the week: as many as fit, the same for every day that does not need more
 function rowsOfDay(above, needs) {

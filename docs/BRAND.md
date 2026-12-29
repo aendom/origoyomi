@@ -15,7 +15,7 @@ open folds and one filled fold, which is today.
 | Piece | File | Use it for | Smallest size |
 |---|---|---|---|
 | Wide logo | `logo-wide` | README, link preview | 160 px wide |
-| Compact logo | `logo-compact` | Splash screen, profile, stickers | 120 px wide |
+| Compact logo | `logo-compact` | Splash screen, foot of the settings, profile, stickers | 120 px wide |
 | App icon | `app-icon` | Installed app, app stores | 48 px |
 | Symbol | `symbol` | Browser tab, taskbar, foot of the planner | 16 px |
 

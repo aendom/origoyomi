@@ -29,6 +29,8 @@ Drawings are the exception: strokes go to `ink` and IndexedDB, and have their ow
 | `habits.js` | Habits: month, year and editing |
 | `about.js` | About page and its folded strip |
 | `today.js` | Today's date, the name, and the settings for both |
+| `logo.js` | The compact logo, in the colours of the palette |
+| `day.js` | The full day: its date, the way out, tasks, notes, the sheet and its tools |
 | `tasks.js` | Moving and scheduling tasks: `setStatus`, `schedule`, `moveTo` |
 | `map.js` | Map nodes, links, effects of possibilities |
 | `render.js` | `render()` |

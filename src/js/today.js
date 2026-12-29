@@ -1,5 +1,6 @@
 // Today's date in the header, the planner's name, and the settings for both.
 // settings.date: strip, text, day or none. settings.order: ymd, dmy or mdy. settings.week: show the week.
+// settings.dayDate, the date of the full day: strip, box or folds.
 // settings.mark, where the name goes: foot, spine, ink (a dark spine), bar or none. Phones have no room for the name.
 const DATE_LOOKS = ['strip', 'text', 'day', 'none'];
 
@@ -45,27 +46,32 @@ const todayHtml = (tag = 'button') => {
 
 // Every panel rises or falls the same few pixels, whatever its width, so that the edges meet
 const foldStrips = () =>
-  document.querySelectorAll('.now-strip').forEach(e =>
+  document.querySelectorAll('.now-strip, .folded').forEach(e =>
     [...e.children].forEach((p, i) => {
       if (p.offsetWidth)
-        p.style.transform = `skewY(${((Math.atan(7 / p.offsetWidth) * (i % 2 ? -180 : 180)) / Math.PI).toFixed(2)}deg)`;
+        p.style.transform = `skewY(${((Math.atan((e.dataset.rise || 7) / p.offsetWidth) * (i % 2 ? -180 : 180)) / Math.PI).toFixed(2)}deg)`;
     }),
   );
 
 const foldWatcher = new ResizeObserver(foldStrips);
+
+const watchFolds = () => {
+  foldWatcher.disconnect();
+  document.querySelectorAll('.now-strip > *, .folded > *').forEach(p => foldWatcher.observe(p));
+  foldStrips();
+};
 
 const showToday = () => {
   $('now').innerHTML = todayHtml();
   $('now').hidden = settings.date === 'none';
   document.body.dataset.today = settings.today;
   document.body.dataset.weekend = settings.weekend;
+  document.body.dataset.lines = settings.lines;
   document.body.dataset.mark = settings.mark === 'ink' ? 'spine' : settings.mark;
   document.body.dataset.ink = settings.mark === 'ink';
   document.body.dataset.date = settings.date;
   $('mark').title = tr('about');
-  foldWatcher.disconnect();
-  document.querySelectorAll('.now-strip > *').forEach(p => foldWatcher.observe(p));
-  foldStrips();
+  watchFolds();
 };
 
 const choices = (key, values, names, picture) =>
@@ -88,9 +94,10 @@ const dateSettingsHtml = () => {
       day: `<b>${d.getDate()}</b>`,
       none: '',
     };
-  return `${settingsBack('dateAndName')}
-<div class="prev">${todayHtml('span')}</div>
-<h3>${tr('date')}</h3>${choices('date', DATE_LOOKS, tr('dateLooks'), v => look[v])}
+  return `${settingsBack('dates')}
 <h3>${tr('order')}</h3><div class="rows">${DATE_ORDERS.map((o, i) => `<button id="l-order-${o}" data-a="look" data-k="order" data-v="${o}" aria-pressed="${settings.order === o}"><span>${tr('orders')[i]}</span><small>${plain(o)}</small></button>`).join('')}<button id="l-week" data-a="look" data-k="week" data-v="${settings.week ? '' : 1}" role="switch" aria-checked="${!!settings.week}"><span>${tr('showWeek')}</span><i></i></button></div>
-<div class="marks"><h3>${tr('appName')}</h3>${choices('mark', MARKS, tr('marks'), v => `<span class="mk ${v}"><i></i></span>`)}</div>`;
+<h3>${tr('dateTop')}</h3>${choices('date', DATE_LOOKS, tr('dateLooks'), v => look[v])}
+<h3>${tr('fullDay')}</h3>${choices('dayDate', DAY_DATES, tr('dayDates'), v => (v === 'box' ? `<span class="bxp"><b>${d.getDate()}</b><i></i><i></i></span>` : `<span class="fs ${v}"><i></i><i></i><i></i></span>`))}
+<h3>${tr('todayMark')}</h3>${choices('today', TODAY_MARKS, tr('todayMarks'), v => `<span class="tdp ${v}"><b>${d.getDate()}</b></span>`)}
+<h3>${tr('weekend')}</h3>${choices('weekend', WEEKENDS, tr('weekends'), v => `<span class="wkp w-${v}">${'<i></i>'.repeat(7)}</span>`)}`;
 };

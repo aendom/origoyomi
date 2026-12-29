@@ -129,10 +129,7 @@
   "cameTrue": ", ist es eingetreten?",
   "yes": "Ja",
   "no": "Nein",
-  "openSheet": "Seite öffnen",
   "openDrawing": "Zeichnung öffnen",
-  "write": "Schreib",
-  "log": "Tagesnotiz",
   "lineToMap": "Zeile auf die Karte setzen",
   "hours24": "24-Stunden-Plan",
   "dragMove": "Zum Verschieben ziehen",
@@ -271,7 +268,6 @@
     "Sie bleiben nur in diesem Browser. Wenn du seine Daten löschst, ist der Planer verloren. Sichere ihn deshalb ab und zu.",
     "折暦 wird „origoyomi“ gelesen und bedeutet gefalteter Kalender: ein Papierstreifen, der sich wie ein Akkordeon falten lässt."
   ],
-  "dateAndName": "Datum und Name",
   "date": "Datum",
   "dateLooks": [
     "Streifen",
@@ -393,5 +389,31 @@
     "Ohne Ton",
     "Samstag hell",
     "Beide Tage"
-  ]
+  ],
+  "fullDay": "Ganzer Tag",
+  "closeDay": "Tag schließen",
+  "tasks": "Aufgaben",
+  "notes": "Notizen",
+  "drawHere": "Hier zeichnen",
+  "dates": "Datum",
+  "dateTop": "Oben",
+  "dayDates": [
+    "Streifen",
+    "Kästchen",
+    "Drei Falten"
+  ],
+  "rules": "Trennlinien",
+  "ruleWidths": [
+    "Dünn",
+    "Mittel",
+    "Dick"
+  ],
+  "widths": [
+    "Dünner Strich",
+    "Mittlerer Strich",
+    "Dicker Strich"
+  ],
+  "saveDrawing": "Zeichnung herunterladen",
+  "clearInk": "Alles löschen",
+  "clearAsk": "Alles löschen?"
 }

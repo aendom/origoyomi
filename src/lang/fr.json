@@ -129,10 +129,7 @@
   "cameTrue": ", est-ce arrivé ?",
   "yes": "Oui",
   "no": "Non",
-  "openSheet": "Ouvrir la page",
   "openDrawing": "Ouvrir le dessin",
-  "write": "Écrivez",
-  "log": "Journal du jour",
   "lineToMap": "Mettre la ligne sur la carte",
   "hours24": "Horaire de 24 heures",
   "dragMove": "Glissez pour déplacer",
@@ -271,7 +268,6 @@
     "Elles restent uniquement dans ce navigateur. Si vous effacez ses données, l’agenda est perdu : pensez à faire une sauvegarde de temps en temps.",
     "折暦 se lit « origoyomi » et signifie calendrier plié : une bande de papier qui se plie en accordéon."
   ],
-  "dateAndName": "Date et nom",
   "date": "Date",
   "dateLooks": [
     "Bande",
@@ -393,5 +389,31 @@
     "Sans teinte",
     "Samedi léger",
     "Deux jours"
-  ]
+  ],
+  "fullDay": "Jour entier",
+  "closeDay": "Fermer le jour",
+  "tasks": "Tâches",
+  "notes": "Notes",
+  "drawHere": "Dessinez ici",
+  "dates": "Dates",
+  "dateTop": "En haut",
+  "dayDates": [
+    "Bande",
+    "Case",
+    "Trois plis"
+  ],
+  "rules": "Lignes de séparation",
+  "ruleWidths": [
+    "Fine",
+    "Moyenne",
+    "Épaisse"
+  ],
+  "widths": [
+    "Trait fin",
+    "Trait moyen",
+    "Trait épais"
+  ],
+  "saveDrawing": "Télécharger le dessin",
+  "clearInk": "Tout effacer",
+  "clearAsk": "Tout effacer ?"
 }

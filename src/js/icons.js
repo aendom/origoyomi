@@ -33,6 +33,11 @@ const ICONS = {
     '<circle cx="6" cy="6" r="2.300"/><circle cx="14" cy="14" r="2.300" stroke-dasharray="2 2"/>',
   ),
   fit: svgIcon('<path d="M4 7.500V4h3.500M12.500 4H16v3.500M16 12.500V16h-3.500M7.500 16H4v-3.500"/>'),
+  shut: svgIcon(
+    '<path d="M11 9h5.500M11 9V3.500M11 9l5.500-5.500M9 11H3.500M9 11v5.500M9 11l-5.500 5.500"/>',
+  ),
+  save: svgIcon('<path d="M10 3v9M6.500 8.500L10 12l3.500-3.500M3.500 13v3.500h13V13"/>'),
+  blank: svgIcon('<path d="M4.500 3h8l3 3v11h-11zM12.500 3v3h3M7.500 9.500l5 5M12.500 9.500l-5 5"/>'),
   down: svgIcon('<path d="M10 3.5v9M6 9l4 4 4-4M4 16.5h12"/>'),
   up: svgIcon('<path d="M10 13V3.5M6 7.500l4-4 4 4M4 16.5h12"/>'),
   page: svgIcon('<path d="M5 3.5h10v13H5z"/>'),

@@ -119,9 +119,15 @@ const actions = {
     render();
     scrollToWeek();
   },
+  openYear: v => {
+    state.y = Math.max(2027, +v);
+    state.depth = 0;
+    render();
+  },
   day: v => {
     state.day = +v;
-    state.depth = 3;
+    // The full day stays open
+    state.depth = Math.max(3, state.depth);
     render();
   },
   sheet: () => {
@@ -140,10 +146,25 @@ const actions = {
   plus: openAdder,
   tool: v => {
     penTool = +v;
-    document.querySelectorAll('.tl [data-v]').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v));
+    document
+      .querySelectorAll('.tl [data-a=tool]')
+      .forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v));
     $('lv').setAttribute('fill', INK_COLORS[penTool] || 'transparent');
   },
+  width: v => {
+    penWidth = +v;
+    document
+      .querySelectorAll('.tl [data-a=width]')
+      .forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v));
+  },
   inkback: undoInk,
+  inksave: () => saveDrawing(),
+  // The first tap asks; undo brings the drawing back
+  inkclear: () => {
+    if (!ink[dayKey()]?.length) return;
+    if (clearAsked) setInk(dayKey(), []);
+    askClear(!clearAsked);
+  },
   // open -> done -> left pending (adds the next day) -> open
   state: (v, d) => {
     const t = taskById(v);

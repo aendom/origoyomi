@@ -5,17 +5,9 @@ The order the owner has agreed to. No dates. An idea enters here when its propos
 
 ## Now
 
-Five improvements the owner asked for on 2026-12-29, solved one at a time and in this suggested order. The ones marked
-*design first* are drawn on the design canvas and approved before any code. Nothing is pushed to GitHub until he says that
-the group is ready.
-
-1. **Paper that fits the content.** Done in 0.19.0.
-2. **Today and weekends.** Done in 0.20.0.
-3. **The day page and drawing** (*design first*, drawn on 2026-12-29, waiting for his choice). A clearer way into the page of
-   a day, five places for tasks as in a Hobonichi beside the hours, a braindump area and the drawing. Tools: three widths
-   for the three colours, and a button to erase the whole drawing.
-4. **Width of the dividing lines.** An option in Appearance for the lines between year, month, week and day only.
-5. **Compact logo at the foot of the settings pages**, on wide screens, in all of them except About.
+The five improvements the owner asked for on 2026-12-29 are done in 0.19 to 0.21: paper that fits the content, today and
+weekends, the full day and its drawing tools, the width of the dividing lines, and the logo in the settings. He tries them
+now. Nothing is pushed to GitHub until he says so; then remake the README pictures with `tools/pictures.py`.
 
 ## Next
 

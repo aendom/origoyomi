@@ -129,10 +129,7 @@
   "cameTrue": ", did it happen?",
   "yes": "Yes",
   "no": "No",
-  "openSheet": "Open the page",
   "openDrawing": "Open the drawing",
-  "write": "Write",
-  "log": "Log of the day",
   "lineToMap": "Take this line to the map",
   "hours24": "24-hour timetable",
   "dragMove": "Drag to move",
@@ -271,7 +268,6 @@
     "It stays in this browser only. If you clear the browser’s data, the planner is lost, so save a backup now and then.",
     "折暦 is read “origoyomi” and means folded calendar: a strip of paper that folds like an accordion."
   ],
-  "dateAndName": "Date and name",
   "date": "Date",
   "dateLooks": [
     "Strip",
@@ -393,5 +389,31 @@
     "No shade",
     "Soft Saturday",
     "Both days"
-  ]
+  ],
+  "fullDay": "Full day",
+  "closeDay": "Close the day",
+  "tasks": "Tasks",
+  "notes": "Notes",
+  "drawHere": "Draw here",
+  "dates": "Dates",
+  "dateTop": "At the top",
+  "dayDates": [
+    "Strip",
+    "Box",
+    "Three folds"
+  ],
+  "rules": "Dividing lines",
+  "ruleWidths": [
+    "Thin",
+    "Medium",
+    "Thick"
+  ],
+  "widths": [
+    "Thin line",
+    "Medium line",
+    "Thick line"
+  ],
+  "saveDrawing": "Download the drawing",
+  "clearInk": "Erase everything",
+  "clearAsk": "Erase everything?"
 }

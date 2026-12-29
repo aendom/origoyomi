@@ -5,7 +5,7 @@
 | Place | Key | Holds |
 |---|---|---|
 | localStorage | `agenda27` | The whole `state` as JSON |
-| localStorage | `agendaLook` | Title, language, palette, paper, light or dark; `date`, `order`, `week` and `mark` for the date and the name; `today` (`box`, `row`) and `weekend` (`none`, `step`, `full`); `saved`, the day of the last backup |
+| localStorage | `agendaLook` | Title, language, palette, paper, light or dark; `date`, `order`, `week` and `mark` for the date and the name; `today` (`box`, `row`) and `weekend` (`none`, `step`, `full`); `dayDate` (`strip`, `box`, `folds`) and `lines` (`thin`, `medium`, `thick`); `saved`, the day of the last backup |
 | IndexedDB | database `agenda-ink`, store `ink` | Drawings, one entry per day |
 
 Tabs of the same browser follow each other through the `storage` event; drawings do not until the page is reloaded.
@@ -73,4 +73,5 @@ of a backup. Files made before the name was chosen say `digital-agenda` and stil
 
 ### Drawing
 
-Key `"week-day"`, value `[{i: ink 0 to 2, p: [[x, y, pressure], ...]}]`. The page is 960 by 640.
+Key `"week-day"`, value `[{i: ink 0 to 2, p: [[x, y, pressure], ...], w: width}]`. `w` is 0.5 or 2.2; a stroke
+without it has the normal width. The page is 960 wide and at least 640 high: it grows with the window and the drawing.

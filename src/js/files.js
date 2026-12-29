@@ -39,14 +39,15 @@ const isoDate = d =>
 
 const saveBackup = async () => {
   const strokes = {};
-  for (const k in ink) if (ink[k].length) strokes[k] = ink[k].map(({ i, p }) => ({ i, p }));
-  const { name, pal, paper, dark, date, order, week, mark, today, weekend } = settings;
+  for (const k in ink)
+    if (ink[k].length) strokes[k] = ink[k].map(({ i, p, w }) => ({ i, p, ...(w && { w }) }));
+  const { name, pal, paper, dark, date, order, week, mark, today, weekend, dayDate, lines } = settings;
   const data = { app: 'origoyomi', format: 1, saved: new Date().toISOString() };
   const saved = await saveFile(
     `origoyomi-${isoDate(new Date())}.json`,
     JSON.stringify({
       ...data,
-      look: { name, pal, paper, dark, date, order, week, mark, today, weekend },
+      look: { name, pal, paper, dark, date, order, week, mark, today, weekend, dayDate, lines },
       state,
       ink: strokes,
     }),
@@ -171,7 +172,11 @@ const readBackup = file => {
     J: entries(s.J, isDay, v => str(v, 1e5)),
   };
   const point = p => [num(p?.[0], -1e4, 1e4, 0), num(p?.[1], -1e4, 1e4, 0), num(p?.[2], 0, 1, 0.45)],
-    line = l => ({ i: int(l?.i, 0, 2, 0), p: (Array.isArray(l?.p) ? l.p : []).map(point) }),
+    line = l => ({
+      i: int(l?.i, 0, 2, 0),
+      p: (Array.isArray(l?.p) ? l.p : []).map(point),
+      ...(l?.w > 0 && l.w <= 5 && l.w !== 1 && { w: +l.w }),
+    }),
     drawings = entries(file.ink, isDay, v => (Array.isArray(v) ? v : []).map(line).filter(l => l.p.length));
   const l = file.look || {},
     look = { name: str(l.name, 40), dark: typeof l.dark === 'boolean' ? l.dark : null };
@@ -181,6 +186,8 @@ const readBackup = file => {
   if (DATE_ORDERS.includes(l.order)) look.order = l.order;
   if (MARKS.includes(l.mark)) look.mark = l.mark;
   if (TODAY_MARKS.includes(l.today)) look.today = l.today;
+  if (DAY_DATES.includes(l.dayDate)) look.dayDate = l.dayDate;
+  if (RULES.includes(l.lines)) look.lines = l.lines;
   if (WEEKENDS.includes(l.weekend)) look.weekend = l.weekend;
   if (typeof l.week === 'boolean') look.week = l.week;
   return { state, ink: drawings, look };

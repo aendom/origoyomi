@@ -1,0 +1,378 @@
+/* The full day: hours, then tasks and notes, then the drawing, each in its own column */
+.full {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 340px 300px minmax(0, 1fr);
+}
+.fa,
+.fb {
+  overflow-y: auto;
+  padding: 20px 0;
+  /* The paper starts where the page does: the padding is inside */
+}
+.fb {
+  margin-inline: 20px;
+  display: flex;
+  flex-direction: column;
+}
+.wx {
+  display: flex;
+  width: 320px;
+  height: 40px;
+}
+.shut {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--ink);
+  background: var(--bg);
+}
+.shut:hover {
+  background: var(--ink);
+  color: var(--bg);
+}
+.fd {
+  display: flex;
+  align-items: center;
+  height: 100px;
+  margin-bottom: 20px;
+}
+.full h2 {
+  flex: none;
+  font-size: 16px;
+  font-weight: 700;
+  height: 20px;
+}
+.fb .un {
+  min-height: 120px;
+}
+.t2 {
+  box-shadow: inset 0 1px var(--line);
+}
+.fb .lg {
+  margin: 0;
+  box-shadow: none;
+}
+.fb .log::placeholder,
+.lg .log:focus::placeholder {
+  color: var(--mut);
+}
+
+/* The date of the page */
+.folded {
+  display: flex;
+}
+.folded > * {
+  box-sizing: border-box;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 56px;
+  padding: 0 18px;
+  font-size: 18px;
+  white-space: nowrap;
+  color: var(--ink);
+  background: var(--bg);
+  border: 1.5px solid var(--ink);
+}
+.folded > * + * {
+  margin-inline-start: -1.5px;
+}
+.folded > :nth-child(even) {
+  background: color-mix(in srgb, var(--ink) 6%, var(--bg));
+}
+.folded > .hot,
+.day-box > .hot {
+  gap: 8px;
+  color: var(--bg);
+  background: var(--p1);
+  border-color: var(--p1);
+}
+.folded > .hot.other,
+.day-box > .hot.other {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+.folded b {
+  font-size: 28px;
+}
+.folded button:hover,
+.day-box button:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.day-folds > * {
+  width: 104px;
+  height: 74px;
+  padding: 0;
+}
+.day-folds > .hot {
+  flex-direction: column;
+  gap: 0;
+  font-size: 16px;
+  line-height: 20px;
+}
+.folded em {
+  font-style: normal;
+}
+.day-folds b {
+  font-size: 34px;
+  line-height: 36px;
+}
+.day-box {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.day-box > b {
+  width: 80px;
+  height: 80px;
+  display: grid;
+  place-items: center;
+  font-size: 48px;
+  font-weight: 500;
+}
+.day-box > div {
+  font-size: 28px;
+  line-height: 40px;
+  font-weight: 500;
+}
+.day-box > div > div {
+  font-size: 18px;
+  font-weight: 400;
+  color: var(--mut);
+}
+
+/* The drawing: its tools are part of its frame */
+.fc {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  height: var(--sheet, 600px);
+  margin-top: 20px;
+  border: 1px solid var(--ink);
+}
+.tl {
+  flex: none;
+  display: flex;
+  align-items: center;
+  height: 40px;
+  padding-inline: 9px;
+  background: var(--bg);
+  box-shadow: inset 0 -1px var(--line);
+}
+.tl .ib {
+  flex: 0 1 40px;
+  height: 40px;
+}
+.tl .ask1 {
+  flex: none;
+  width: auto;
+  padding: 0 12px;
+  font-weight: 700;
+  color: var(--bg);
+  background: var(--ink);
+}
+.tl u {
+  flex: none;
+  width: 1px;
+  height: 20px;
+  margin: 0 9px 0 10px;
+  background: var(--line);
+}
+.tl i {
+  display: block;
+  width: 22px;
+  border-radius: 9px;
+  background: var(--ink);
+}
+.tl .dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+}
+.wide0 {
+  height: 2px;
+}
+.wide1 {
+  height: 4px;
+}
+.wide2 {
+  height: 8px;
+}
+.tl small {
+  margin-inline-start: auto;
+  padding-inline: 10px;
+  white-space: nowrap;
+}
+.fs2 {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+#sheet {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: crosshair;
+  user-select: none;
+}
+#hint {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 18px;
+  color: var(--mut);
+  pointer-events: none;
+}
+#hint svg {
+  width: 22px;
+  height: 22px;
+}
+@container (max-width: 500px) {
+  .tl {
+    justify-content: space-between;
+    padding-inline: 0;
+  }
+  .tl u,
+  .tl small:empty {
+    display: none;
+  }
+}
+@media (max-width: 1000px) {
+  .full {
+    grid-template-columns: 340px minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    align-content: start;
+    overflow-y: auto;
+  }
+  .fa,
+  .fb {
+    overflow: visible;
+  }
+  .fb {
+    margin-inline-end: 0;
+  }
+  .fc {
+    grid-column: 1/-1;
+    height: 600px;
+    margin-bottom: 40px;
+  }
+}
+@media (max-width: 640px) {
+  .full {
+    display: flex;
+    flex-direction: column;
+  }
+  .fa,
+  .fb {
+    display: contents;
+  }
+  .wx,
+  .fd {
+    flex: none;
+  }
+  .wx {
+    margin-top: 20px;
+  }
+  .full .h24 {
+    order: 1;
+  }
+  .t2 {
+    order: 2;
+    margin-top: 20px;
+  }
+  .fb .un {
+    min-height: 40px;
+  }
+  .fb .lg {
+    order: 3;
+  }
+  .fb .log {
+    field-sizing: content;
+    min-height: 80px;
+  }
+  .fc {
+    order: 4;
+    flex: none;
+    height: 520px;
+    margin: 20px 0 40px;
+  }
+}
+
+/* Settings: the logo closes every page */
+#set {
+  display: flex;
+  flex-direction: column;
+}
+#set > * {
+  flex: none;
+}
+#set[hidden] {
+  display: none;
+}
+#set .foot {
+  margin-top: auto;
+  padding: 24px 0 6px;
+  text-align: center;
+}
+.logo1 {
+  width: 116px;
+}
+@media (max-width: 640px) {
+  #set .foot {
+    display: none;
+  }
+}
+.rlp {
+  display: flex;
+  justify-content: space-evenly;
+  width: 100%;
+  height: 100%;
+}
+.rlp i {
+  width: 1px;
+  background: var(--ink);
+}
+.rlp.medium i {
+  width: 2px;
+}
+.rlp.thick i {
+  width: 4px;
+}
+.bxp {
+  display: grid;
+  grid-template: 1fr 1fr / 26px 32px;
+  gap: 0 6px;
+  align-items: center;
+  height: 26px;
+}
+.ch .bxp b {
+  grid-row: 1/3;
+  height: 26px;
+  font-size: 15px;
+  line-height: 26px;
+  color: var(--bg);
+  background: var(--p1);
+}
+.bxp i {
+  height: 4px;
+  background: var(--ink);
+}
+.bxp i + i {
+  width: 24px;
+  height: 3px;
+  background: var(--mut);
+}
+.fs.folds i {
+  height: 28px;
+}

@@ -319,6 +319,8 @@ def test_today_and_name(browser):
     for look in ("text", "day", "none", "strip"):
         p.click(f"#l-date-{look}")
         assert p.locator("#now").is_visible() == (look != "none")
+    p.click("#set-back")
+    p.click("#set-look")
     for mark in ("spine", "ink", "bar", "none", "foot"):
         p.click(f"#l-mark-{mark}")
         assert p.locator("#mark").is_visible() == (mark != "none")
@@ -514,7 +516,7 @@ def test_today_and_weekends(browser):
     p.locator("#week .dn7:not(.now)").first.click()
     assert paint("#week .now") == paint("#month .now") == today != paint("#week .dn7.on")
     p.click("#gear")
-    p.click("#set-look")
+    p.click("#set-date")
     assert paint("#week .dy:has(> .now)") == paint("#week .d6") == clear
     p.click("#l-today-row")
     assert paint("#week .dy:has(> .now)") != clear and paint("#month .md:has(> .now)") != clear
@@ -526,6 +528,100 @@ def test_today_and_weekends(browser):
     assert paint("#month .d5:not(:has(.now))") == paint("#month .d6:not(:has(.now))") != clear
     p.reload()
     assert p.evaluate("[document.body.dataset.today, document.body.dataset.weekend]") == ["box", "full"]
+
+
+def test_full_day(browser):
+    p = open_page(browser)
+    here = lambda: [state(p)[k] for k in ("depth", "week", "day")]
+    p.click('#now [data-v="3"]')
+    p.click("#day .free")
+    p.fill("#adder", "Buy paper")
+    p.press("#adder", "Enter")
+    p.press("#adder", "Escape")
+    p.wait_for_selector("#day .free", timeout=2000)
+    assert p.locator("#day .un .tk").count() == 1 and p.locator("#day .free").count() == 1
+    # In by the word, out by the button, by Escape and by the month and the year of the date
+    p.click("#day .go-full")
+    _, week, day = here()
+    p.click(f".wx .dn7 >> nth={(day + 1) % 7}")
+    assert here() == [4, week, (day + 1) % 7], "another day of the week keeps the page open"
+    p.click(".shut")
+    assert here()[0] == 3
+    p.click("#day .go-full")
+    p.fill("#log", "One line")
+    p.press("#log", "Escape")
+    assert here()[0] == 4, "the first Escape only leaves the notes"
+    p.keyboard.press("Escape")
+    assert here()[0] == 3
+    for part, depth in (("month", 1), ("openYear", 0)):
+        p.click('#now [data-v="3"]')
+        p.click("#day .go-full")
+        p.click(f".folded [data-a={part}]")
+        assert here()[0] == depth
+    # Every look of the date, today and another day
+    for look in ("box", "folds", "strip"):
+        p.click('#now [data-v="3"]')
+        p.click("#day .go-full")
+        p.click("#gear")
+        if p.locator("#set-date").count():
+            p.click("#set-date")
+        p.click(f"#l-dayDate-{look}")
+        assert p.locator(f".day-{look} .hot:not(.other)").count() == 1
+        p.click(f".wx .dn7 >> nth={(day + 1) % 7}")
+        assert p.locator(f".day-{look} .hot.other").count() == 1
+        p.click("#gear")
+
+
+def test_drawing_tools(browser):
+    p = open_page(browser)
+    p.click('#now [data-v="3"]')
+    p.click("#day .go-full")
+    paths = lambda: p.locator("#ig path").count()
+
+    def line(y):
+        b = p.locator("#sheet").bounding_box()
+        p.mouse.move(b["x"] + 60, b["y"] + y)
+        p.mouse.down()
+        p.mouse.move(b["x"] + 360, b["y"] + y, steps=6)
+        p.mouse.up()
+
+    assert p.locator("#hint").is_visible()
+    for i in range(3):
+        p.click(f"#wd{i}")
+        line(60 + 40 * i)
+    p.click("#tl2")
+    # The whole height of the sheet can be drawn on
+    line(p.locator("#sheet").bounding_box()["height"] - 10)
+    assert paths() == 4 and not p.locator("#hint").is_visible()
+    tall = p.eval_on_selector_all("#ig path", "a => a.map(e => e.getBBox().height)")
+    assert tall[0] < tall[1] < tall[2], tall
+    with p.expect_download() as d:
+        p.click("[data-a=inksave]")
+    assert d.value.suggested_filename.endswith(".png")
+    assert open(d.value.path(), "rb").read(8) == b"\x89PNG\r\n\x1a\n"
+    # Widths survive a visit and a backup
+    p.wait_for_timeout(200)
+    p.reload()
+    p.wait_for_timeout(500)
+    kept = p.eval_on_selector_all("#ig path", "a => a.map(e => e.getBBox().height)")
+    assert len(kept) == 4 and all(abs(a - b) < 0.3 for a, b in zip(kept, tall)), (kept, tall)
+    p.click("#gear")
+    p.click("#set-data")
+    with p.expect_download() as d:
+        p.click("#w-backup")
+    saved = json.load(open(d.value.path()))
+    assert [s.get("w") for s in next(v for v in saved["ink"].values() if len(v) == 4)] == [0.5, None, 2.2, 2.2], saved["ink"].keys()
+    p.click("#gear")
+    # Erasing everything asks, a touch elsewhere calls it off, and undo brings it back
+    p.click("#inkclear")
+    assert paths() == 4
+    p.click("#tl0")
+    assert not p.locator("#inkclear.ask1").count()
+    p.click("#inkclear")
+    p.click("#inkclear")
+    assert paths() == 0 and p.locator("#hint").is_visible()
+    p.click("[data-a=inkback]")
+    assert paths() == 4
 
 
 def test_calendar_file(browser):

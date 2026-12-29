@@ -117,7 +117,7 @@ const untimedTasks = k =>
     .join('') + adderHtml('d:' + k);
 
 const logBox = (k, r) =>
-  `<div class="lg hh"><textarea class="log" id="log" data-j="${k}" ${r ? `rows="${r}"` : ''} placeholder="${tr('write')}" aria-label="${tr('log')}">${escapeHtml(state.J[k] || '')}</textarea><button class="ib hv" data-a="tomap" aria-label="${tr('lineToMap')}" title="${tr('lineToMap')}">${ICONS.map}</button></div>`;
+  `<div class="lg hh"><textarea class="log" id="log" data-j="${k}" ${r ? `rows="${r}"` : ''} placeholder="${tr('writeHere')}" aria-label="${tr('notes')}">${escapeHtml(state.J[k] || '')}</textarea><button class="ib hv" data-a="tomap" aria-label="${tr('lineToMap')}" title="${tr('lineToMap')}">${ICONS.map}</button></div>`;
 
 function renderCalendar() {
   const w = state.week,
@@ -236,19 +236,13 @@ function renderCalendar() {
         ? columnHeader(
             2,
             name,
-            addButton('d:' + k, tr('addDay')) +
-              `<button class="ib" data-a="sheet" aria-label="${tr('openSheet')}" title="${tr('openSheet')}">${ICONS.open}</button>`,
+            `<button class="ib go-full" data-a="sheet" aria-label="${tr('fullDay')}" title="${tr('fullDay')}">${ICONS.open}${ink[k]?.length ? '' : `<span>${tr('fullDay')}</span>`}</button>`,
           ) +
-          `<div class="sc" data-sc="d${k}"><div class="un" data-drop="d:${k}">${untimedTasks(k)}</div>${hourStrip(k)}${logBox(k)}${ink[k]?.length ? `<button class="th" data-a="sheet" aria-label="${tr('openDrawing')}"><svg viewBox="${pageViewBox(k, 1)}"><rect ${pageRect(k)} fill="none" stroke="var(--line)" vector-effect="non-scaling-stroke"/>${strokesSvg(k)}</svg></button>` : ''}</div>`
-        : `<div class="full"><div class="fl" data-sc="f${k}"><button class="mut b" data-a="up" data-v="3">‹ ${tr('week', { n: weekNumber(w) })}</button><div class="hh fh"><h1 class="b">${name}</h1>${addButton('d:' + k, tr('addDay'))}</div><div class="un" data-drop="d:${k}">${untimedTasks(k)}</div>${hourStrip(k)}</div><div class="fr"><div class="tl">${tr(
-            'pens',
-          )
-            .map(
-              (t, i) =>
-                `<button class="ib" id="tl${i}" data-a="tool" data-v="${i}" aria-pressed="${penTool === i}" aria-label="${t}" title="${t}" style="color:${INK_COLORS[i] || 'inherit'}">${i < 3 ? ICONS.pen : ICONS.rub}</button>`,
-            )
-            .join(
-              '',
-            )}<button class="ib" data-a="inkback" aria-label="${tr('undoStroke')}" title="${tr('undoStroke')}">${ICONS.undo}</button><small class="b" id="tip" aria-live="polite">${tip}</small></div>${logBox(k, Math.min(8, Math.max(2, (state.J[k] || '').split('\n').length + 1)))}<svg id="sheet" viewBox="${pageViewBox(k, 1)}" preserveAspectRatio="xMinYMin meet" role="img" aria-label="${tr('drawArea')}"><rect ${pageRect(k)} fill="transparent" stroke="var(--mut)" vector-effect="non-scaling-stroke"/><g id="ig">${strokesSvg(k)}</g><path id="lv" d="M0 0" fill="${INK_COLORS[penTool] || 'transparent'}"/></svg></div></div>`;
+          `<div class="sc" data-sc="d${k}"><div class="un" data-drop="d:${k}">${untimedTasks(k)}${freePlace('d:' + k)}</div>${hourStrip(k)}${logBox(k)}${ink[k]?.length ? `<button class="th" data-a="sheet" aria-label="${tr('openDrawing')}" title="${tr('fullDay')}"><svg viewBox="${pageViewBox(k, 1)}"><rect ${pageRect(k)} fill="none" stroke="var(--line)" vector-effect="non-scaling-stroke"/>${strokesSvg(k)}</svg></button>` : ''}</div>`
+        : fullDay(k);
   fitCalendar();
+  if (D0 === 4) {
+    watchFolds();
+    fitSheet();
+  }
 }

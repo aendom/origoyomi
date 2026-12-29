@@ -239,7 +239,10 @@ document.addEventListener('keydown', e => {
     } else if (mapMode) {
       mapMode = null;
       renderMap();
-    }
+    } else if (clearAsked) askClear(false);
+    else if (typing) x.blur();
+    else if (state.tab === 'time' && state.depth === 4 && !document.querySelector('dialog[open]'))
+      actions.up(3);
   }
   if (e.key === 'Delete' && !typing && state.tab === 'map' && state.sel) removeSelected();
   if ((e.key === 'Enter' || e.key === ' ') && d.n) {
@@ -321,4 +324,9 @@ document.addEventListener('pointerover', e => {
     .querySelectorAll('button.vb')
     .forEach(b => b.classList.toggle('faint', !!id && b.dataset.bar !== id));
   document.querySelectorAll(PIECES).forEach(t => t.classList.toggle('faint', !!bar && projectOf(t) !== id));
+});
+
+// Anywhere else calls off the question before erasing a drawing
+document.addEventListener('pointerdown', e => {
+  if (clearAsked && !e.target.closest?.('#inkclear')) askClear(false);
 });

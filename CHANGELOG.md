@@ -2,6 +2,18 @@
 
 Versions follow [Semantic Versioning](https://semver.org). Before 1.0, features may change.
 
+## 0.21.0 - 2026-12-29
+
+- Full day: hours, tasks and notes, and a drawing as tall as the window. "Full day" opens it from the day.
+- Its date comes in three looks: strip, box or three folds. Today is in colour, any other day in ink. The month and the
+  year open their own view.
+- The way out is a button beside the week, whose days change the page without closing it. Escape closes it too.
+- Drawing tools: three widths for the three colours, download as PNG, and erase everything, which asks and can be undone.
+- An empty place always waits after the last task of a day.
+- Settings in a new order: Appearance for how the planner looks, Dates for how days look. The lines between year, month,
+  week and day can be thin, medium or thick, and the compact logo closes each page.
+- Today is in colour in the header too.
+
 ## 0.20.0 - 2026-12-29
 
 - Today is a box of colour in the month, the week and Habits. Appearance can extend it along the whole row.
