@@ -2,6 +2,10 @@
 
 Versions follow [Semantic Versioning](https://semver.org). Before 1.0, features may change.
 
+## 0.19.1 - 2026-12-29
+
+- With the name on the spine, the paper between the columns no longer sits a few pixels away from the paper inside them.
+
 ## 0.19.0 - 2026-12-29
 
 - The paper fits the content: a day of the month, a task or an hour is one square, and the lines between year, month,

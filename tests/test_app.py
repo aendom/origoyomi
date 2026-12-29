@@ -480,6 +480,28 @@ def test_everything_sits_on_the_paper(browser):
             assert p.evaluate(find, rows[tab]) == [], (width, tab)
 
 
+def test_one_paper_behind_everything(browser):
+    """Each scrolling column has its own paper: it must continue the one of the page, wherever the name goes."""
+    for mark in ("foot", "spine", "ink", "bar", "none"):
+        p = open_page(browser)
+        p.evaluate(
+            "m => { localStorage.agendaLook = JSON.stringify({ ...JSON.parse(localStorage.agendaLook), mark: m }) }", mark
+        )
+        p.reload()
+        for tab in ("time", "proj", "hab"):
+            p.click(f"#tab-{tab}")
+            if tab == "time":
+                p.click("#now button >> nth=3")
+            p.wait_for_timeout(500)
+            shifts = p.evaluate(
+                """() => { const at = e => { const r = e.getBoundingClientRect(); return [r.left, r.top] },
+                    [x, y] = at(document.querySelector('#app'));
+                return [...document.querySelectorAll('.sc')].filter(e => e.offsetParent).map(at)
+                  .map(([a, b]) => [(a - x) % 20, (b - y) % 20]) }"""
+            )
+            assert shifts and all(s == [0, 0] for s in shifts), (mark, tab, shifts)
+
+
 def test_calendar_file(browser):
     p = open_page(browser)
     p.click("#gear")

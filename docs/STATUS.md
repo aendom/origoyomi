@@ -1,6 +1,6 @@
 # Status
 
-**Version:** 0.19.0. **Stage:** working prototype, used and adjusted by the owner. Public on
+**Version:** 0.19.1. **Stage:** working prototype, used and adjusted by the owner. Public on
 GitHub, not final. GitHub has 0.18.1; later versions wait until the five improvements of the roadmap are done.
 
 ## Works today

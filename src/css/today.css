@@ -132,16 +132,16 @@ main {
     padding-inline-start: 186px;
   }
   body[data-mark='spine'] {
-    padding-inline-start: 56px;
+    padding-inline-start: 60px;
   }
   [data-mark='spine'] header,
   [data-mark='spine'] #time,
   [data-mark='spine'] #proj,
   [data-mark='spine'] #hab {
-    padding-inline-start: 28px;
+    padding-inline-start: 20px;
   }
   [data-mark='spine'] .mt {
-    left: 28px;
+    left: 20px;
   }
 }
 [data-mark='spine'] #mark {
@@ -149,7 +149,7 @@ main {
   left: 0;
   top: 0;
   bottom: 0;
-  width: 56px;
+  width: 60px;
   writing-mode: vertical-rl;
   align-items: center;
   align-content: center;
