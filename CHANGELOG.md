@@ -4,6 +4,7 @@ Versions follow [Semantic Versioning](https://semver.org). Before 1.0, features 
 
 ## 0.18.0 - 2026-12-28
 
+- First version on GitHub.
 - The bars of the year beside the month carry the name of their project, and a click opens it.
 - Projects that do not coincide share a lane. The year takes more room only when many coincide.
 - Pointing at a task highlights its project in the year; pointing at a project highlights its tasks.

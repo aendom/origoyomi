@@ -20,6 +20,8 @@ design, programming and art, and is open source so that anyone can use it and ma
   <img src="docs/images/day.png" alt="A day open beside its week, its month and the year">
 </picture>
 
+**[Open it in your browser](https://aendom.github.io/origoyomi/)**
+
 **Work in progress.** It works, but it is not final. See [where it stands](docs/STATUS.md).
 
 ## What it does
@@ -37,7 +39,7 @@ design, programming and art, and is open source so that anyone can use it and ma
 
 ## Run it
 
-Open `dist/index.html` in a browser. There is no server and nothing to install.
+Use it [online](https://aendom.github.io/origoyomi/), or download the project and open `dist/index.html` in a browser. There is no server and nothing to install.
 
 To change it, edit `src/` and rebuild. This needs Python 3 and no packages:
 

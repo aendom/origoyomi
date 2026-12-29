@@ -1,6 +1,7 @@
 # Status
 
-**Version:** 0.18.0. **Stage:** working prototype, used and adjusted by the owner. Not public yet.
+**Version:** 0.18.0. **Stage:** working prototype, used and adjusted by the owner. Public on
+GitHub, not final.
 
 ## Works today
 

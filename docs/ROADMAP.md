@@ -11,8 +11,7 @@ The order the owner has agreed to. No dates. An idea enters here when its propos
 
 - A palette from the logo: [proposal](proposals/0007-logo-palette.md), after the logo is chosen.
 - Tutorial for the four areas: [proposal](proposals/0006-tutorial.md), asked for by the owner, to be designed later.
-- First public version on GitHub.
-- A demo page that can be installed from the browser on Windows, Linux and Android, and works offline.
+- The online page can be installed from the browser on Windows, Linux and Android, and works offline.
 
 ## Later
 

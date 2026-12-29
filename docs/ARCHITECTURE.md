@@ -56,3 +56,8 @@ Drawings are the exception: strokes go to `ink` and IndexedDB, and have their ow
   Words in `{braces}` are filled in by the code and may move. Keep every list at the same length.
 - **A button:** add `data-a="thing"` to the HTML and `thing` to `actions`.
 - **A field on tasks:** make it optional, so old data still loads, and describe it in `DATA.md`.
+
+## The online page
+
+GitHub Pages serves the `main` branch as it is. `index.html` at the root only sends visitors to `dist/`, so every push to
+`main` with a fresh build updates the page. `.nojekyll` stops GitHub from processing the files.
