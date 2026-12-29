@@ -10,9 +10,7 @@ Five improvements the owner asked for on 2026-12-29, solved one at a time and in
 the group is ready.
 
 1. **Paper that fits the content.** Done in 0.19.0.
-2. **Today and weekends** (*design first*). Today as a filled box in the month and in the week, always clear beside
-   the box of the selected day. In Appearance, "Semana inglesa" with three choices: every day the same; Saturday and Sunday
-   different; Saturday faint and Sunday stronger. The difference can be a tint or a faint pattern of dots or lines.
+2. **Today and weekends.** Done in 0.20.0.
 3. **Drawing that explains itself** (*design first*). The way into the drawing page is hard to recognise for someone new.
    Also a button to erase the whole drawing, beside the eraser.
 4. **Width of the dividing lines.** An option in Appearance for the lines between year, month, week and day only.

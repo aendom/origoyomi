@@ -2,6 +2,11 @@
 
 Versions follow [Semantic Versioning](https://semver.org). Before 1.0, features may change.
 
+## 0.20.0 - 2026-12-29
+
+- Today is a box of colour in the month, the week and Habits. Appearance can extend it along the whole row.
+- Appearance has the weekend: no shade, a soft Saturday with a stronger Sunday, or both days shaded.
+
 ## 0.19.1 - 2026-12-29
 
 - With the name on the spine, the paper between the columns no longer sits a few pixels away from the paper inside them.

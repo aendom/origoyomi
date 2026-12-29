@@ -65,6 +65,10 @@ const PALETTES = {
 
 const PAPERS = ['dots', 'grid', 'lines', 'blank'];
 
+const TODAY_MARKS = ['box', 'row'];
+
+const WEEKENDS = ['none', 'step', 'full'];
+
 const root = document.documentElement;
 
 const darkQuery = matchMedia('(prefers-color-scheme:dark)');
@@ -78,6 +82,8 @@ let settings = {
     order: 'ymd',
     week: true,
     mark: 'foot',
+    today: 'box',
+    weekend: 'none',
   },
   settingsOpen = false,
   settingsPage = '',
@@ -159,6 +165,8 @@ const appearanceHtml = c => {
       .join('');
   return `${settingsBack('appearance')}
 <h3>${tr('paper')}</h3><div class="g" style="grid-template-columns:repeat(4,1fr)">${papers}</div>
+<h3>${tr('todayMark')}</h3>${choices('today', TODAY_MARKS, tr('todayMarks'), v => `<span class="tdp ${v}"><b>${new Date().getDate()}</b></span>`)}
+<h3>${tr('weekend')}</h3>${choices('weekend', WEEKENDS, tr('weekends'), v => `<span class="wkp w-${v}">${'<i></i>'.repeat(7)}</span>`)}
 <h3>${tr('color')}</h3><div class="g" style="grid-template-columns:1fr 1fr">${palettes}</div>
 <h3>${tr('light')}</h3><div class="g" style="grid-template-columns:1fr 1fr">${lights}</div>`;
 };

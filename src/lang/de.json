@@ -382,5 +382,16 @@
     "Agua": "Wasser",
     "vasos": "Gläser",
     "Sin pantalla de noche": "Abends kein Bildschirm"
-  }
+  },
+  "todayMark": "Heute",
+  "todayMarks": [
+    "Zahl",
+    "Ganze Zeile"
+  ],
+  "weekend": "Wochenende",
+  "weekends": [
+    "Ohne Ton",
+    "Samstag hell",
+    "Beide Tage"
+  ]
 }

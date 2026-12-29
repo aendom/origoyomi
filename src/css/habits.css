@@ -86,7 +86,7 @@
 }
 .hd7 .now,
 .hd7 .now b {
-  background: var(--ink);
+  background: var(--p1);
   color: var(--bg);
 }
 .hd7 .out:not(.now) {
@@ -314,11 +314,11 @@
   .hd7 span b {
     color: transparent;
   }
-  .hd7 .mo b,
-  .hd7 .now b {
+  .hd7 .mo b {
     color: var(--ink);
   }
   .hd7 .now b {
+    color: var(--p1);
     font-weight: 700;
   }
   .hd7 .now {

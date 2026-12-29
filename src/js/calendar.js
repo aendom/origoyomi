@@ -189,7 +189,7 @@ function renderCalendar() {
                   T = dayTasks(q);
                 return monthOf(dt) !== state.month && monthOf(dt) >= 0
                   ? ''
-                  : `<div class="md ${monthOf(dt) !== state.month ? 'out' : ''}" data-blank="d:${q}" data-drop="d:${q}"><button class="mn ${D0 === 3 && q === k ? 'on' : isT(dt) ? 'now' : 'b'}" data-a="mday" data-v="${q}" aria-label="${tr('open', { x: dayTitle(dt) })}"><span>${dt.getDate()}</span>${l}</button><div class="mw">${T.map(t => taskLine(t, q)).join('')}${adderHtml('d:' + q)}</div></div>`;
+                  : `<div class="md d${d} ${monthOf(dt) !== state.month ? 'out' : ''}" data-blank="d:${q}" data-drop="d:${q}"><button class="mn ${D0 === 3 && q === k ? 'on' : ''} ${isT(dt) ? 'now' : ''}" data-a="mday" data-v="${q}" aria-label="${tr('open', { x: dayTitle(dt) })}"><span>${dt.getDate()}</span>${l}</button><div class="mw">${T.map(t => taskLine(t, q)).join('')}${adderHtml('d:' + q)}</div></div>`;
               })
               .join('')}</div></div>`;
           })
@@ -224,7 +224,7 @@ function renderCalendar() {
             const q = w + '-' + d,
               j = (state.J[q] || '').trim().split('\n')[0],
               T = dayTasks(q);
-            return `<div class="dy hh" data-blank="d:${q}" data-drop="d:${q}"><button class="dn7 ${D0 === 3 && state.day === d ? 'on' : isT(dateOf(w, d)) ? 'now' : ''}" data-a="day" data-v="${d}" aria-label="${tr('open', { x: dayTitle(dateOf(w, d)) })}">${dateOf(w, d).getDate()}<span>${l}</span></button><div>${T.map(t => taskLine(t, q)).join('')}${j ? `<button class="jl" data-a="day" data-v="${d}">${escapeHtml(j)}</button>` : ''}${adderHtml('d:' + q)}</div>${addButton('d:' + q, `${tr('add')}: ${dayTitle(dateOf(w, d))}`)}</div>`;
+            return `<div class="dy d${d} hh" data-blank="d:${q}" data-drop="d:${q}"><button class="dn7 ${D0 === 3 && state.day === d ? 'on' : ''} ${isT(dateOf(w, d)) ? 'now' : ''}" data-a="day" data-v="${d}" aria-label="${tr('open', { x: dayTitle(dateOf(w, d)) })}">${dateOf(w, d).getDate()}<span>${l}</span></button><div>${T.map(t => taskLine(t, q)).join('')}${j ? `<button class="jl" data-a="day" data-v="${d}">${escapeHtml(j)}</button>` : ''}${adderHtml('d:' + q)}</div>${addButton('d:' + q, `${tr('add')}: ${dayTitle(dateOf(w, d))}`)}</div>`;
           })
           .join('')}</div>`;
   const name = dayTitle(dt);

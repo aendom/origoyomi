@@ -382,5 +382,16 @@
     "Agua": "水",
     "vasos": "杯",
     "Sin pantalla de noche": "夜は画面を見ない"
-  }
+  },
+  "todayMark": "今日",
+  "todayMarks": [
+    "数字",
+    "行全体"
+  ],
+  "weekend": "週末",
+  "weekends": [
+    "なし",
+    "土曜は淡く",
+    "土日とも"
+  ]
 }

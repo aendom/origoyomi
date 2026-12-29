@@ -228,6 +228,9 @@ main {
 #set .g.four {
   grid-template-columns: repeat(4, 1fr);
 }
+#set .g.two {
+  grid-template-columns: 1fr 1fr;
+}
 #set .g.three {
   grid-template-columns: repeat(3, 1fr);
 }
@@ -317,6 +320,41 @@ main {
   top: 5px;
   width: 18px;
   height: 4px;
+}
+/* A row of the month with today in it */
+.tdp {
+  display: flex;
+  align-items: center;
+  width: 76px;
+  height: 20px;
+  border-block: 1px solid var(--line);
+}
+.tdp.row {
+  background: color-mix(in srgb, var(--p1) 14%, transparent);
+}
+.ch .tdp b {
+  width: 28px;
+  background: var(--p1);
+  color: var(--bg);
+  font-size: 14px;
+  line-height: 20px;
+}
+/* Seven days, the last two shaded */
+.wkp {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  width: 100%;
+  height: 100%;
+}
+.wkp i + i {
+  border-inline-start: 1px solid var(--line);
+}
+.wkp.w-step i:nth-child(6) {
+  background: color-mix(in srgb, var(--ink) 9%, transparent);
+}
+.wkp.w-step i:nth-child(7),
+.wkp.w-full i:nth-child(n + 6) {
+  background: color-mix(in srgb, var(--ink) 22%, transparent);
 }
 .rows {
   margin-bottom: 20px;

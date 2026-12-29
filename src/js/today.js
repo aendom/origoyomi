@@ -57,6 +57,8 @@ const foldWatcher = new ResizeObserver(foldStrips);
 const showToday = () => {
   $('now').innerHTML = todayHtml();
   $('now').hidden = settings.date === 'none';
+  document.body.dataset.today = settings.today;
+  document.body.dataset.weekend = settings.weekend;
   document.body.dataset.mark = settings.mark === 'ink' ? 'spine' : settings.mark;
   document.body.dataset.ink = settings.mark === 'ink';
   document.body.dataset.date = settings.date;
@@ -67,7 +69,7 @@ const showToday = () => {
 };
 
 const choices = (key, values, names, picture) =>
-  `<div class="g ${values.length > 4 ? 'three' : 'four'}">${values
+  `<div class="g ${{ 2: 'two', 4: 'four' }[values.length] || 'three'}">${values
     .map(
       (v, i) =>
         `<button class="ch" id="l-${key}-${v}" data-a="look" data-k="${key}" data-v="${v}" aria-pressed="${settings[key] === v}"><span>${picture(v)}</span>${names[i]}</button>`,

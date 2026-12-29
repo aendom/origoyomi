@@ -382,5 +382,16 @@
     "Agua": "Acqua",
     "vasos": "bicchieri",
     "Sin pantalla de noche": "Niente schermi la sera"
-  }
+  },
+  "todayMark": "Oggi",
+  "todayMarks": [
+    "Numero",
+    "Riga intera"
+  ],
+  "weekend": "Fine settimana",
+  "weekends": [
+    "Senza tono",
+    "Sabato tenue",
+    "Due giorni"
+  ]
 }

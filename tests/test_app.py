@@ -502,6 +502,32 @@ def test_one_paper_behind_everything(browser):
             assert shifts and all(s == [0, 0] for s in shifts), (mark, tab, shifts)
 
 
+def test_today_and_weekends(browser):
+    p = open_page(browser)
+    p.click("#now button >> nth=3")
+    paint = lambda s: p.eval_on_selector(s, "e => getComputedStyle(e).backgroundColor")
+    clear = "rgba(0, 0, 0, 0)"
+    # Today is also the chosen day at first, and keeps its colour when another one is chosen
+    for area in ("#month .mn", "#week .dn7"):
+        assert p.locator(f"{area}.now.on").count() == 1
+    today = paint("#week .now")
+    p.locator("#week .dn7:not(.now)").first.click()
+    assert paint("#week .now") == paint("#month .now") == today != paint("#week .dn7.on")
+    p.click("#gear")
+    p.click("#set-look")
+    assert paint("#week .dy:has(> .now)") == paint("#week .d6") == clear
+    p.click("#l-today-row")
+    assert paint("#week .dy:has(> .now)") != clear and paint("#month .md:has(> .now)") != clear
+    p.click("#l-today-box")
+    p.click("#l-weekend-step")
+    assert clear != paint("#month .d5:not(:has(.now))") != paint("#month .d6:not(:has(.now))") != clear
+    assert paint("#month .d4:not(:has(.now))") == clear
+    p.click("#l-weekend-full")
+    assert paint("#month .d5:not(:has(.now))") == paint("#month .d6:not(:has(.now))") != clear
+    p.reload()
+    assert p.evaluate("[document.body.dataset.today, document.body.dataset.weekend]") == ["box", "full"]
+
+
 def test_calendar_file(browser):
     p = open_page(browser)
     p.click("#gear")

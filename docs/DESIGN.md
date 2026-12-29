@@ -30,6 +30,12 @@ The reference is a Japanese paper planner: quiet, precise, one ink, plenty of pa
 
 A click on a day symbol goes ○, ⊗, ⊙, ○. This order is deliberate.
 
+## Today and weekends
+
+Today takes the second colour of the palette as a filled box with the text in the colour of the paper. It is the only use
+of a project's colour for something else; the box with a number keeps them apart. Weekends are 5 % or 10 % of ink over
+the paper: more than that and the muted text of finished tasks loses contrast.
+
 ## The square
 
 Every row is a whole number of 20 px squares: 1 for a day of the month, a task or an hour, 2 for the number of a day,

@@ -11,6 +11,10 @@ What has been decided and why. What comes next is in [ROADMAP.md](ROADMAP.md).
 - **One square for everything.** Rows, columns and paper share a 20 px square, as in a Hobonichi. A 24 px square was
   designed and refused because the month no longer fits a screen, and so was paper only behind notes and drawings
   because the planner stops feeling like a notebook.
+- **Today is coloured, the chosen day is ink.** Today wins when both are the same day, which is how the planner opens.
+  Ink for today with an outline for the chosen day was refused. The box along the whole row is a choice, for people who
+  need more help to find the day.
+- **Weekends are shaded, not patterned.** Diagonal lines compete with the text and fine dots mix with dotted paper.
 - **One general kanban.** Each card carries its project's colour.
 - **Tasks can wait inside a project.** They reach the kanban only when sent there.
 - **Status by shape, not colour.** Colour already identifies the project.

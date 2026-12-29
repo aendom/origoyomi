@@ -1,6 +1,6 @@
 # Status
 
-**Version:** 0.19.1. **Stage:** working prototype, used and adjusted by the owner. Public on
+**Version:** 0.20.0. **Stage:** working prototype, used and adjusted by the owner. Public on
 GitHub, not final. GitHub has 0.18.1; later versions wait until the five improvements of the roadmap are done.
 
 ## Works today
@@ -10,7 +10,7 @@ calendar export.
 
 ## Just finished
 
-Rows and paper on one square, project names on the bars of the year, opening on today, the logo and its [guide](BRAND.md), the date in the header, and settings divided into pages.
+Today as a box of colour, weekends, rows and paper on one square, project names on the bars of the year, opening on today, the logo and its [guide](BRAND.md), the date in the header, and settings divided into pages.
 
 ## Waiting for the owner
 

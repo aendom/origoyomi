@@ -277,9 +277,6 @@ button.vb {
 .dn7:hover {
   box-shadow: inset 0 -3px var(--ink);
 }
-.dn7.now {
-  color: var(--p1);
-}
 .dy > div {
   flex: 1;
 }
@@ -667,11 +664,6 @@ button.vb {
 .mn.on span {
   color: inherit;
 }
-.mn.now,
-.mn.now span {
-  color: var(--p1);
-  font-weight: 700;
-}
 .mn:hover span {
   text-decoration: underline;
 }
@@ -751,4 +743,27 @@ button.vb {
   .un .tk {
     padding-inline-end: 20px;
   }
+}
+/* Today is a box of colour, on its number or along its whole row. If it is also the chosen day, ink underlines it. */
+#time .now {
+  background: var(--p1) !important;
+}
+#time .now,
+#time .now span {
+  color: var(--bg) !important;
+  opacity: 1;
+}
+#time .now.on {
+  box-shadow: inset 0 -3px var(--ink);
+}
+/* The weekend, in one tone or two. The paper shows through. */
+[data-weekend='step'] :is(.md, .dy).d5 {
+  background-color: color-mix(in srgb, var(--ink) 5%, transparent);
+}
+[data-weekend='step'] :is(.md, .dy).d6,
+[data-weekend='full'] :is(.md, .dy):is(.d5, .d6) {
+  background-color: color-mix(in srgb, var(--ink) 10%, transparent);
+}
+[data-today='row'] #time :is(.md, .dy):has(> .now) {
+  background-color: color-mix(in srgb, var(--p1) 12%, transparent);
 }

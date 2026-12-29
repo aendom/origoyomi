@@ -382,5 +382,16 @@
     "Agua": "Water",
     "vasos": "glasses",
     "Sin pantalla de noche": "No screens at night"
-  }
+  },
+  "todayMark": "Today",
+  "todayMarks": [
+    "Number",
+    "Whole row"
+  ],
+  "weekend": "Weekend",
+  "weekends": [
+    "No shade",
+    "Soft Saturday",
+    "Both days"
+  ]
 }
