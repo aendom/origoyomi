@@ -236,13 +236,16 @@ def test_changing_the_month_moves_nothing(browser):
 
 
 def test_january_starts_with_december(browser):
-    for when, days in (("2026-12-29T12:00:00", 35), ("2027-01-03T12:00:00", 35), ("2027-01-04T12:00:00", 31)):
+    for when, first in (("2026-12-29T12:00:00", "28"), ("2027-01-03T12:00:00", "28"), ("2027-01-04T12:00:00", "1")):
         p = open_page(browser)
         p.clock.set_fixed_time(when)
         p.reload()
         p.click("#tab-hab")
         p.click("#hm-0")
-        assert p.locator("#hab .hd7 > span").count() == days, when
+        days = p.locator("#hab .hd7 b")
+        assert (days.count(), days.first.inner_text()) == (31, first), when
+        p.click("#hy")
+        assert not p.locator("#hab .hs [aria-current], #hab .hs .on").count(), "the year marks no month"
 
 
 def test_numbers_stand_in_their_squares(browser):

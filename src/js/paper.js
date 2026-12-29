@@ -65,33 +65,27 @@ function fitProjects() {
 }
 
 // A day takes two squares of the paper, or one where two do not fit, so that its number always stands in a square. Every
-// month of a year uses the same frame: changing the month moves nothing. Until its first week is over, January
-// 2027 also shows the end of 2026. The frame keeps room for those days where it can, and elsewhere that month takes days of one square.
-const MONTH_DAYS = 31;
-
+// month is the same: changing it moves nothing.
 function fitHabits() {
   const hab = $('hab'),
     room = roomInside(hab),
-    n = habitDays().length,
-    // The narrowest column for the names, and what the totals need
-    space = room - 7 * SQUARE - 24,
+    wide = innerWidth > 1000,
     pair = 2 * SQUARE,
-    usual = pair * MONTH_DAYS <= space ? pair : SQUARE,
-    most = state.y === 2027 && habitsStarting() ? MONTH_DAYS + 4 : MONTH_DAYS,
-    frame = usual * (usual * most <= space ? most : MONTH_DAYS),
-    day = usual * n <= frame ? usual : SQUARE,
+    // The narrowest column for the names, and what the totals need
+    pairs = wide && pair * MONTH_DAYS <= room - 7 * SQUARE - 24,
+    frame = (pairs ? pair : SQUARE) * MONTH_DAYS,
     names = inSquares(room - 24 - frame),
     set = (name, value) => hab.style.setProperty(name, value);
-  if (innerWidth <= 1000) {
+  hab.classList.toggle('squares', wide);
+  hab.classList.toggle('pairs', pairs);
+  if (!wide) {
     hab.style.removeProperty('--hg');
-    set('--slots', Math.max(n, MONTH_DAYS));
-    hab.classList.remove('pairs', 'squares');
     return;
   }
   // Days of one square leave width over: it stays empty after the totals
   set(
     '--hg',
-    usual === pair
+    pairs
       ? `${names}px ${frame}px minmax(0,1fr)`
       : `${Math.min(names, 15 * SQUARE)}px ${frame}px minmax(0,${pair}px)`,
   );
@@ -99,9 +93,6 @@ function fitHabits() {
   const late = Math.max(0, 11 * SQUARE - names);
   set('--late', late + 'px');
   set('--strip', inSquares((frame - late - pair) / 12) + 'px');
-  set('--slots', frame / day);
-  hab.classList.add('squares');
-  hab.classList.toggle('pairs', day === pair);
 }
 
 const fitPaper = () => {

@@ -27,16 +27,21 @@ const markHabit = (h, k) => {
   else delete h.d[k];
 };
 
-// The planner starts on 28 December 2026. January shows those days until its first week is over, while they can be marked.
+// Every month has room for 31 days
+const MONTH_DAYS = 31;
+
+// The planner starts on 28 December 2026. Until its first week is over, January shows those days in place of its last ones.
 const habitsStarting = () => weekOfDate(new Date()) < 1;
 
 // The days of the month on screen
 const habitDays = () =>
-  weeksOfMonth(state.month).flatMap(w =>
-    [0, 1, 2, 3, 4, 5, 6]
-      .map(d => ({ w, d, k: w + '-' + d, date: dateOf(w, d) }))
-      .filter(x => monthOf(x.date) === state.month || (habitsStarting() && monthOf(x.date) < 0)),
-  );
+  weeksOfMonth(state.month)
+    .flatMap(w =>
+      [0, 1, 2, 3, 4, 5, 6]
+        .map(d => ({ w, d, k: w + '-' + d, date: dateOf(w, d) }))
+        .filter(x => monthOf(x.date) === state.month || (habitsStarting() && monthOf(x.date) < 0)),
+    )
+    .slice(0, MONTH_DAYS);
 
 const habitYear = h => {
   const from = state.y === 2027 ? 0 : firstWeek(state.y);
@@ -67,7 +72,7 @@ function renderHabits() {
     )
       .map((m, i) => {
         const v = yearStart() + i,
-          on = v === state.month;
+          on = !year && v === state.month;
         return `<button id="hm-${i}" data-a="habitMonth" data-v="${v}" aria-label="${tr('months')[i]}" ${on ? 'aria-current="true"' : ''}><span class="${on ? 'on' : 'b'}"><i>${m}</i><i>${tr('monthInitials')[i]}</i></span></button>`;
       })
       .join('')}</nav>`,

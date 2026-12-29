@@ -1755,7 +1755,7 @@ dialog input {
   display: flex;
 }
 .hd7 span {
-  flex: 0 0 calc(100% / var(--slots, 31));
+  flex: 0 0 calc(100% / 31);
   text-align: center;
   font-size: 14px;
   line-height: 20px;
@@ -1803,7 +1803,7 @@ dialog input {
   text-decoration: underline;
 }
 .hc button {
-  flex: 0 0 calc(100% / var(--slots, 31));
+  flex: 0 0 calc(100% / 31);
   height: 79px;
   display: flex;
   align-items: flex-end;
@@ -1920,7 +1920,7 @@ dialog input {
   font-size: 14px;
 }
 .pairs .hd7 span {
-  padding-inline-end: calc(100% / var(--slots, 31) - 20px);
+  padding-inline-end: calc(100% / 31 - 20px);
 }
 .pairs .hd7 .now {
   background: linear-gradient(var(--p1), var(--p1)) 0 / 20px 100% no-repeat;
@@ -4348,33 +4348,27 @@ function fitProjects() {
 }
 
 // A day takes two squares of the paper, or one where two do not fit, so that its number always stands in a square. Every
-// month of a year uses the same frame: changing the month moves nothing. Until its first week is over, January
-// 2027 also shows the end of 2026. The frame keeps room for those days where it can, and elsewhere that month takes days of one square.
-const MONTH_DAYS = 31;
-
+// month is the same: changing it moves nothing.
 function fitHabits() {
   const hab = $('hab'),
     room = roomInside(hab),
-    n = habitDays().length,
-    // The narrowest column for the names, and what the totals need
-    space = room - 7 * SQUARE - 24,
+    wide = innerWidth > 1000,
     pair = 2 * SQUARE,
-    usual = pair * MONTH_DAYS <= space ? pair : SQUARE,
-    most = state.y === 2027 && habitsStarting() ? MONTH_DAYS + 4 : MONTH_DAYS,
-    frame = usual * (usual * most <= space ? most : MONTH_DAYS),
-    day = usual * n <= frame ? usual : SQUARE,
+    // The narrowest column for the names, and what the totals need
+    pairs = wide && pair * MONTH_DAYS <= room - 7 * SQUARE - 24,
+    frame = (pairs ? pair : SQUARE) * MONTH_DAYS,
     names = inSquares(room - 24 - frame),
     set = (name, value) => hab.style.setProperty(name, value);
-  if (innerWidth <= 1000) {
+  hab.classList.toggle('squares', wide);
+  hab.classList.toggle('pairs', pairs);
+  if (!wide) {
     hab.style.removeProperty('--hg');
-    set('--slots', Math.max(n, MONTH_DAYS));
-    hab.classList.remove('pairs', 'squares');
     return;
   }
   // Days of one square leave width over: it stays empty after the totals
   set(
     '--hg',
-    usual === pair
+    pairs
       ? `${names}px ${frame}px minmax(0,1fr)`
       : `${Math.min(names, 15 * SQUARE)}px ${frame}px minmax(0,${pair}px)`,
   );
@@ -4382,9 +4376,6 @@ function fitHabits() {
   const late = Math.max(0, 11 * SQUARE - names);
   set('--late', late + 'px');
   set('--strip', inSquares((frame - late - pair) / 12) + 'px');
-  set('--slots', frame / day);
-  hab.classList.add('squares');
-  hab.classList.toggle('pairs', day === pair);
 }
 
 const fitPaper = () => {
@@ -4894,16 +4885,21 @@ const markHabit = (h, k) => {
   else delete h.d[k];
 };
 
-// The planner starts on 28 December 2026. January shows those days until its first week is over, while they can be marked.
+// Every month has room for 31 days
+const MONTH_DAYS = 31;
+
+// The planner starts on 28 December 2026. Until its first week is over, January shows those days in place of its last ones.
 const habitsStarting = () => weekOfDate(new Date()) < 1;
 
 // The days of the month on screen
 const habitDays = () =>
-  weeksOfMonth(state.month).flatMap(w =>
-    [0, 1, 2, 3, 4, 5, 6]
-      .map(d => ({ w, d, k: w + '-' + d, date: dateOf(w, d) }))
-      .filter(x => monthOf(x.date) === state.month || (habitsStarting() && monthOf(x.date) < 0)),
-  );
+  weeksOfMonth(state.month)
+    .flatMap(w =>
+      [0, 1, 2, 3, 4, 5, 6]
+        .map(d => ({ w, d, k: w + '-' + d, date: dateOf(w, d) }))
+        .filter(x => monthOf(x.date) === state.month || (habitsStarting() && monthOf(x.date) < 0)),
+    )
+    .slice(0, MONTH_DAYS);
 
 const habitYear = h => {
   const from = state.y === 2027 ? 0 : firstWeek(state.y);
@@ -4934,7 +4930,7 @@ function renderHabits() {
     )
       .map((m, i) => {
         const v = yearStart() + i,
-          on = v === state.month;
+          on = !year && v === state.month;
         return `<button id="hm-${i}" data-a="habitMonth" data-v="${v}" aria-label="${tr('months')[i]}" ${on ? 'aria-current="true"' : ''}><span class="${on ? 'on' : 'b'}"><i>${m}</i><i>${tr('monthInitials')[i]}</i></span></button>`;
       })
       .join('')}</nav>`,
