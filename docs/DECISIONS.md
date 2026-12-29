@@ -1,0 +1,37 @@
+# Decisions
+
+What has been decided and why. What comes next is in [ROADMAP.md](ROADMAP.md).
+
+- **Everything visible at once.** Other calendars show a year, a month or a week. This one keeps the wider
+  views beside the narrower one. It is the main reason the app exists.
+- **The year shows projects only.** Task names appear from the month inwards.
+- **A colour never appears without its name nearby.** In the narrow year the name goes inside the bar, as in the full
+  year. A separate legend and the name on every task were designed and refused: one sends the eyes away, the other
+  repeats itself.
+- **One general kanban.** Each card carries its project's colour.
+- **Tasks can wait inside a project.** They reach the kanban only when sent there.
+- **Status by shape, not colour.** Colour already identifies the project.
+- **Pending days are marked by hand.** Marking ⊙ is a choice, so nothing rolls over by itself.
+- **Possibilities live on the map.** They affect ideas and projects instead of having their own section.
+- **Calendars receive a copy.** The `.ics` file has tasks with an hour and goals as week-long events. Other tasks
+  stay out, and the kanban, map and drawings have no place in a calendar.
+- **The name is Origoyomi,** after 折暦, the folded calendars of old Japan, because the year unfolds into months,
+  weeks and days. It does not use the Hobonichi name, a registered trademark.
+- **MIT license, public repository.**
+- **The example follows the language; a person's own text is never translated.**
+- **Plain web page first.** Works on Windows and Android with no installation.
+- **Habits show one scale at a time,** month or year, large and calm. A version with every scale in one row was
+  designed and set aside. There are no streaks, trophies or reminders.
+- **The date matters more than the name.** The date is always in view as a folded strip; the name is small, at the
+  foot, like a signature. The strip already makes the planner recognisable.
+- **Minimal by default, personal by choice.** The default needs no settings. A setting changes how something looks or
+  reads, never how it works; it offers a few finished choices, and every one works in all palettes, languages and sizes.
+- **It opens on today,** with the four scales. People open a planner to act, so nothing stands in between: no cover and
+  no logo animation.
+- **One app icon, red.** Letting people choose it was considered and refused: one icon is easier to recognise.
+- **Settings are short pages.** The first page keeps what is used once or must be easy to find: title, language, files
+  and About. How things look goes in pages of its own, one level deep.
+- **About lives in the settings,** not in a tab, because it is read once.
+- **Language is offered in six versions,** Japanese included because the idea comes from Japanese planners.
+- **The browser holds the data for now,** with a backup file to move it. Google Calendar cannot be the store: it
+  only understands events.

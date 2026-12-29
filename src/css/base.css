@@ -1,0 +1,193 @@
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+html,
+body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg);
+  background-image: var(--pp);
+  background-size: 20px 20px;
+  background-position: 0 11px;
+  color: var(--ink);
+  font:
+    16px/20px 'Zen Kaku Gothic New',
+    'Hiragino Sans',
+    system-ui,
+    sans-serif;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  border-radius: 0;
+}
+button {
+  cursor: pointer;
+  text-align: start;
+}
+input {
+  width: 100%;
+}
+:focus-visible {
+  outline: 2px solid var(--p0);
+  outline-offset: 2px;
+}
+input:focus-visible,
+textarea:focus-visible {
+  outline: 0;
+}
+h1,
+h2 {
+  font-weight: 500;
+  margin: 0;
+  font-size: 20px;
+  line-height: 20px;
+}
+[hidden] {
+  display: none !important;
+}
+.mut {
+  color: var(--mut);
+}
+small {
+  font-size: 14px;
+  color: var(--mut);
+}
+.b {
+  background: var(--bg);
+}
+.on {
+  background: var(--ink) !important;
+  color: var(--bg) !important;
+}
+.ib {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  color: inherit;
+}
+.ib:hover {
+  color: var(--p0);
+}
+.ib[aria-pressed='true'] {
+  box-shadow: inset 0 -3px var(--ink);
+}
+.hv {
+  opacity: 0;
+  transition: opacity 0.12s;
+}
+.hh:hover > .hv,
+.hh:hover > * > .hv,
+.hv:focus-visible,
+.hv:focus-within {
+  opacity: 1;
+}
+@media (hover: none) {
+  .hv {
+    opacity: 0.55;
+  }
+  .ib {
+    width: 44px;
+    height: 44px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+header {
+  display: flex;
+  align-items: center;
+  padding: 4px 40px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--ink);
+  gap: 28px;
+}
+header nav {
+  display: flex;
+  gap: 28px;
+  flex: 1;
+}
+header nav button {
+  min-height: 44px;
+  color: var(--mut);
+}
+header [aria-selected='true'] {
+  color: var(--ink);
+  font-weight: 700;
+}
+.ic {
+  display: flex;
+  gap: 8px;
+}
+#app {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+main {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+main > section {
+  flex: 1;
+}
+.sc {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.yn {
+  display: inline-flex;
+  align-items: center;
+  background: var(--bg);
+  white-space: nowrap;
+}
+.yn button {
+  width: 44px;
+  height: 44px;
+  text-align: center;
+  color: var(--mut);
+}
+.yn button:hover {
+  color: var(--p0);
+}
+.yn button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+#ttl {
+  max-width: 24vw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 15px;
+  letter-spacing: 0.04em;
+}
+header {
+  position: relative;
+}

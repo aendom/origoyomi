@@ -1,0 +1,58 @@
+# Architecture
+
+## Flow
+
+```
+user event -> actions / events -> change(fn) -> state -> render() -> innerHTML of the visible tab
+                                                   \-> save() -> localStorage
+```
+
+There is one mutable object, `state`. `change(fn)` stores an undo snapshot, runs `fn`, then calls `render()`.
+`render()` saves, redraws the visible tab from scratch, and puts focus, caret and scroll back.
+Drawings are the exception: strokes go to `ink` and IndexedDB, and have their own undo.
+
+## Files, in load order
+
+| File | Holds |
+|---|---|
+| `icons.js` | `$`, `escapeHtml`, SVG icons |
+| `i18n.js` | `tr`, current language, date order |
+| `dates.js` | Week and month arithmetic across years |
+| `sample.js` | Example planner and its translation, `normalize`, `migrate` from old shapes |
+| `state.js` | Loading, `save`, `snapshot`, `change`, `emptyData`, lookups |
+| `look.js` | Palettes, papers, light and dark, the settings panel |
+| `ink.js` | Drawings: stroke shapes and IndexedDB |
+| `pieces.js` | Small HTML pieces shared by views, goal and project status |
+| `calendar.js` | Year, month, week, day and the 24-hour strip |
+| `projects.js` | Project list, kanban, task dialog |
+| `habits.js` | Habits: month, year and editing |
+| `about.js` | About page and its folded strip |
+| `today.js` | Today's date, the name, and the settings for both |
+| `tasks.js` | Moving and scheduling tasks: `setStatus`, `schedule`, `moveTo` |
+| `map.js` | Map nodes, links, effects of possibilities |
+| `render.js` | `render()` |
+| `map-view.js` | Fit, new nodes, linking two loose ideas |
+| `actions.js` | `actions`: one function for each `data-a` value |
+| `events.js` | Click, input, change, keyboard |
+| `drag.js` | Dragging tasks, hours and project ends |
+| `pen.js` | Pen, touch and mouse drawing |
+| `map-pointer.js` | Pan, zoom and move on the map |
+| `files.js` | Backups, `readBackup`, calendar export |
+| `main.js` | Start |
+
+## Conventions in the HTML
+
+- `data-a="name" data-v="value"`: a click calls `actions[name](value, dataset)`.
+- `data-drop="kind:value"`: where a task can be dropped. Kinds: `m` month, `w` week, `d` day, `h` hour strip,
+  `k` kanban column, `c` card, `p` project. All but `c`, `p` and `h` are handled by `moveTo`.
+- `data-sc`: a scroll area whose position survives a redraw.
+- `state.depth`: 0 year, 1 month, 2 week, 3 day, 4 full day sheet.
+
+## Adding things
+
+- **A palette:** one entry in `PALETTES` in `look.js`. Check that ink, muted text and the six project colours
+  reach 4.5:1 on the background.
+- **A language:** copy `src/lang/en.json`, translate the values, and add its code to `LANGS` in `build.py`.
+  Words in `{braces}` are filled in by the code and may move. Keep every list at the same length.
+- **A button:** add `data-a="thing"` to the HTML and `thing` to `actions`.
+- **A field on tasks:** make it optional, so old data still loads, and describe it in `DATA.md`.

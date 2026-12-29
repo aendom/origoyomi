@@ -1,0 +1,452 @@
+#now {
+  flex: none;
+}
+.narrow {
+  display: none;
+}
+.now-strip,
+.now-text {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+}
+.now-strip > * {
+  position: relative;
+  box-sizing: border-box;
+  height: 28px;
+  padding: 0 9px;
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  line-height: 18px;
+  font-weight: 500;
+  background: var(--bg);
+  border: 1px solid var(--ink);
+}
+.now-strip > * + * {
+  margin-inline-start: -1px;
+}
+.now-strip > :nth-child(even) {
+  background: color-mix(in srgb, var(--ink) 6%, var(--bg));
+}
+.now-text {
+  gap: 14px;
+}
+.now-text > * {
+  position: relative;
+}
+.now-strip > .hot,
+.now-text > .hot {
+  background: var(--ink);
+  color: var(--bg);
+}
+.now-text > .hot {
+  padding: 2px 6px;
+  font-weight: 500;
+}
+/* Taller to touch than it looks */
+.now-strip > button::after,
+.now-text > button::after {
+  content: '';
+  position: absolute;
+  inset: -9px 0;
+}
+.now-strip > button:not(.hot):hover,
+.now-text > button:not(.hot):hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.now-day {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-size: 14px;
+  line-height: 17px;
+  white-space: nowrap;
+}
+.now-day b {
+  font-size: 32px;
+  font-weight: 500;
+}
+.now-day span span {
+  color: var(--mut);
+}
+
+/* The name: one button, placed by body[data-mark] */
+main {
+  position: relative;
+}
+#mark {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  white-space: nowrap;
+}
+[data-mark='none'] #mark {
+  display: none;
+}
+[data-mark='foot'] #mark {
+  position: absolute;
+  right: 40px;
+  bottom: 2px;
+  z-index: 1;
+  padding: 3px 0 3px 8px;
+  font-size: 14px;
+  line-height: 18px;
+  color: var(--mut);
+  background: var(--bg);
+}
+#mark svg {
+  flex: none;
+  align-self: center;
+}
+#mark:hover {
+  color: var(--ink);
+}
+/* The column in the corner ends a little earlier, to leave room for the name */
+[data-mark='foot'] #time.d1 #month,
+[data-mark='foot'] #time.d2 #week,
+[data-mark='foot'] #time.d3 #day,
+[data-mark='foot'] #time.d4 #day,
+[data-mark='foot'] #k2,
+[data-mark='foot'] #hab {
+  padding-bottom: 28px;
+}
+[data-mark='foot'] #pn {
+  bottom: 34px;
+}
+[data-mark='bar'] #mark {
+  position: fixed;
+  left: 40px;
+  top: 14px;
+  font-weight: 500;
+}
+[data-mark='bar'] #mark [lang],
+[data-mark='spine'] #mark [lang] {
+  font-size: 20px;
+  font-weight: 400;
+}
+@media (min-width: 641px) {
+  [data-mark='bar'] header nav {
+    padding-inline-start: 186px;
+  }
+  body[data-mark='spine'] {
+    padding-inline-start: 56px;
+  }
+  [data-mark='spine'] header,
+  [data-mark='spine'] #time,
+  [data-mark='spine'] #proj,
+  [data-mark='spine'] #hab {
+    padding-inline-start: 28px;
+  }
+  [data-mark='spine'] .mt {
+    left: 28px;
+  }
+}
+[data-mark='spine'] #mark {
+  position: fixed;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 56px;
+  writing-mode: vertical-rl;
+  align-items: center;
+  align-content: center;
+  gap: 14px;
+  padding-block-start: 0;
+  padding-top: 14px;
+  background: var(--bg);
+  border-inline-end: 0;
+  border-right: 1px solid var(--ink);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+}
+[data-mark='spine'] #mark [lang] {
+  font-size: 24px;
+}
+
+[data-ink='true'] #mark,
+[data-ink='true'] #mark:hover {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+/* Settings */
+.pages {
+  margin: 0 0 14px;
+  border-bottom: 1px solid var(--line);
+}
+.set2 {
+  width: 100%;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-top: 1px solid var(--line);
+  font-weight: 700;
+}
+.set2:first-child {
+  border: 0;
+}
+.set2 span {
+  flex: 1;
+}
+.set2 small {
+  font-weight: 400;
+  color: var(--mut);
+}
+.set2:hover span {
+  text-decoration: underline;
+}
+#set .back {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  margin: -10px 0 8px;
+  font-weight: 700;
+}
+.prev {
+  display: grid;
+  place-items: center;
+  height: 76px;
+  margin: 6px 0 20px;
+  border: 1px solid var(--line);
+  background-image: var(--pp);
+  background-size: 20px 20px;
+}
+.prev .now-text {
+  gap: 10px;
+  font-size: 14px;
+}
+.prev .now-text,
+.prev .now-day {
+  background: var(--bg);
+}
+#set .g.four {
+  grid-template-columns: repeat(4, 1fr);
+}
+#set .g.three {
+  grid-template-columns: repeat(3, 1fr);
+}
+.ch {
+  font-size: 14px;
+  text-align: center;
+}
+.ch > span {
+  display: grid;
+  place-items: center;
+  height: 52px;
+  margin-bottom: 4px;
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+.ch[aria-pressed='true'] > span {
+  box-shadow: 0 0 0 2px var(--ink);
+}
+.ch b {
+  font-size: 24px;
+  font-weight: 500;
+}
+.fs {
+  display: flex;
+}
+.fs i {
+  width: 16px;
+  height: 16px;
+  border: 1px solid var(--ink);
+  transform: skewY(14deg);
+}
+.fs i + i {
+  margin-inline-start: -1px;
+  transform: skewY(-14deg);
+}
+.fs i:last-child {
+  background: var(--ink);
+  transform: skewY(14deg);
+}
+.mk {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.mk::before {
+  content: '';
+  position: absolute;
+  inset: 14px 0 auto;
+  border-top: 1px solid var(--line);
+}
+.mk.ink::before {
+  inset: 0 auto 0 0;
+  width: 14px;
+  border: 0;
+  background: var(--ink);
+}
+.mk.ink i {
+  left: 5px;
+  top: 5px;
+  width: 4px;
+  height: 22px;
+  background: var(--bg);
+}
+.mk.spine::before {
+  inset: 0 auto 0 14px;
+  border: 0;
+  border-left: 1px solid var(--line);
+}
+.mk i {
+  position: absolute;
+  background: var(--ink);
+}
+.mk.foot i {
+  right: 5px;
+  bottom: 5px;
+  width: 18px;
+  height: 4px;
+}
+.mk.spine i {
+  left: 5px;
+  top: 5px;
+  width: 4px;
+  height: 22px;
+}
+.mk.bar i {
+  left: 5px;
+  top: 5px;
+  width: 18px;
+  height: 4px;
+}
+.rows {
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+}
+.rows button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 44px;
+  border-top: 1px solid var(--line);
+}
+.rows small {
+  color: var(--mut);
+}
+.rows svg {
+  flex: none;
+  margin-inline-start: 12px;
+  color: var(--mut);
+}
+.rows button:hover svg {
+  color: var(--ink);
+}
+.rows button > span {
+  flex: 1;
+}
+.rows .ask1 {
+  color: var(--p1);
+  font-weight: 700;
+}
+.where {
+  margin: 0 0 20px;
+  color: var(--mut);
+}
+#note {
+  color: var(--p1);
+}
+.rows [aria-pressed]::before {
+  content: '';
+  flex: none;
+  width: 10px;
+  height: 10px;
+  margin-inline: 1px 9px;
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+}
+.rows [aria-pressed] span {
+  flex: 1;
+}
+.rows [aria-pressed='true'] {
+  font-weight: 700;
+}
+.rows [aria-pressed='true']::before {
+  background: var(--ink);
+}
+.rows small {
+  font-weight: 400;
+}
+.rows [role='switch'] i {
+  position: relative;
+  width: 36px;
+  height: 20px;
+  border: 1px solid var(--ink);
+}
+.rows [role='switch'] i::after {
+  content: '';
+  position: absolute;
+  inset: 2px auto 2px 2px;
+  width: 14px;
+  background: var(--ink);
+}
+.rows [aria-checked='true'] i {
+  background: var(--ink);
+}
+.rows [aria-checked='true'] i::after {
+  inset: 2px 2px 2px auto;
+  background: var(--bg);
+}
+@media (max-width: 1100px) {
+  header .wide {
+    display: none;
+  }
+  header .narrow {
+    display: inline;
+  }
+}
+@media (max-width: 1000px) {
+  [data-mark='foot'] #mark {
+    right: 20px;
+  }
+  [data-mark='bar'] #mark {
+    left: 20px;
+  }
+}
+/* Two rows: the date above, the tabs below */
+@media (max-width: 860px) {
+  body:not([data-date='none']) header {
+    flex-wrap: wrap;
+    gap: 0 12px;
+  }
+  body:not([data-date='none']) header nav {
+    order: 1;
+    flex: 1 0 100%;
+  }
+  #now {
+    order: -1;
+    flex: 1;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+  [data-mark='bar']:not([data-date='none']) #now {
+    padding-inline-start: 176px;
+  }
+  [data-mark='bar']:not([data-date='none']) header nav {
+    padding: 0;
+  }
+}
+@media (max-width: 640px) {
+  body #mark,
+  .marks {
+    display: none !important;
+  }
+  body[data-mark]:not([data-date='none']) #now {
+    padding: 0;
+  }
+  body[data-mark] #time .col,
+  body[data-mark] #k2,
+  body[data-mark] #hab {
+    padding-bottom: 0;
+  }
+}

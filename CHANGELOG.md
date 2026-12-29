@@ -1,0 +1,80 @@
+# Changelog
+
+Versions follow [Semantic Versioning](https://semver.org). Before 1.0, features may change.
+
+## 0.18.0 - 2026-12-28
+
+- The bars of the year beside the month carry the name of their project, and a click opens it.
+- Projects that do not coincide share a lane. The year takes more room only when many coincide.
+- Pointing at a task highlights its project in the year; pointing at a project highlights its tasks.
+
+## 0.17.0 - 2026-12-28
+
+- The planner opens on today, with the day, week, month and year side by side. Reloading keeps the place.
+- Left open overnight, it moves on to the new day.
+- About: the name in capitals, as in the logo.
+- Fixed: with the planner open in two tabs, the older one could save over the newer. Now both follow each other.
+
+## 0.16.0 - 2026-12-28
+
+- The Origoyomi logo: a symbol in the browser tab and beside the name at the foot of the page.
+- Brand files in `assets/brand` and a brand guide. The name and the logos are not covered by the MIT license.
+
+## 0.15.0 - 2026-12-28
+
+- Settings: a Data page for backups, the calendar file and starting over. The first page shows the last backup.
+
+## 0.14.1 - 2026-12-28
+
+- Projects: goals and tasks still to do are bold, so that they stand out from the finished ones.
+- Settings: About sits with the other pages, above the backup.
+
+## 0.14.0 - 2026-12-28
+
+- Settings in short pages: Appearance (paper, colour, light) and Date and name. The first page keeps the title, the
+  language, the files and About.
+- A fifth place for the name: an ink spine.
+
+## 0.13.0 - 2026-12-28
+
+- Today's date in the header, as a folded strip. Each part opens that scale on today.
+- The name Origoyomi, small, at the foot of the page. It opens the About page.
+- Settings for both: how the date looks, its order, the week, and where the name goes.
+- The weekday replaces the letter: "28 MON" instead of "D 28", also on the About page.
+
+## 0.12.1 - 2026-12-28
+
+- About: new wording for who makes it.
+
+## 0.12.0 - 2026-12-28
+
+- About page, opened from the last line of the settings. Its folded strip shows today's date.
+
+## 0.11.0 - 2026-12-28
+
+- Habits: a fourth tab with a month of bands and a year by weeks. A habit can be daily, some times a week, or an
+  amount a day.
+- New documents: product, status, roadmap and proposals. A test keeps the documents in step with the code.
+
+## 0.10.1 - 2026-12-28
+
+- The project is now called Origoyomi. Older backups still open.
+
+## 0.10.0 - 2026-12-28
+
+- Six languages: Spanish, English, French, German, Italian and Japanese.
+- Save and open a backup, drawings included.
+- Export a year to a calendar file.
+- Title and language each take one line in settings; on phones the title sits beside the year.
+- MIT license.
+
+## 0.9.0 - 2026-12-28
+
+- Four palettes: Sakura, Kaki, Matcha and Yuki. Settings are more compact.
+- Start empty, with a confirmation and undo.
+- Any year from 2027 on, and projects that cross years.
+- Status by shape for tasks, goals and projects.
+- Title set by the user.
+- Source split into readable files, with documentation and tests.
+
+Earlier prototypes were not versioned.

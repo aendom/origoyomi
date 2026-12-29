@@ -1,0 +1,491 @@
+"""Browser checks for dist/index.html. Run build.py first."""
+import json
+import re
+from pathlib import Path
+
+from playwright.sync_api import sync_playwright
+
+PAGE = (Path(__file__).resolve().parent.parent / "dist" / "index.html").as_uri()
+errors = []
+
+
+def open_page(browser, width=1360, height=860, locale="en-US"):
+    context = browser.new_context(viewport={"width": width, "height": height}, locale=locale)
+    page = context.new_page()
+    page.set_default_timeout(5000)
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    page.route("**/*", lambda r: r.continue_() if r.request.url.startswith("file:") else r.abort())
+    page.goto(PAGE)
+    page.wait_for_timeout(300)
+    return page
+
+
+def state(page):
+    return json.loads(page.evaluate("localStorage.agenda27"))
+
+
+def task(page, text):
+    return next(t for t in state(page)["T"] if t["t"] == text)
+
+
+def add_on(page, row, text):
+    row.click(position={"x": 300, "y": 8})
+    page.keyboard.type(text)
+    page.keyboard.press("Enter")
+    page.keyboard.press("Escape")
+
+
+def test_day_symbols(browser):
+    p = open_page(browser)
+    p.click(".ym >> nth=2")
+    add_on(p, p.locator(".md").nth(4), "Dentist")
+    assert task(p, "Dentist")["s"] == {"9-4": 0}
+    symbol = p.locator('.md .tk:has-text("Dentist") .cr').first
+    for expected in ({"9-4": 2}, {"9-4": 1, "9-5": 0}, {"9-4": 0}):
+        symbol.click()
+        assert task(p, "Dentist")["s"] == expected
+
+
+def test_years(browser):
+    p = open_page(browser)
+    p.click(".ym >> nth=0")
+    assert p.locator(".wb").all_inner_texts() == ["W53", "W1", "W2", "W3", "W4"]
+    add_on(p, p.locator(".md").nth(4), "New year")  # Friday 1 January 2027
+    assert task(p, "New year")["s"] == {"0-4": 0}
+    p.click(".hd [data-a=up]:visible >> nth=0")
+    p.click(".yh [data-a=year] >> nth=1")
+    assert state(p)["y"] == 2028
+    assert p.locator(".bn").count() == 0
+
+
+def test_dates_match_iso(browser):
+    from datetime import date, timedelta
+
+    p = open_page(browser)
+    # Same rule as dates.js, checked through labels in years with 52 and 53 weeks
+    for year in range(2027, 2033):
+        while state(p)["y"] < year:
+            p.click(".yh [data-a=year] >> nth=1")
+        p.click(".ym >> nth=11")
+        last = date(year, 12, 31)
+        first = date(year, 12, 1)
+        days = [first + timedelta(d) for d in range((last - first).days + 1)]
+        weeks = list(dict.fromkeys(f"W{d.isocalendar().week}" for d in days))
+        assert p.locator(".wb").all_inner_texts() == weeks, year
+        p.click(".hd [data-a=up]:visible >> nth=0")
+
+
+def test_project_to_kanban(browser):
+    p = open_page(browser)
+    p.click("#tab-proj")
+    p.hover(".gl >> nth=2")
+    p.click(".gl >> nth=2 >> [data-a=step]")
+    p.keyboard.type("Denoise")
+    p.keyboard.press("Enter")
+    p.keyboard.press("Tab")
+    assert task(p, "Denoise")["bk"] == 1
+    assert p.locator('.cd:has-text("Denoise")').count() == 0
+    p.click('.pk:has-text("Denoise") [data-a=tok]')
+    assert p.locator('#k0 .cd:has-text("Denoise")').count() == 1
+    assert p.locator('.pk:has-text("Denoise")').count() == 1
+
+
+def test_start_empty_and_undo(browser):
+    p = open_page(browser)
+    before = state(p)["T"]
+    p.click("#gear")
+    p.click("#set-data")
+    p.click("#w-empty")
+    assert state(p)["T"] == before, "the first tap only asks"
+    p.click("#w-empty")
+    assert state(p)["T"] == [] and state(p)["N"] == []
+    p.click("#undo")
+    assert state(p)["T"] == before
+    p.click("#gear")
+    p.click("#set-data")
+    p.click("#w-empty")
+    p.click("#w-empty")
+    p.reload()
+    assert state(p)["T"] == []
+    p.click(".first")
+    p.keyboard.type("Film")
+    p.keyboard.press("Enter")
+    assert state(p)["N"][0]["t"] == "Film"
+
+
+def test_look_and_title(browser):
+    p = open_page(browser)
+    p.click("#gear")
+    p.fill("#nm", "Alex")
+    p.click("#set-look")
+    for name in ("sakura", "kaki", "matcha", "yuki"):
+        p.click(f"#l-{name}")
+    p.click("#l-d1")
+    p.reload()
+    assert p.inner_text("#ttl") == "Alex"
+    assert p.evaluate("getComputedStyle(document.body).backgroundColor") == "rgb(22, 22, 22)"
+
+
+def test_drawing_is_kept(browser):
+    p = open_page(browser)
+    p.click(".ym >> nth=2")
+    p.click(".mn >> nth=0")
+    p.click("[data-a=sheet] >> nth=0")
+    b = p.locator("#sheet").bounding_box()
+    p.mouse.move(b["x"] + 100, b["y"] + 100)
+    p.mouse.down()
+    p.mouse.move(b["x"] + 260, b["y"] + 180, steps=8)
+    p.mouse.up()
+    assert p.locator("#ig path").count() == 1
+    p.wait_for_timeout(200)
+    p.reload()
+    p.wait_for_timeout(400)
+    assert p.locator("#ig path").count() == 1
+
+
+def test_languages(browser):
+    p = open_page(browser, locale="ja-JP")
+    assert p.inner_text("#tab-time") == "カレンダー"
+    p.click("#gear")
+    for lang, tab in (("de", "Projekte"), ("fr", "Projets"), ("it", "Progetti"), ("es", "Proyectos")):
+        p.select_option("#lng", lang)
+        assert p.inner_text("#tab-proj") == tab
+        assert p.evaluate("document.documentElement.lang") == lang
+    assert any(t["t"] == "Paseo" for t in state(p)["T"]), "the example follows the language"
+    p.reload()
+    assert p.inner_text("#tab-proj") == "Proyectos"
+    # A planner of one's own is never translated
+    p.click("#tab-proj")
+    p.click("#o-p1")
+    p.click("#o-p1")
+    p.click("#ed-p1", force=True)
+    p.fill("#t-p1", "Mine")
+    p.click("#gear")
+    p.select_option("#lng", "en")
+    assert any(t["t"] == "Paseo" for t in state(p)["T"])
+
+
+def test_old_planner_stays_in_spanish(browser):
+    p = open_page(browser)
+    p.evaluate("localStorage.agendaLook = JSON.stringify({ pal: 'kon' })")
+    p.reload()
+    assert p.inner_text("#tab-time") == "Calendario"
+
+
+def test_habits(browser):
+    p = open_page(browser)
+    p.click("#gear")
+    p.click("#set-data")
+    p.click("#w-empty")
+    p.click("#w-empty")
+    p.click("#tab-hab")
+    for name in ("Read", "Water"):
+        p.fill("#hnew", name)
+        p.press("#hnew", "Enter")
+    read, water = (h["id"] for h in state(p)["H"])
+    p.click("#hm-1")
+    for day in ("5-0", "5-1"):  # 1 and 2 February 2027
+        p.click(f"#h-{read}-{day}")
+    p.click(f"#h-{read}-5-1")
+    assert state(p)["H"][0]["d"] == {"5-0": 1}, "a second tap clears the day"
+    p.click(f"#hl-{water}")
+    p.click("#hk-amount")
+    for _ in range(6):
+        p.click("#hm")
+    p.fill(f"#hu-{water}", "glasses")
+    p.press(f"#hu-{water}", "Enter")
+    p.click(f"[data-a=habitEdit][data-v={water}] >> nth=1")
+    assert p.inner_text(f"#hl-{water} small") == "2 glasses"
+    seen = []
+    for _ in range(3):
+        p.click(f"#h-{water}-5-0")
+        seen.append(state(p)["H"][1]["d"].get("5-0"))
+    assert seen == [1, 2, None]
+    p.click("#hy")
+    assert p.locator(".hw").first.locator("i").count() == 53
+    p.click(".hh1 [data-a=year] >> nth=1")
+    assert state(p)["y"] == 2028
+    assert p.locator(".hw").first.locator("i").count() == 52
+    p.click("#hm-0")
+    assert p.locator(".hc").first.locator("button").count() == 31
+    p.reload()
+    assert [h["t"] for h in state(p)["H"]] == ["Read", "Water"]
+
+
+def test_old_planner_gets_habits(browser):
+    p = open_page(browser)
+    p.evaluate("() => { const s = JSON.parse(localStorage.agenda27); delete s.H; s.N[0].t = 'Mine'; localStorage.agenda27 = JSON.stringify(s) }")
+    p.reload()
+    assert state(p)["H"] == [], "a planner in use does not get example habits"
+
+
+def test_opens_on_today(browser):
+    context = browser.new_context(viewport={"width": 1360, "height": 860}, locale="en-US")
+
+    def visit(when):
+        page = context.new_page()  # a new tab is a new visit; reloading is not
+        page.on("pageerror", lambda e: errors.append(str(e)))
+        page.route("**/*", lambda r: r.continue_() if r.request.url.startswith("file:") else r.abort())
+        page.clock.install(time=when)
+        page.goto(PAGE)
+        page.wait_for_timeout(300)
+        return page
+
+    def place(page):
+        return [state(page)[k] for k in ("tab", "depth", "y", "month", "week", "day")]
+
+    p = visit("2027-09-15T12:00:00")
+    assert place(p)[1] == 0, "the example opens on its own year"
+    p.click("#tab-map")
+    p.close()
+    p = visit("2027-09-15T12:00:00")
+    assert place(p) == ["time", 3, 2027, 8, 37, 2]
+    assert "15" in p.inner_text(".dn7.on")
+    p.click("#tab-hab")
+    p.reload()
+    assert place(p)[0] == "hab", "reloading keeps the place"
+    p.close()
+    p = visit("2027-09-19T23:59:00")  # Sunday
+    p.clock.run_for(120_000)
+    assert place(p) == ["time", 3, 2027, 8, 38, 0], "left open, it moves on to Monday"
+
+    p.click(".wb >> nth=0")
+    p.clock.run_for(86_400_000)
+    assert place(p)[4] == 35, "another date stays where it is"
+
+
+def test_two_tabs(browser):
+    context = browser.new_context(viewport={"width": 1360, "height": 860}, locale="en-US")
+    tabs = []
+    for _ in range(2):
+        page = context.new_page()
+        page.on("pageerror", lambda e: errors.append(str(e)))
+        page.route("**/*", lambda r: r.continue_() if r.request.url.startswith("file:") else r.abort())
+        page.goto(PAGE)
+        page.click("#tab-hab")
+        tabs.append(page)
+    old, new = tabs
+    new.fill("#hnew", "Stretch")
+    new.press("#hnew", "Enter")
+    old.wait_for_selector(".hl:has-text('Stretch')")
+    old.click("#tab-map")  # any click saves
+    assert "Stretch" in [h["t"] for h in state(new)["H"]], "the old tab does not undo the new one"
+    assert new.locator(".hl:has-text('Stretch')").count() == 1
+
+
+def test_about(browser):
+    p = open_page(browser)
+    p.click("#gear")
+    p.click("#abl")
+    p.wait_for_selector("#about[open]")
+    now = p.evaluate("() => { const d = new Date(); return [d.getFullYear(), d.getDate()] }")
+    heads = p.locator(".fold b").all_inner_texts()
+    assert heads[0] == str(now[0]) and heads[3].startswith(f"{now[1]} "), heads
+    newest = re.search(r"^## (\S+)", (Path(__file__).parent.parent / "CHANGELOG.md").read_text("utf-8"), re.M)[1]
+    assert f"Version {newest}" in p.inner_text("#about footer")
+    assert p.get_attribute("#about a", "href") == "https://aendom.com"
+    for width in (1360, 720, 390):
+        p.set_viewport_size({"width": width, "height": 844})
+        assert p.evaluate("() => about.scrollWidth <= about.clientWidth"), width
+    p.keyboard.press("Escape")
+    assert not p.locator("#about").is_visible()
+
+
+def test_today_and_name(browser):
+    context = browser.new_context(viewport={"width": 1360, "height": 860}, locale="en-US")
+    p = context.new_page()
+    p.on("pageerror", lambda e: errors.append(str(e)))
+    p.route("**/*", lambda r: r.continue_() if r.request.url.startswith("file:") else r.abort())
+    p.clock.set_fixed_time("2027-09-15T12:00:00")
+    p.goto(PAGE)
+    parts = lambda: [t.strip() for t in p.locator("#now button").all_inner_texts()]
+    assert parts() == ["2027", "September", "W 37", "15 WED"], parts()
+    for i, depth in enumerate((0, 1, 2, 3)):
+        p.click("#tab-map")
+        p.click(f"#now button >> nth={i}")
+        s = state(p)
+        assert (s["tab"], s["depth"], s["month"], s["week"], s["day"]) == ("time", depth, 8, 37, 2), s
+    edges = p.evaluate("() => [...document.querySelectorAll('#now button')].map(b => b.getBoundingClientRect().height)")
+    assert all(abs(h - 35) < 1.5 for h in edges), f"the folds do not meet: {edges}"
+    p.click("#gear")
+    p.click("#set-date")
+    p.click("#l-order-mdy")
+    assert parts() == ["September", "WED 15", "2027", "W 37"], parts()
+    p.click("#tab-hab")
+    assert "Sep 1," in p.get_attribute(".hc button", "aria-label")
+    p.click("#l-order-dmy")
+    p.click("#l-week")
+    assert parts() == ["15 WED", "September", "2027"], parts()
+    for look in ("text", "day", "none", "strip"):
+        p.click(f"#l-date-{look}")
+        assert p.locator("#now").is_visible() == (look != "none")
+    for mark in ("spine", "ink", "bar", "none", "foot"):
+        p.click(f"#l-mark-{mark}")
+        assert p.locator("#mark").is_visible() == (mark != "none")
+    p.click("#mark")
+    p.wait_for_selector("#about[open]")
+    p.reload()
+    assert parts() == ["15 WED", "September", "2027"], "the settings are kept"
+
+
+def test_backup(browser):
+    p = open_page(browser)
+    p.wait_for_timeout(300)
+    before = state(p)
+    p.click("#gear")
+    p.fill("#nm", "Alex")
+    p.click("#set-look")
+    p.click("#l-kaki")
+    p.click("#set-back")
+    assert "No backup" in p.inner_text("#set-data")
+    p.click("#set-data")
+    with p.expect_download() as d:
+        p.click("[data-a=backup]")
+    p.click("#set-back")
+    assert "Backup:" in p.inner_text("#set-data")
+    saved = Path(d.value.path()).read_bytes()
+    assert d.value.suggested_filename.endswith(".json")
+    q = open_page(browser)
+    q.click("#gear")
+    q.click("#set-data")
+    q.click("#w-empty")
+    q.click("#w-empty")
+    q.click("#gear")
+    q.click("#set-data")
+    with q.expect_file_chooser() as c:
+        q.click("#w-restore")
+    c.value.set_files({"name": "b.json", "mimeType": "application/json", "buffer": saved})
+    q.wait_for_timeout(200)
+    assert state(q)["T"] == [], "it asks before replacing"
+    q.click("#w-restore")
+    after = state(q)
+    for key in ("N", "L", "T", "H", "F", "J"):
+        assert after[key] == before[key], key
+    assert q.inner_text("#ttl") == "Alex"
+    q.click(".ym >> nth=2")
+    q.click(".mn >> nth=22")
+    assert q.locator(".th svg path").count() > 10, "drawings come back"
+    q.click("#undo")
+    assert state(q)["T"] == []
+
+
+def test_bad_backups(browser):
+    p = open_page(browser)
+    before = state(p)["T"]
+    evil = '"><img src=x onerror="window.hacked=1">'
+    good = {
+        "app": "digital-agenda",  # the name before 0.10.1, still accepted
+        "state": {
+            "N": [
+                {"id": "p1", "k": "project", "t": evil, "c": evil, "a": evil, "b": 3, "x": evil, "y": 1, "g": [{"id": evil, "t": evil, "w": evil}]},
+                {"id": evil, "k": "idea", "t": "x"},
+                {"id": "z", "k": evil, "t": "x"},
+            ],
+            "T": [{"id": "t1", "t": evil, "r": "p1", "st": evil, "w": 5, "m": evil, "s": {evil: 1, "5-1": evil}, "hr": {"5-1": [evil, evil]}}],
+            "H": [{"id": evil, "t": "x"}, {"id": "h1", "t": evil, "k": evil, "n": evil, "u": evil, "d": {evil: 1, "5-1": evil}}, {"id": "h2", "t": evil, "k": "amount", "n": 3, "u": evil, "d": {"5-1": 2}}],
+            "J": {evil: evil, "5-1": evil},
+            "month": 1,
+        },
+        "ink": {"5-1": [{"i": evil, "p": [[evil, 1, 1]]}]},
+        "look": {"name": evil, "pal": "constructor", "paper": evil},
+    }
+    for body, accepted in (("nonsense", False), ('{"a":1}', False), (json.dumps(good), True)):
+        p.click("#gear")
+        p.click("#set-data")
+        with p.expect_file_chooser() as c:
+            p.click("#w-restore")
+        c.value.set_files({"name": "b.json", "mimeType": "application/json", "buffer": body.encode()})
+        p.wait_for_timeout(200)
+        if accepted:
+            p.click("#w-restore")
+        else:
+            assert "not a backup" in p.inner_text("#note")
+            assert state(p)["T"] == before
+            p.click("#gear")
+    p.click(".ym >> nth=1")
+    p.click(".wb >> nth=0")
+    p.click(".dn7 >> nth=1")
+    for tab in ("proj", "map", "hab", "time"):
+        p.click(f"#tab-{tab}")
+    p.wait_for_timeout(200)
+    assert p.evaluate("window.hacked") is None
+    assert len(state(p)["N"]) == 1
+
+
+def test_project_names_beside_the_month(browser):
+    p = open_page(browser)
+    p.click(".ym >> nth=2")
+    p.click('.wb:has-text("W12")')
+    p.click(".dn7 >> nth=1")
+    p.wait_for_timeout(400)
+    bars = p.locator("#year .vb")
+    first = [n["t"] for n in state(p)["N"] if n["k"] == "project"]
+    assert sorted(bars.all_inner_texts()) == sorted(first)
+    lanes = lambda: p.eval_on_selector_all("#year .vb", "b => new Set(b.map(x => x.style.left)).size")
+    assert lanes() == 2, "projects apart in time share a lane"
+    # A task keeps its project's bar, a bar keeps its tasks
+    p.hover('#week .tk:has-text("Layout")')
+    assert p.locator("#year .vb.faint").count() == len(first) - 1
+    bars.first.hover()
+    assert p.locator("#year .vb.faint").count() == len(first) - 1
+    assert 0 < p.locator("#week .tk.faint").count() < p.locator("#week .tk").count()
+    p.mouse.move(700, 20)
+    assert p.locator(".faint").count() == 0
+    # Dropping a task on a month still works under a bar
+    moved = p.locator("#day .tk .tx").first.inner_text()
+    p.locator("#day .tk").first.drag_to(bars.first, force=True)
+    assert not task(p, moved)["s"] and task(p, moved)["m"] == 4
+    # Many at once: the column grows and nothing sits outside it
+    for count in (6, 12):
+        p.evaluate(
+            """n => { const s = JSON.parse(localStorage.agenda27), q = s.N.find(x => x.k === 'project');
+            for (let i = 0; i < n; i++) s.N.push({ ...q, id: 'x' + n + i, t: 'Project ' + i, g: [], a: 0, b: 11 });
+            localStorage.agenda27 = JSON.stringify(s); }""",
+            count,
+        )
+        p.reload()
+        p.wait_for_timeout(600)
+        edge = p.evaluate("document.querySelector('#year').getBoundingClientRect().right")
+        ends = p.eval_on_selector_all("#year .vb", "b => b.map(x => x.getBoundingClientRect().right)")
+        assert max(ends) < edge and edge < 300, (count, max(ends), edge)
+    bars.first.click()
+    assert state(p)["tab"] == "proj"
+
+
+def test_calendar_file(browser):
+    p = open_page(browser)
+    p.click("#gear")
+    p.click("#set-data")
+    with p.expect_download() as d:
+        p.click("[data-a=ics]")
+    raw = Path(d.value.path()).read_bytes()
+    assert all(len(line) <= 75 for line in raw.split(b"\r\n"))
+    text = raw.decode().replace("\r\n ", "")
+    assert "DTSTART:20270323T100000\r\nDTEND:20270323T110000\r\nSUMMARY:Call with producer" in text
+    assert "DTSTART;VALUE=DATE:20270322\r\nDTEND;VALUE=DATE:20270329\r\nTRANSP:TRANSPARENT\r\nSUMMARY:Full layout" in text
+    assert text.count("BEGIN:VEVENT") == text.count("END:VEVENT") == 11
+
+
+def test_fits_every_width(browser):
+    for width, locale in ((1360, "en"), (720, "fr"), (390, "de"), (390, "ja"), (390, "es")):
+        p = open_page(browser, width, 800, locale)
+        for tab in ("time", "proj", "map", "hab"):
+            p.click(f"#tab-{tab}")
+            assert p.evaluate("document.documentElement.scrollWidth") <= width, (tab, width)
+
+
+if __name__ == "__main__":
+    tests = [(n, f) for n, f in list(globals().items()) if n.startswith("test_")]
+    failed = 0
+    with sync_playwright() as pw:
+        chromium = pw.chromium.launch()
+        for name, fn in tests:
+            errors.clear()
+            try:
+                fn(chromium)
+                assert not errors, errors
+                print("ok  ", name)
+            except Exception as e:
+                failed += 1
+                print("FAIL", name, repr(e)[:400])
+    raise SystemExit(failed)
