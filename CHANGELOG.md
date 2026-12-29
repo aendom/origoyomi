@@ -6,9 +6,10 @@ Versions follow [Semantic Versioning](https://semver.org). Before 1.0, features 
 
 - The hours of the day stand in the middle of their squares.
 - Habits: a day takes one or two whole squares of the paper, never one and a half, so that its number, its letter, today
-  and the names of the months stand in their squares at every width. Every month
-  takes the same width.
+  and the names of the months stand in their squares at every width. Every month takes
+  the same width.
 - Habits: the year no longer marks the month one comes from.
+- Habits: pointing at a day shows its number and, faintly, the mark it would get or lose.
 
 ## 0.22.0 - 2026-12-29
 

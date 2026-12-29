@@ -235,6 +235,34 @@ def test_changing_the_month_moves_nothing(browser):
         assert second() == february
 
 
+def test_the_day_about_to_be_marked(browser):
+    p = open_page(browser, 1500, 900)
+    p.click("#tab-hab")
+    p.click("#hm-2")
+    at = lambda: p.eval_on_selector_all("#hab .hd7 .at b", "a => a.map(e => e.textContent)")
+    faint = lambda c: p.evaluate(
+        "s => { const c = getComputedStyle(document.querySelector(s), '::after'); return c.content === 'none' ? null : parseFloat(c.height) }", c
+    )
+    solid = lambda c: p.eval_on_selector(c + " i", "e => getComputedStyle(e).opacity")
+    cell, other = "#h-h1-12-4", "#h-h1-12-5"
+    assert at() == []
+    p.hover(cell)
+    assert at() == ["26"] and faint(cell) == 20
+    p.click(cell)
+    p.wait_for_timeout(200)
+    assert at() == ["26"] and faint(cell) is None and solid(cell) == "1", "a new mark shows as it is"
+    p.hover(other)
+    assert at() == ["27"]
+    p.hover(cell)
+    assert float(solid(cell)) < 1, "a mark about to go fades"
+    # An amount shows its next step
+    p.hover("#h-h5-12-4")
+    assert abs(faint("#h-h5-12-4") - 20 / 8) < 0.2
+    p.hover("#tab-map")
+    p.wait_for_timeout(200)
+    assert at() == []
+
+
 def test_january_starts_with_december(browser):
     for when, first in (("2026-12-29T12:00:00", "28"), ("2027-01-03T12:00:00", "28"), ("2027-01-04T12:00:00", "1")):
         p = open_page(browser)

@@ -126,8 +126,30 @@
   align-items: flex-end;
   padding: 20px 0 39px;
 }
-.hc button:hover {
-  background: color-mix(in srgb, var(--line) 35%, transparent);
+/* Before marking a day: its number, and faintly the mark it would get. A day already marked fades, as it would go. */
+.hd7 .at:not(.now) {
+  background: linear-gradient(var(--at), var(--at)) 0 / 100% 100% no-repeat;
+  --at: color-mix(in srgb, var(--ink) 16%, var(--bg));
+}
+.pairs .hd7 .at:not(.now) {
+  background-size: 20px 100%;
+}
+.hc button {
+  position: relative;
+}
+@media (hover: hover) {
+  .hc button:hover:not(.fresh)::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0 -1px;
+    bottom: var(--foot, 39px);
+    height: calc(20px * var(--next));
+    background: var(--ink);
+    opacity: 0.22;
+  }
+  .hc button[aria-pressed='true']:hover:not(.fresh) i {
+    opacity: 0.55;
+  }
 }
 /* one pixel wider than the day, so that neighbours join without a seam */
 .hc i {
@@ -308,6 +330,7 @@
   .hc button {
     height: 40px;
     padding: 10px 0;
+    --foot: 10px;
   }
   .hw {
     order: 3;

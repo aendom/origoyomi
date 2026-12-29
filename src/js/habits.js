@@ -1,6 +1,35 @@
 // Habits. A habit is { id, t: name, k: kind, n: number, u: unit, d: { 'week-day': amount } }.
 // Kinds: 'day' every day, 'week' n times a week, 'amount' n units a day. Marked days that touch form one band.
-let editingHabit = null;
+let editingHabit = null,
+  // The day under the pointer or with the focus, and the mark just made, which shows as it is until the pointer leaves it
+  pointedDay = '',
+  freshMark = '';
+
+const pointAtDay = button => {
+  const day = button?.dataset.k || '';
+  if (freshMark && button?.id !== freshMark) {
+    $(freshMark)?.classList.remove('fresh');
+    freshMark = '';
+  }
+  if (day === pointedDay) return;
+  pointedDay = day;
+  document.querySelectorAll('#hab .hd7 > span').forEach(e => e.classList.toggle('at', e.dataset.k === day));
+};
+
+// Drawing the page again takes the day from under the pointer for a moment: leaving waits to see if it comes back
+let leaving = 0;
+
+const overHabits = button => {
+  clearTimeout(leaving);
+  if (button) pointAtDay(button);
+  else if (pointedDay || freshMark) leaving = setTimeout(pointAtDay, 80);
+};
+
+for (const kind of ['pointerover', 'focusin'])
+  document.addEventListener(kind, e => {
+    if (state.tab === 'hab' && e.pointerType !== 'touch') overHabits(e.target.closest?.('.hc button'));
+  });
+document.documentElement.addEventListener('pointerleave', () => overHabits());
 
 const habitById = i => state.H.find(h => h.id === i);
 
@@ -21,8 +50,11 @@ const todayKey = () => {
 };
 
 // One tap marks the day; amounts go up by one and start again after the target
+const nextMark = (h, k) => (habitDone(h, k) ? 0 : (h.d[k] || 0) + 1);
+
 const markHabit = (h, k) => {
-  const n = (h.d[k] || 0) >= habitTarget(h) ? 0 : (h.d[k] || 0) + 1;
+  const n = nextMark(h, k);
+  freshMark = 'h-' + h.id + '-' + k;
   if (n) h.d[k] = n;
   else delete h.d[k];
 };
@@ -79,14 +111,14 @@ function renderHabits() {
     numbers = `<div class="hd7">${days
       .map(
         x =>
-          `<span class="${x.d ? '' : 'mo'} ${x.k === today ? 'now' : ''} ${monthOf(x.date) < 0 ? 'out' : ''}"><b>${x.date.getDate()}</b>${tr('dayInitials')[x.d]}</span>`,
+          `<span data-k="${x.k}" class="${x.d ? '' : 'mo'} ${x.k === today ? 'now' : ''} ${x.k === pointedDay ? 'at' : ''} ${monthOf(x.date) < 0 ? 'out' : ''}"><b>${x.date.getDate()}</b>${tr('dayInitials')[x.d]}</span>`,
       )
       .join('')}</div>`,
     band = h =>
       `<div class="hc">${days
         .map(
           x =>
-            `<button class="${x.d ? '' : 'mo'}" id="h-${h.id}-${x.k}" data-a="habitMark" data-v="${h.id}" data-k="${x.k}" aria-pressed="${habitDone(h, x.k)}" aria-label="${habitLabel(h, x)}"><i style="height:${(Math.min(1, (h.d[x.k] || 0) / habitTarget(h)) * 100).toFixed(0)}%"></i></button>`,
+            `<button class="${x.d ? '' : 'mo'} ${freshMark === `h-${h.id}-${x.k}` ? 'fresh' : ''}" style="--next:${(nextMark(h, x.k) / habitTarget(h)).toFixed(2)}" id="h-${h.id}-${x.k}" data-a="habitMark" data-v="${h.id}" data-k="${x.k}" aria-pressed="${habitDone(h, x.k)}" aria-label="${habitLabel(h, x)}"><i style="height:${(Math.min(1, (h.d[x.k] || 0) / habitTarget(h)) * 100).toFixed(0)}%"></i></button>`,
         )
         .join('')}</div>`,
     bars = h =>
