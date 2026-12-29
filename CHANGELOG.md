@@ -5,7 +5,9 @@ Versions follow [Semantic Versioning](https://semver.org). Before 1.0, features 
 ## 0.22.1 - 2026-12-29
 
 - The hours of the day stand in the middle of their squares.
-- Habits: the numbers of the days, today and the names of the months stand in the squares of the paper.
+- Habits: a day takes one or two whole squares of the paper, never one and a half, so that its number, its letter, today
+  and the names of the months stand in their squares at every width. The last days of 2026 leave January when its first
+  week is over.
 
 ## 0.22.0 - 2026-12-29
 

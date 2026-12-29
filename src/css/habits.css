@@ -232,6 +232,10 @@
   color: var(--mut);
   opacity: 1;
 }
+/* The same size as the hours of a day */
+.squares .hd7 b {
+  font-size: 14px;
+}
 .pairs .hd7 span {
   padding-inline-end: calc(100% / var(--slots, 31) - 20px);
 }
@@ -240,6 +244,9 @@
 }
 /* The months stand on the paper too: each name in one row, from the start of a square */
 @media (min-width: 1001px) {
+  .hs {
+    margin-inline-start: var(--late, 0);
+  }
   .hs button {
     flex: 0 0 var(--strip);
     display: flex;

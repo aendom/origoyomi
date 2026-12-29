@@ -27,12 +27,15 @@ const markHabit = (h, k) => {
   else delete h.d[k];
 };
 
-// The days of the month on screen. January 2027 also takes the last days of 2026, like the calendar.
+// The planner starts on 28 December 2026. January shows those days until its first week is over, while they can be marked.
+const habitsStarting = () => weekOfDate(new Date()) < 1;
+
+// The days of the month on screen
 const habitDays = () =>
   weeksOfMonth(state.month).flatMap(w =>
     [0, 1, 2, 3, 4, 5, 6]
       .map(d => ({ w, d, k: w + '-' + d, date: dateOf(w, d) }))
-      .filter(x => monthOf(x.date) === state.month || monthOf(x.date) < 0),
+      .filter(x => monthOf(x.date) === state.month || (habitsStarting() && monthOf(x.date) < 0)),
   );
 
 const habitYear = h => {

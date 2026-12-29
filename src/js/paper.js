@@ -64,30 +64,44 @@ function fitProjects() {
   proj.style.gridTemplateColumns = innerWidth <= 640 ? '' : asTracks(splitWidth(room, shares));
 }
 
-// Days in whole squares, or in one and a half on narrow windows, and the names of the habits in whole ones. Every month of
-// a year uses the same frame, so that changing the month moves nothing. January 2027 also shows the end of 2026: the frame
-// keeps room for those days where it can, and elsewhere that month takes narrower days.
+// A day takes two squares of the paper, or one where two do not fit, so that its number always stands in a square. Every
+// month of a year uses the same frame: changing the month moves nothing. Until its first week is over, January
+// 2027 also shows the end of 2026. The frame keeps room for those days where it can, and elsewhere that month takes days of one square.
 const MONTH_DAYS = 31;
-
-const dayWidth = px => (px < 2 * SQUARE ? Math.floor(px / 10) * 10 : inSquares(px));
 
 function fitHabits() {
   const hab = $('hab'),
     room = roomInside(hab),
-    wide = innerWidth > 1000,
     n = habitDays().length,
-    space = room - 13 * SQUARE,
-    usual = dayWidth(space / MONTH_DAYS),
-    most = state.y === 2027 ? MONTH_DAYS + 4 : MONTH_DAYS,
+    // The narrowest column for the names, and what the totals need
+    space = room - 7 * SQUARE - 24,
+    pair = 2 * SQUARE,
+    usual = pair * MONTH_DAYS <= space ? pair : SQUARE,
+    most = state.y === 2027 && habitsStarting() ? MONTH_DAYS + 4 : MONTH_DAYS,
     frame = usual * (usual * most <= space ? most : MONTH_DAYS),
-    day = Math.min(usual, dayWidth(frame / n));
-  if (wide) {
-    hab.style.setProperty('--hg', `${inSquares(room - 2 * SQUARE - frame)}px ${frame}px minmax(0,1fr)`);
-    hab.style.setProperty('--strip', inSquares((frame - 2 * SQUARE) / 12) + 'px');
-  } else hab.style.removeProperty('--hg');
-  hab.style.setProperty('--slots', wide && day >= SQUARE ? frame / day : Math.max(n, MONTH_DAYS));
-  // In a day of two squares the middle is a line of the paper: its number goes in the first square
-  hab.classList.toggle('pairs', wide && day % (2 * SQUARE) === 0);
+    day = usual * n <= frame ? usual : SQUARE,
+    names = inSquares(room - 24 - frame),
+    set = (name, value) => hab.style.setProperty(name, value);
+  if (innerWidth <= 1000) {
+    hab.style.removeProperty('--hg');
+    set('--slots', Math.max(n, MONTH_DAYS));
+    hab.classList.remove('pairs', 'squares');
+    return;
+  }
+  // Days of one square leave width over: it stays empty after the totals
+  set(
+    '--hg',
+    usual === pair
+      ? `${names}px ${frame}px minmax(0,1fr)`
+      : `${Math.min(names, 15 * SQUARE)}px ${frame}px minmax(0,${pair}px)`,
+  );
+  // The name of the month needs eleven squares: with less, the other months start further on
+  const late = Math.max(0, 11 * SQUARE - names);
+  set('--late', late + 'px');
+  set('--strip', inSquares((frame - late - pair) / 12) + 'px');
+  set('--slots', frame / day);
+  hab.classList.add('squares');
+  hab.classList.toggle('pairs', day === pair);
 }
 
 const fitPaper = () => {

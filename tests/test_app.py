@@ -235,20 +235,34 @@ def test_changing_the_month_moves_nothing(browser):
         assert second() == february
 
 
+def test_january_starts_with_december(browser):
+    for when, days in (("2026-12-29T12:00:00", 35), ("2027-01-03T12:00:00", 35), ("2027-01-04T12:00:00", 31)):
+        p = open_page(browser)
+        p.clock.set_fixed_time(when)
+        p.reload()
+        p.click("#tab-hab")
+        p.click("#hm-0")
+        assert p.locator("#hab .hd7 > span").count() == days, when
+
+
 def test_numbers_stand_in_their_squares(browser):
-    p = open_page(browser, 1920, 900)
     middle = """s => [...document.querySelectorAll(s)].map(e => {
         const range = document.createRange(); range.selectNodeContents(e);
-        const r = range.getBoundingClientRect(), left = document.querySelector('main').getBoundingClientRect().left;
-        return (r.left + r.width / 2 - left) % 20 })"""
-    p.click('#now [data-v="3"]')
-    p.wait_for_timeout(400)
-    found = p.evaluate(middle, "#day .tc")
-    p.click("#tab-hab")
-    for month in (0, 1, 2):
-        p.click(f"#hm-{month}")
-        found += p.evaluate(middle, "#hab .hd7 b")
-    assert len(found) > 100 and all(abs(x - 10) < 1.5 for x in found), found
+        const r = range.getBoundingClientRect(), main = document.querySelector('main').getBoundingClientRect();
+        return [(r.left + r.width / 2 - main.left) % 20, (r.top + r.height / 2 - main.top) % 20] })"""
+    for width in (1010, 1200, 1360, 1480, 1500, 1540, 1700, 1920, 2560):
+        p = open_page(browser, width, 900)
+        p.click('#now [data-v="3"]')
+        p.wait_for_timeout(300)
+        found = p.evaluate(middle, "#day .tc:not(:has(i))")
+        p.click("#tab-hab")
+        for month in (0, 1, 2):
+            p.click(f"#hm-{month}")
+            found += p.evaluate(middle, "#hab .hd7 b")
+        assert len(found) > 90 and all(abs(x - 10) < 1.5 and abs(y - 10) < 2 for x, y in found), (width, found)
+        # The name of the month does not reach the other months
+        title = p.evaluate("""() => { const r = document.createRange(); r.selectNodeContents(document.querySelector('#hab .yh')); return r.getBoundingClientRect().right }""")
+        assert title < p.locator("#hy").bounding_box()["x"], width
 
 
 def test_old_planner_gets_habits(browser):
