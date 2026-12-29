@@ -15,31 +15,60 @@ Available in Spanish, English, French, German, Italian and Japanese.
 It began as the personal planner of [Alejandro Treviño (AENDOM)](https://aendom.com), a digital artist working across
 design, programming and art, and is open source so that anyone can use it and make it their own.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/day-dark.png">
-  <img src="docs/images/day.png" alt="A day open beside its week, its month and the year">
-</picture>
+![The year opens into a month, a week and a day, and folds back](docs/images/unfold.gif)
 
-**[Open it in your browser](https://aendom.github.io/origoyomi/)**
+**[Open it in your browser](https://aendom.github.io/origoyomi/)**. There is nothing to install and no account.
 
 **Work in progress.** It works, but it is not final. See [where it stands](docs/STATUS.md).
 
-## What it does
+## Calendar
 
-- **Calendar:** the year shows each project as a colour band. Months, weeks and days open to the right.
-  Each day has a 24-hour strip, a log and a drawing page with pen pressure.
-- **Projects and kanban:** projects have goals, goals have tasks, and tasks move through *Next*,
-  *Doing* and *Done*. Shapes show progress; colour always means the project.
-- **Map:** ideas, concepts and possibilities linked to projects, with the effect each possibility has.
-- **Habits:** mark each day and see the month as bands, or the year week by week.
-- **Look:** four papers, ten palettes, light and dark.
-- **Files:** save and open a backup, or export a year as an `.ics` file for Google Calendar and others.
+Pick a month and it opens beside the year; pick a week, then a day. Nothing you came from leaves the screen. Each project
+is a band of colour with its name, and its tasks keep that colour at every scale.
 
-![The year, with one band for each project](docs/images/year.png)
+![A day open beside its week, its month and the year](docs/images/day.png)
+
+Each day has a 24-hour strip, a log and a page to draw on, with pen pressure.
+
+![The page of a day, with its hours, notes and a drawing](docs/images/day-page.png)
+
+## Projects
+
+Projects have goals, goals have tasks, and tasks move through *Next*, *Doing* and *Done*. Shapes show progress; colour
+always means the project.
+
+![Projects with their goals, beside a kanban of every project](docs/images/projects.png)
+
+## Map
+
+Ideas, concepts and possibilities linked to projects, with the effect each possibility would have.
+
+![Ideas and possibilities linked to three projects](docs/images/map.png)
+
+## Habits
+
+Mark each day and see the month as bands, or the year week by week.
+
+![Six habits through a month](docs/images/habits.png)
+
+## Make it yours
+
+Ten palettes, each in light and dark, and four papers: dots, grid, lines or blank. The date and the name can also be
+written and placed in other ways.
+
+![The ten palettes, half in light and half in dark](docs/images/palettes.png)
+
+![The same day in Kon, dark](docs/images/day-dark.png)
+
+## On a phone
+
+One scale at a time.
+
+![Year, month, week and day on a phone](docs/images/phone.png)
 
 ## Run it
 
-Use it [online](https://aendom.github.io/origoyomi/), or download the project and open `dist/index.html` in a browser. There is no server and nothing to install.
+Use it [online](https://aendom.github.io/origoyomi/), or download the project and open `dist/index.html` in a browser.
 
 To change it, edit `src/` and rebuild. This needs Python 3 and no packages:
 
@@ -52,6 +81,8 @@ python build.py
 Everything stays in the browser you use: nothing is sent anywhere and nothing syncs. Clearing the
 browser's site data erases it, so save a backup from Settings now and then. A backup also moves the planner
 to another browser or computer. See [docs/DATA.md](docs/DATA.md).
+
+A year can also be exported as an `.ics` file for Google Calendar and others.
 
 ## Tests
 

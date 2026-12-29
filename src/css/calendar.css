@@ -31,6 +31,11 @@
 #time.d3 #day {
   padding-inline-end: 0;
 }
+/* While a column opens, its words are uncovered instead of breaking letter by letter */
+#week > *,
+#day > * {
+  min-width: 170px;
+}
 #time.d4 #day {
   border: 0;
   padding: 0;

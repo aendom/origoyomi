@@ -2,6 +2,11 @@
 
 Versions follow [Semantic Versioning](https://semver.org). Before 1.0, features may change.
 
+## 0.18.1 - 2026-12-28
+
+- Opening a week or a day no longer breaks its words while the column grows.
+- README with pictures of every area, and `tools/pictures.py` to remake them.
+
 ## 0.18.0 - 2026-12-28
 
 - First version on GitHub.

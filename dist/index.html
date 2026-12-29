@@ -241,6 +241,11 @@ header {
 #time.d3 #day {
   padding-inline-end: 0;
 }
+/* While a column opens, its words are uncovered instead of breaking letter by letter */
+#week > *,
+#day > * {
+  min-width: 170px;
+}
 #time.d4 #day {
   border: 0;
   padding: 0;
@@ -4419,7 +4424,7 @@ function renderHabits() {
 }
 
 // About: a full page over the planner, opened from the last line of the settings.
-const VERSION = '0.18.0';
+const VERSION = '0.18.1';
 
 // The folded strip shows today's date; the bands on it are only a drawing.
 // Each band is [left, width, top, project colour], in percent.

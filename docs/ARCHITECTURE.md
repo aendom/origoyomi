@@ -61,3 +61,8 @@ Drawings are the exception: strokes go to `ink` and IndexedDB, and have their ow
 
 GitHub Pages serves the `main` branch as it is. `index.html` at the root only sends visitors to `dist/`, so every push to
 `main` with a fresh build updates the page. `.nojekyll` stops GitHub from processing the files.
+
+## Pictures of the README
+
+`tools/pictures.py` remakes everything in `docs/images` except the review designs, which belong to a proposal. Run it after a
+visible change, and look at the result before committing.
