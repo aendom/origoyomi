@@ -5,7 +5,19 @@ The order the owner has agreed to. No dates. An idea enters here when its propos
 
 ## Now
 
-- Polish what exists while the owner uses it.
+Five improvements the owner asked for on 2026-12-29, solved one at a time and in this suggested order. The ones marked
+*design first* are drawn on the design canvas and approved before any code. Nothing is pushed to GitHub until he says that
+the group is ready.
+
+1. **Paper that fits the content** (*design first*). Dots, grid and lines repeat every 20 px, but the rows do not: 19 px in
+   the month, 28 px between the tasks of a week, 13.3 px for each hour. Rows and paper should share one measure.
+2. **Today and weekends** (*design first*). Today as a filled box in the month and in the week, always clear beside
+   the box of the selected day. In Appearance, an option for the "semana inglesa": a slightly different background on
+   Saturdays and Sundays, in the month and the week.
+3. **Drawing that explains itself** (*design first*). The way into the drawing page is hard to recognise for someone new.
+   Also a button to erase the whole drawing, beside the eraser.
+4. **Width of the dividing lines.** An option in Appearance for the lines between year, month, week and day only.
+5. **Compact logo at the foot of the settings pages**, on wide screens, in all of them except About.
 
 ## Next
 
