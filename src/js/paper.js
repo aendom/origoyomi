@@ -64,17 +64,21 @@ function fitProjects() {
   proj.style.gridTemplateColumns = innerWidth <= 640 ? '' : asTracks(splitWidth(room, shares));
 }
 
-// Days of a month in half squares, and the names of the habits in whole ones
+// Days in half squares and the names of the habits in whole ones. The frame has room for 31 days in every month, so that
+// changing the month moves nothing. January 2027 also shows the end of 2026 and takes narrower days in the same frame.
+const MONTH_DAYS = 31;
+
 function fitHabits() {
   const hab = $('hab'),
     room = roomInside(hab),
+    wide = innerWidth > 1000,
     n = habitDays().length,
-    days = Math.floor((room - 13 * SQUARE) / n / 10) * 10 * n;
-  hab.style.setProperty(
-    '--hg',
-    innerWidth <= 1000 ? '' : `${inSquares(room - 2 * SQUARE - days)}px ${days}px minmax(0,1fr)`,
-  );
-  if (innerWidth <= 1000) hab.style.removeProperty('--hg');
+    frame = Math.floor((room - 13 * SQUARE) / MONTH_DAYS / 10) * 10 * MONTH_DAYS,
+    day = Math.floor(frame / n / 10) * 10;
+  if (wide)
+    hab.style.setProperty('--hg', `${inSquares(room - 2 * SQUARE - frame)}px ${frame}px minmax(0,1fr)`);
+  else hab.style.removeProperty('--hg');
+  hab.style.setProperty('--slots', n <= MONTH_DAYS ? MONTH_DAYS : wide && day >= SQUARE ? frame / day : n);
 }
 
 const fitPaper = () => {

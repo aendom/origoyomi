@@ -5,15 +5,14 @@
   <img src="assets/brand/logo-wide.svg" alt="Origoyomi" width="360">
 </picture>
 
-An *origoyomi* (折暦) is a traditional Japanese calendar folded like an accordion. This one unfolds on screen.
+Origoyomi is a digital planner that shows the year, the month, the week and the day on one screen.
 
-A minimal digital planner inspired by Hobonichi and other paper planners. Year, month, week and day stay on
-screen together, so you always see what is coming at every scale.
+It includes projects with a kanban board, a map of ideas, a habit tracker and a page to draw on for each day. It runs in
+the browser, needs no account and keeps the data on your computer.
 
-Available in Spanish, English, French, German, Italian and Japanese.
+Six languages: Spanish, English, French, German, Italian and Japanese. Open source, [MIT license](#license).
 
-It began as the personal planner of [Alejandro Treviño (AENDOM)](https://aendom.com), a digital artist working across
-design, programming and art, and is open source so that anyone can use it and make it their own.
+The name comes from *origoyomi* (折暦), a Japanese calendar folded like an accordion.
 
 ![The year opens into a month, a week and a day, and folds back](docs/images/unfold.gif)
 
@@ -28,17 +27,19 @@ is a band of colour with its name, and its tasks keep that colour at every scale
 
 ![A day open beside its week, its month and the year](docs/images/day.png)
 
+## Full day
+
 Each day has its tasks, a 24-hour strip and notes. *Full day* gives it the whole screen, with a page to draw on: pen
 pressure, three colours, three widths, and the drawing can be saved as a picture.
 
-![The full day, with its hours, its tasks and notes, and a drawing](docs/images/day-page.png)
+![A day opens, an island is drawn on its page, and the drawing stays in the day](docs/images/full-day.gif)
 
 ## Projects
 
-Projects have goals, goals have tasks, and tasks move through *Next*, *Doing* and *Done*. Shapes show progress; colour
-always means the project.
+Projects have goals, goals have tasks, and tasks move through *Next*, *Doing* and *Done*. When the tasks of a goal are
+done, the goal completes itself. Shapes show progress; colour always means the project.
 
-![Projects with their goals, beside a kanban of every project](docs/images/projects.png)
+![Two tasks are dragged to Done and the goal of the project completes itself](docs/images/kanban.gif)
 
 ## Map
 
@@ -54,12 +55,21 @@ Mark each day and see the month as bands, or the year week by week.
 
 ## Make it yours
 
-Ten palettes, each in light and dark, and four papers: dots, grid, lines or blank. You also choose the width of the lines
-between areas, how today and the weekend are marked, and how the date and the name are written.
+![The same day while its colours, paper, lines, name and weekend change](docs/images/settings.gif)
 
-![The ten palettes, half in light and half in dark](docs/images/palettes.png)
-
-![The same day in Kon, dark](docs/images/day-dark.png)
+| | |
+|---|---|
+| **Light** | Light or dark |
+| **Colour** | Ten palettes |
+| **Paper** | Dots, grid, lines or blank |
+| **Dividing lines** | Thin, medium or thick |
+| **Name of the app** | At the foot, on a spine, on a spine of ink, in the bar or hidden |
+| **Title** | Your own |
+| **Dates** | Year, day or month first, with or without the week |
+| **Date at the top** | Folded strip, text, day or hidden |
+| **Date of the full day** | Folded strip, box or three folds |
+| **Today** | The number or the whole row |
+| **Weekend** | No shade, soft Saturday or both days |
 
 ## On a phone
 

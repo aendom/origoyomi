@@ -32,7 +32,7 @@ const sampleData = () => ({
     {
       id: 'p1',
       k: 'project',
-      t: 'Corto animado',
+      t: 'Juego de la isla',
       c: 0,
       a: 0,
       b: 8,
@@ -41,17 +41,17 @@ const sampleData = () => ({
       g: [
         {
           id: 'g1',
-          t: 'Animatic final',
+          t: 'Prototipo jugable',
           w: 7,
         },
         {
           id: 'g2',
-          t: 'Layout completo',
+          t: 'Primera isla',
           w: 12,
         },
         {
           id: 'g3',
-          t: 'Render final',
+          t: 'Lanzamiento',
           w: 33,
         },
       ],
@@ -59,7 +59,7 @@ const sampleData = () => ({
     {
       id: 'p2',
       k: 'project',
-      t: 'Agenda digital',
+      t: 'App del clima',
       c: 1,
       a: 0,
       b: 5,
@@ -68,17 +68,17 @@ const sampleData = () => ({
       g: [
         {
           id: 'g4',
-          t: 'Prototipo',
+          t: 'Bocetos',
           w: 3,
         },
         {
           id: 'g5',
-          t: 'Versión Windows',
+          t: 'Beta',
           w: 16,
         },
         {
           id: 'g6',
-          t: 'Versión Android',
+          t: 'En la tienda',
           w: 24,
         },
       ],
@@ -86,7 +86,7 @@ const sampleData = () => ({
     {
       id: 'p3',
       k: 'project',
-      t: 'Portafolio 3D',
+      t: 'Charla',
       c: 2,
       a: 7,
       b: 10,
@@ -95,20 +95,20 @@ const sampleData = () => ({
       g: [
         {
           id: 'g7',
-          t: 'Elegir 5 piezas',
+          t: 'Estructura',
           w: 32,
         },
         {
           id: 'g8',
-          t: 'Publicar',
+          t: 'Dar la charla',
           w: 42,
         },
       ],
     },
     {
-      id: 'usd',
+      id: 'sales',
       k: 'maybe',
-      t: 'USD',
+      t: 'Ventas en consola',
       d: 1,
       h: '3 meses',
       rw: 12,
@@ -116,18 +116,18 @@ const sampleData = () => ({
       y: 90,
     },
     {
-      id: 'tas',
+      id: 'fees',
       k: 'maybe',
-      t: 'Tasas de referencia',
+      t: 'Costo del motor',
       d: 1,
       h: '6 meses',
       x: 90,
       y: 270,
     },
     {
-      id: 'gpu',
+      id: 'savings',
       k: 'maybe',
-      t: 'Precio de GPUs',
+      t: 'Ahorros',
       d: -1,
       h: '½ año',
       x: 90,
@@ -136,68 +136,68 @@ const sampleData = () => ({
     {
       id: 'a',
       k: 'idea',
-      t: 'Cobrar en dólares',
+      t: 'Versión para consola',
       x: 300,
       y: 60,
     },
     {
       id: 'b',
       k: 'action',
-      t: 'Comprar GPU',
+      t: 'Contratar compositora',
       x: 265,
       y: 350,
     },
     {
       id: 'c',
       k: 'idea',
-      t: 'Render en la nube',
+      t: 'Versión para celular',
       x: 255,
       y: 190,
     },
     {
       id: 'd',
       k: 'concept',
-      t: 'La luz como personaje',
+      t: 'Viento que se ve',
       x: 620,
       y: 120,
     },
     {
       id: 'e',
       k: 'concept',
-      t: 'Cuaderno de papel',
+      t: 'Un solo número',
       x: 560,
       y: 520,
     },
     {
       id: 'f',
       k: 'idea',
-      t: 'Diario visual',
+      t: 'Diario de desarrollo',
       x: 860,
       y: 320,
     },
     {
       id: 'g',
       k: 'idea',
-      t: 'Taller para alumnos',
+      t: 'Aprender shaders',
       x: 590,
       y: 350,
     },
     {
       id: 'h',
       k: 'idea',
-      t: 'Sonido antes que imagen',
+      t: 'Sin enemigos',
       x: 370,
       y: 510,
     },
   ],
   L: [
-    ['usd', 'a', 1],
+    ['sales', 'a', 1],
     ['a', 'p1', 1],
-    ['usd', 'c', -1],
+    ['sales', 'c', -1],
     ['c', 'p1', 1],
-    ['usd', 'b', -1],
-    ['tas', 'b', -1],
-    ['gpu', 'b', -1],
+    ['sales', 'b', -1],
+    ['fees', 'b', -1],
+    ['savings', 'b', -1],
     ['b', 'p1', 1],
     ['d', 'p1', 0],
     ['d', 'p3', 0],
@@ -206,34 +206,34 @@ const sampleData = () => ({
     ['f', 'p3', 0],
   ],
   T: [
-    newTask('Revisar guion técnico', 'p1', 2, {
+    newTask('Escribir la idea', 'p1', 2, {
       w: 2,
     }),
-    newTask('Grabar audio de referencia', 'p1', 2, {
+    newTask('Probar los controles', 'p1', 2, {
       w: 3,
     }),
-    newTask('Definir las vistas', 'p2', 2, {
+    newTask('Dibujar las pantallas', 'p2', 2, {
       w: 2,
     }),
-    newTask('Ajustar tiempos del animatic', 'p1', 2, {
+    newTask('Ajustar el salto', 'p1', 2, {
       w: 6,
     }),
-    newTask('Elegir tipografía', 'p2', 2, {
+    newTask('Elegir íconos', 'p2', 2, {
       w: 7,
     }),
-    newTask('Cerrar cambios del animatic', 'p1', 2, {
+    newTask('Arreglar la cámara', 'p1', 2, {
       w: 9,
     }),
-    newTask('Layout secuencia 1', 'p1', 2, {
+    newTask('Construir la playa', 'p1', 2, {
       w: 10,
     }),
-    newTask('Vista de mes', 'p2', 2, {
+    newTask('Pronóstico por hora', 'p2', 2, {
       w: 10,
     }),
-    newTask('Modelos base del set', 'p1', 2, {
+    newTask('Shader del agua', 'p1', 2, {
       w: 11,
     }),
-    newTask('Layout secuencia 2', 'p1', 1, {
+    newTask('Construir el bosque', 'p1', 1, {
       w: 12,
       s: {
         '12-0': 1,
@@ -244,7 +244,7 @@ const sampleData = () => ({
         '12-1': [13, 3],
       },
     }),
-    newTask('Probar vista de semana', 'p2', 1, {
+    newTask('Probar avisos de lluvia', 'p2', 1, {
       w: 12,
       s: {
         '12-1': 1,
@@ -254,19 +254,19 @@ const sampleData = () => ({
         '12-1': [18, 2],
       },
     }),
-    newTask('Cámaras secuencia 3', 'p1', 0, {
+    newTask('Esconder el tesoro', 'p1', 0, {
       w: 12,
     }),
-    newTask('Tablero con colores', 'p2', 0, {
+    newTask('Colores para la lluvia', 'p2', 0, {
       w: 12,
     }),
-    newTask('Enviar avance al equipo', 'p1', 0, {
+    newTask('Enviar versión de prueba', 'p1', 0, {
       w: 12,
       s: {
         '12-4': 0,
       },
     }),
-    newTask('Llamada con productor', 'p1', 0, {
+    newTask('Llamada con compositora', 'p1', 0, {
       w: 12,
       ev: 1,
       s: {
@@ -276,87 +276,87 @@ const sampleData = () => ({
         '12-1': [10, 1],
       },
     }),
-    newTask('Elegir música temporal', 'p1', 0, {
+    newTask('Elegir la canción inicial', 'p1', 0, {
       w: 12,
       s: {
         '12-1': 0,
       },
     }),
-    newTask('Paseo', '', 0, {
+    newTask('Nadar', '', 0, {
       w: 12,
       s: {
         '12-6': 0,
       },
     }),
-    newTask('Elegir motor de render', 'p1', 0, {
+    newTask('Guardar partida', 'p1', 0, {
       bk: 1,
       g: 'g3',
     }),
-    newTask('Probar en tablet', 'p2', 0, {
+    newTask('Probar sin conexión', 'p2', 0, {
       bk: 1,
       g: 'g6',
     }),
-    newTask('Prueba de color', 'p1', 0, {
+    newTask('Pantalla de título', 'p1', 0, {
       m: 2,
     }),
-    newTask('Luces de prueba', 'p1', 0, {
+    newTask('Luz de noche', 'p1', 0, {
       w: 14,
     }),
-    newTask('Instalador de Windows', 'p2', 0, {
+    newTask('Página de ajustes', 'p2', 0, {
       w: 15,
     }),
-    newTask('Sincronizar dispositivos', 'p2', 0, {
+    newTask('Widget de inicio', 'p2', 0, {
       m: 4,
     }),
-    newTask('Animar secuencia 1', 'p1', 0, {
+    newTask('Animar el bote', 'p1', 0, {
       m: 4,
     }),
-    newTask('Texturas del set', 'p1', 0, {
+    newTask('Segunda isla', 'p1', 0, {
       m: 5,
     }),
-    newTask('Pruebas en el celular', 'p2', 0, {
+    newTask('Prueba de batería', 'p2', 0, {
       m: 5,
     }),
-    newTask('Render de prueba', 'p1', 0, {
+    newTask('Grabar el tráiler', 'p1', 0, {
       m: 6,
     }),
-    newTask('Lista de piezas', 'p3', 0, {
+    newTask('Lista de ejemplos', 'p3', 0, {
       m: 7,
     }),
-    newTask('Composición final', 'p1', 0, {
+    newTask('Últimos errores', 'p1', 0, {
       m: 8,
     }),
-    newTask('Textos del portafolio', 'p3', 0, {
+    newTask('Diapositivas', 'p3', 0, {
       m: 8,
     }),
-    newTask('Actualizar reel', 'p3', 0, {
+    newTask('Ensayar', 'p3', 0, {
       m: 9,
     }),
-    newTask('Enviar a estudios', 'p3', 0, {
+    newTask('Compartir las diapositivas', 'p3', 0, {
       m: 10,
     }),
   ],
   F: {},
   J: {
-    '12-1': 'La cámara 3 funciona mejor baja.\nProbar la escena con menos luces.',
+    '12-1': 'El bote gira mejor con menos viento.\nProbar una playa más chica.',
   },
 });
 
 const SAMPLE_GOALS = {
-  g1: ['Revisar guion técnico', 'Grabar audio de referencia', 'Ajustar tiempos del animatic'],
+  g1: ['Escribir la idea', 'Probar los controles', 'Ajustar el salto'],
   g2: [
-    'Cerrar cambios del animatic',
-    'Layout secuencia 1',
-    'Layout secuencia 2',
-    'Cámaras secuencia 3',
-    'Modelos base del set',
+    'Arreglar la cámara',
+    'Construir la playa',
+    'Construir el bosque',
+    'Esconder el tesoro',
+    'Shader del agua',
   ],
-  g3: ['Luces de prueba', 'Texturas del set', 'Render de prueba', 'Prueba de color', 'Animar secuencia 1'],
-  g4: ['Definir las vistas'],
-  g5: ['Vista de mes', 'Probar vista de semana', 'Tablero con colores', 'Instalador de Windows'],
-  g6: ['Sincronizar dispositivos', 'Pruebas en el celular'],
-  g7: ['Lista de piezas'],
-  g8: ['Textos del portafolio', 'Actualizar reel'],
+  g3: ['Luz de noche', 'Segunda isla', 'Grabar el tráiler', 'Pantalla de título', 'Animar el bote'],
+  g4: ['Dibujar las pantallas'],
+  g5: ['Pronóstico por hora', 'Probar avisos de lluvia', 'Colores para la lluvia', 'Página de ajustes'],
+  g6: ['Widget de inicio', 'Prueba de batería'],
+  g7: ['Lista de ejemplos'],
+  g8: ['Diapositivas', 'Ensayar'],
 };
 
 function normalize(o) {
@@ -388,7 +388,7 @@ const sampleHabits = () =>
   [
     ['Dormir bien', 'day', 1, '', 0.8],
     ['Ejercicio', 'week', 3, '', 0.88],
-    ['Dibujar', 'day', 1, '', 0.87],
+    ['Tocar guitarra', 'day', 1, '', 0.87],
     ['Leer', 'day', 1, '', 0.75],
     ['Agua', 'amount', 8, 'vasos', 1],
     ['Sin pantalla de noche', 'day', 1, '', 0.66],
@@ -427,6 +427,6 @@ const sampleIn = l => translateSample({ ...normalize(sampleData()), H: sampleHab
 
 // True while the three example projects still have their example names
 const isSample = (o, l) =>
-  ['Corto animado', 'Agenda digital', 'Portafolio 3D'].every(
+  ['Juego de la isla', 'App del clima', 'Charla'].every(
     (name, i) => o.N.find(n => n.id === 'p' + (i + 1))?.t === sampleText(name, 'es', l),
   );

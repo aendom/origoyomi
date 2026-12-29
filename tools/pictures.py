@@ -1,8 +1,9 @@
-"""Remake the pictures of the README in docs/images. Run build.py first.
+"""Remake the pictures and the animations of the README in docs/images. Run build.py first.
 
 Needs playwright, Pillow and ffmpeg. The example content and a fixed date keep them the same each time.
 """
 import re
+import shutil
 import subprocess
 import tempfile
 from pathlib import Path
@@ -13,7 +14,6 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parent.parent
 PAGE = (ROOT / "dist" / "index.html").as_uri()
 OUT = ROOT / "docs" / "images"
-PALETTES = re.findall(r"^  (\w+): \[\s+'(.+?)',\s+'(.+?)'", (ROOT / "src/js/look.js").read_text(encoding="utf-8"), re.M)
 FONT = "https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap"
 FPS = 20
 
@@ -50,10 +50,8 @@ def save(image, name, width=None):
 def screens(browser, tmp, prepare):
     page = open_page(browser, prepare=prepare)
     shots = {
-        "projects": ["#tab-proj"],
         "map": ["#tab-map"],
         "habits": ["#tab-hab"],
-        "day-page": ["#now button >> nth=3", "#day [data-a=sheet] >> nth=0"],
     }
     for name, clicks in shots.items():
         for c in clicks:
@@ -63,13 +61,65 @@ def screens(browser, tmp, prepare):
         page.wait_for_timeout(300)
         page.screenshot(path=tmp / "s.png")
         save(Image.open(tmp / "s.png"), name + ".png")
-    for name, look in (("day", None), ("day-dark", {"pal": "kon", "dark": True})):
-        page = open_page(browser, look=look, prepare=prepare)
-        page.click("#now button >> nth=3")
-        page.mouse.move(700, 20)
-        page.wait_for_timeout(700)
-        page.screenshot(path=tmp / "s.png")
-        save(Image.open(tmp / "s.png"), name + ".png")
+    page = open_page(browser, prepare=prepare)
+    page.click("#now button >> nth=3")
+    page.mouse.move(700, 20)
+    page.wait_for_timeout(700)
+    page.screenshot(path=tmp / "s.png")
+    save(Image.open(tmp / "s.png"), "day.png")
+
+
+class Film:
+    """Records the page frame by frame, with a cursor of its own."""
+
+    def __init__(self, page, tmp, name, at):
+        self.page, self.name, self.count = page, name, 0
+        self.frames = tmp / name
+        self.frames.mkdir()
+        page.evaluate(CURSOR)
+        self.place(*at)
+
+    def frame(self, times=1):
+        first = self.frames / f"{self.count:04}.png"
+        self.page.screenshot(path=first)
+        for i in range(1, times):
+            shutil.copy(first, self.frames / f"{self.count + i:04}.png")
+        self.count += times
+
+    def place(self, x, y):
+        self.at = (x, y)
+        self.page.evaluate(
+            "([x, y]) => { document.getElementById('cursor').style.transform = `translate(${x}px,${y}px)` }", [x, y]
+        )
+
+    def move(self, to, steps=9, each=None):
+        start = self.at
+        for i in range(1, steps + 1):
+            t = i / steps
+            t = t * t * (3 - 2 * t)
+            self.place(*[a + (b - a) * t for a, b in zip(start, to)])
+            if each:
+                each(*self.at)
+            self.frame()
+
+    def click(self, selector, hold, steps=9):
+        box = self.page.locator(selector).first.bounding_box()
+        self.move((box["x"] + box["width"] / 2, box["y"] + box["height"] / 2), steps)
+        self.frame(2)
+        self.page.evaluate("s => document.querySelector(s).click()", selector)
+        self.page.wait_for_timeout(350)
+        self.frame(max(1, int(hold * FPS)))
+
+    def save(self, colours=96):
+        scale = (
+            f"fps={FPS},scale=1000:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors={colours}:stats_mode=full[p];"
+            "[b][p]paletteuse=dither=none:diff_mode=rectangle"
+        )
+        subprocess.run(
+            ["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", self.frames / "%04d.png", "-vf", scale]
+            + [OUT / f"{self.name}.gif"],
+            check=True,
+        )
 
 
 def unfolding(browser, tmp, prepare):
@@ -146,20 +196,120 @@ def sheet(browser, tmp, name, width, body, prepare):
     save(Image.open(tmp / "s.png"), name)
 
 
-def palettes(browser, tmp, prepare):
-    """Every palette on the year, light on one side of the fold and dark on the other."""
-    tiles = ""
-    for p, latin, kanji in PALETTES:
-        for dark in (False, True):
-            page = open_page(browser, 960, 620, {"pal": p, "dark": dark}, prepare)
-            page.screenshot(path=tmp / f"{p}{int(dark)}.png")
-        tiles += (
-            f'<div><div style="position:relative;border:1px solid #a9b7c8"><img src="{p}0.png">'
-            f'<img src="{p}1.png" style="position:absolute;inset:0;clip-path:polygon(56% 0,100% 0,100% 100%,44% 100%)"></div>'
-            f'<div style="margin-top:10px">{latin} <span lang="ja" style="color:#56698a">{kanji}</span></div></div>'
+def kanban(browser, tmp, prepare):
+    """Two tasks reach Done, and the goal they belong to completes itself."""
+    page = open_page(browser, prepare=prepare)
+    page.click("#tab-proj")
+    page.wait_for_timeout(400)
+    film = Film(page, tmp, "kanban", (700, 500))
+    film.frame(14)
+
+    def drag(title, column):
+        box = page.locator(".cd", has_text=title).first.bounding_box()
+        film.move((box["x"] + 90, box["y"] + 30))
+        film.frame(2)
+        # The picture that a browser draws while dragging is not in a screenshot: a copy of the card takes its place
+        page.evaluate(
+            """t => {
+            const card = [...document.querySelectorAll('.cd')].find(e => e.textContent.includes(t)),
+              b = card.getBoundingClientRect(), copy = card.cloneNode(true);
+            copy.id = 'dragged';
+            copy.style.cssText += `;position:fixed;left:${b.x}px;top:${b.y}px;width:${b.width}px;height:${b.height}px;
+              margin:0;z-index:9;box-sizing:border-box;box-shadow:0 6px 18px #1f3a6633;transform:rotate(1.5deg)`;
+            document.querySelector('#proj').append(copy);
+            card.style.opacity = 0.25 }""",
+            title,
         )
-    body = f'<div style="display:grid;grid-template-columns:1fr 1fr;gap:32px 40px">{tiles}</div>'
-    sheet(browser, tmp, "palettes.png", 1600, body, prepare)
+        to = page.evaluate(
+            """i => { const c = document.querySelectorAll('#proj > .col')[i].querySelector('.cd').getBoundingClientRect();
+            return [c.x + 90, c.y + 30] }""",
+            column,
+        )
+        follow = """([x, y]) => { const s = document.getElementById('dragged').style;
+            s.left = x + 'px'; s.top = y + 'px' }"""
+        film.move(to, 14, lambda x, y: page.evaluate(follow, [x - 90, y - 30]))
+        page.evaluate(
+            """t => { document.getElementById('dragged').remove();
+            [...document.querySelectorAll('.cd')].find(e => e.textContent.includes(t)).querySelector('[data-a=adv]').click() }""",
+            title,
+        )
+        page.wait_for_timeout(350)
+        film.frame(16)
+
+    drag("Hide the treasure", 2)
+    drag("Build the forest", 3)
+    drag("Hide the treasure", 3)
+    film.frame(20)
+    film.save()
+
+
+def settings(browser, tmp, prepare):
+    """One day, while its look changes."""
+    page = open_page(browser, prepare=prepare)
+    page.click("#now button >> nth=3")
+    page.wait_for_timeout(600)
+    film = Film(page, tmp, "settings", (1000, 500))
+    film.frame(12)
+    film.click("#gear", 0.4)
+    film.click("#set-look", 0.4)
+    for look in ("kon", "sakura", "matcha"):
+        film.click(f"#l-{look}", 0.7, 7)
+    film.click("#l-grid", 0.7)
+    film.click("#l-lines-thick", 0.8)
+    film.click("#l-mark-ink", 0.8)
+    film.click("#set-back", 0.2)
+    film.click("#set-date", 0.3)
+    film.click("#l-today-row", 0.8)
+    film.click("#l-weekend-full", 1)
+    film.click("#gear", 1.6)
+    film.save(160)
+
+
+def full_day(browser, tmp, prepare):
+    """The day opens, the island is drawn, and the drawing stays in its day."""
+    page = open_page(browser, prepare=prepare)
+    page.click("#now button >> nth=3")
+    page.click("#day .go-full")
+    # Erasing and undoing leaves the example drawing in the browser's database, where it can be read
+    for button in ("#inkclear", "#inkclear", "[data-a=inkback]"):
+        page.click(button)
+    page.wait_for_timeout(200)
+    strokes = page.evaluate(
+        """() => new Promise(done => { indexedDB.open('agenda-ink').onsuccess = e =>
+        e.target.result.transaction('ink').objectStore('ink').get('12-1').onsuccess = r => done(r.target.result) })"""
+    )
+    page.click("#inkclear")
+    page.click("#inkclear")
+    page.click(".shut")
+    page.wait_for_timeout(500)
+    film = Film(page, tmp, "full-day", (900, 500))
+    film.frame(12)
+    film.click("#day .go-full", 0.5)
+    sheet = page.locator("#sheet").bounding_box()
+    unit = sheet["width"] / 960
+    colour, width = 0, 0.5
+    for s in strokes:
+        if s["i"] != colour:
+            colour = s["i"]
+            film.click(f"#tl{colour}", 0.1, 6)
+        if s["w"] != width:
+            width = s["w"]
+            film.click(f"#wd{[0.5, 2.2, 5].index(width)}", 0.1, 6)
+        points = [(sheet["x"] + x * unit, sheet["y"] + y * unit) for x, y, _ in s["p"]]
+        film.move(points[0], 4)
+        page.mouse.move(*points[0])
+        page.mouse.down()
+        step = 3 if len(points) > 45 else 2
+        for i, point in enumerate(points[1:]):
+            page.mouse.move(*point)
+            film.place(*point)
+            if i % step == 0:
+                film.frame()
+        page.mouse.up()
+        film.frame()
+    film.frame(14)
+    film.click(".shut", 1.6)
+    film.save()
 
 
 def phone(browser, tmp, prepare):
@@ -179,7 +329,7 @@ def main(prepare=None):
     OUT.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory() as folder, sync_playwright() as p:
         browser = p.chromium.launch()
-        for part in (screens, unfolding, palettes, phone):
+        for part in (screens, unfolding, kanban, settings, full_day, phone):
             part(browser, Path(folder), prepare)
 
 

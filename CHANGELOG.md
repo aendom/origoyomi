@@ -2,6 +2,13 @@
 
 Versions follow [Semantic Versioning](https://semver.org). Before 1.0, features may change.
 
+## 0.22.0 - 2026-12-29
+
+- Habits: changing the month no longer moves the page. Every month uses the same frame, and each day keeps its place.
+- A new example, in the six languages: the planner of Mika, an invented programmer who makes a game about an island. A
+  planner already in use keeps what it has.
+- The README says what the planner is and shows it with animations: the year, the full day, the kanban and the settings.
+
 ## 0.21.1 - 2026-12-29
 
 - The width of the dividing lines also applies to the line under the header, the columns of the projects and the

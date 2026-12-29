@@ -151,7 +151,7 @@ def test_languages(browser):
         p.select_option("#lng", lang)
         assert p.inner_text("#tab-proj") == tab
         assert p.evaluate("document.documentElement.lang") == lang
-    assert any(t["t"] == "Paseo" for t in state(p)["T"]), "the example follows the language"
+    assert any(t["t"] == "Nadar" for t in state(p)["T"]), "the example follows the language"
     p.reload()
     assert p.inner_text("#tab-proj") == "Proyectos"
     # A planner of one's own is never translated
@@ -162,7 +162,7 @@ def test_languages(browser):
     p.fill("#t-p1", "Mine")
     p.click("#gear")
     p.select_option("#lng", "en")
-    assert any(t["t"] == "Paseo" for t in state(p)["T"])
+    assert any(t["t"] == "Nadar" for t in state(p)["T"])
 
 
 def test_old_planner_stays_in_spanish(browser):
@@ -210,6 +210,29 @@ def test_habits(browser):
     assert p.locator(".hc").first.locator("button").count() == 31
     p.reload()
     assert [h["t"] for h in state(p)["H"]] == ["Read", "Water"]
+
+
+def test_changing_the_month_moves_nothing(browser):
+    for width in (1920, 1360, 1100, 800, 390):
+        p = open_page(browser, width, 860)
+        p.click("#tab-hab")
+        places = set()
+        for month in range(12):
+            p.click(f"#hm-{month}")
+            places.add(
+                p.evaluate(
+                    """() => JSON.stringify(['.yh', '.hs', '.hd7', '.hl', '.hc'].map(s => {
+                    const r = document.querySelector('#hab ' + s).getBoundingClientRect();
+                    return [r.x, r.y, r.width, r.height] }))"""
+                )
+            )
+        assert len(places) == 1, (width, places)
+        # The 28 is in the same place in February as in March
+        second = lambda: p.locator("#hab .hd7 > span").nth(27).bounding_box()
+        p.click("#hm-1")
+        february = second()
+        p.click("#hm-2")
+        assert second() == february
 
 
 def test_old_planner_gets_habits(browser):
@@ -426,7 +449,7 @@ def test_project_names_beside_the_month(browser):
     lanes = lambda: p.eval_on_selector_all("#year .vb", "b => new Set(b.map(x => x.style.left)).size")
     assert lanes() == 2, "projects apart in time share a lane"
     # A task keeps its project's bar, a bar keeps its tasks
-    p.hover('#week .tk:has-text("Layout")')
+    p.hover('#week .tk:has-text("forest")')
     assert p.locator("#year .vb.faint").count() == len(first) - 1
     bars.first.hover()
     assert p.locator("#year .vb.faint").count() == len(first) - 1
@@ -647,8 +670,8 @@ def test_calendar_file(browser):
     raw = Path(d.value.path()).read_bytes()
     assert all(len(line) <= 75 for line in raw.split(b"\r\n"))
     text = raw.decode().replace("\r\n ", "")
-    assert "DTSTART:20270323T100000\r\nDTEND:20270323T110000\r\nSUMMARY:Call with producer" in text
-    assert "DTSTART;VALUE=DATE:20270322\r\nDTEND;VALUE=DATE:20270329\r\nTRANSP:TRANSPARENT\r\nSUMMARY:Full layout" in text
+    assert "DTSTART:20270323T100000\r\nDTEND:20270323T110000\r\nSUMMARY:Call with composer" in text
+    assert "DTSTART;VALUE=DATE:20270322\r\nDTEND;VALUE=DATE:20270329\r\nTRANSP:TRANSPARENT\r\nSUMMARY:First island" in text
     assert text.count("BEGIN:VEVENT") == text.count("END:VEVENT") == 11
 
 

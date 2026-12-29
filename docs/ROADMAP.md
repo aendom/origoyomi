@@ -5,9 +5,7 @@ The order the owner has agreed to. No dates. An idea enters here when its propos
 
 ## Now
 
-The five improvements the owner asked for on 2026-12-29 are done in 0.19 to 0.21: paper that fits the content, today and
-weekends, the full day and its drawing tools, the width of the dividing lines, and the logo in the settings. He tries them
-now. Nothing is pushed to GitHub until he says so.
+The owner tries what was added in 0.19 to 0.22 and says what to adjust. See [where it stands](STATUS.md).
 
 ## Next
 

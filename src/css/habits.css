@@ -72,7 +72,7 @@
   display: flex;
 }
 .hd7 span {
-  flex: 1 1 0;
+  flex: 0 0 calc(100% / var(--slots, 31));
   text-align: center;
   font-size: 14px;
   line-height: 20px;
@@ -120,7 +120,7 @@
   text-decoration: underline;
 }
 .hc button {
-  flex: 1 1 0;
+  flex: 0 0 calc(100% / var(--slots, 31));
   height: 79px;
   display: flex;
   align-items: flex-end;

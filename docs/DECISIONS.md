@@ -30,6 +30,8 @@ What has been decided and why. What comes next is in [ROADMAP.md](ROADMAP.md).
 - **The name is Origoyomi,** after 折暦, the folded calendars of old Japan, because the year unfolds into months,
   weeks and days. It does not use the Hobonichi name, a registered trademark.
 - **MIT license, public repository.**
+- **The example belongs to an invented person,** Mika, a programmer. It must not show the owner's own projects, in the app or
+  in the README.
 - **The example follows the language; a person's own text is never translated.**
 - **Plain web page first.** Works on Windows and Android with no installation.
 - **Habits show one scale at a time,** month or year, large and calm. A version with every scale in one row was
