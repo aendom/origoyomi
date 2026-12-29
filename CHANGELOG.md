@@ -2,6 +2,11 @@
 
 Versions follow [Semantic Versioning](https://semver.org). Before 1.0, features may change.
 
+## 0.22.1 - 2026-12-29
+
+- The hours of the day stand in the middle of their squares.
+- Habits: the numbers of the days, today and the names of the months stand in the squares of the paper.
+
 ## 0.22.0 - 2026-12-29
 
 - Habits: changing the month no longer moves the page. Every month uses the same frame, and each day keeps its place.

@@ -235,6 +235,22 @@ def test_changing_the_month_moves_nothing(browser):
         assert second() == february
 
 
+def test_numbers_stand_in_their_squares(browser):
+    p = open_page(browser, 1920, 900)
+    middle = """s => [...document.querySelectorAll(s)].map(e => {
+        const range = document.createRange(); range.selectNodeContents(e);
+        const r = range.getBoundingClientRect(), left = document.querySelector('main').getBoundingClientRect().left;
+        return (r.left + r.width / 2 - left) % 20 })"""
+    p.click('#now [data-v="3"]')
+    p.wait_for_timeout(400)
+    found = p.evaluate(middle, "#day .tc")
+    p.click("#tab-hab")
+    for month in (0, 1, 2):
+        p.click(f"#hm-{month}")
+        found += p.evaluate(middle, "#hab .hd7 b")
+    assert len(found) > 100 and all(abs(x - 10) < 1.5 for x in found), found
+
+
 def test_old_planner_gets_habits(browser):
     p = open_page(browser)
     p.evaluate("() => { const s = JSON.parse(localStorage.agenda27); delete s.H; s.N[0].t = 'Mine'; localStorage.agenda27 = JSON.stringify(s) }")

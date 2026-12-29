@@ -601,8 +601,9 @@ button.vb {
 }
 .tc {
   position: absolute;
+  /* One square of the paper */
   left: 0;
-  width: 30px;
+  width: 20px;
   height: 20px;
   display: grid;
   place-items: center;
@@ -1913,6 +1914,31 @@ dialog input {
 .ha input::placeholder {
   color: var(--mut);
   opacity: 1;
+}
+.pairs .hd7 span {
+  padding-inline-end: calc(100% / var(--slots, 31) - 20px);
+}
+.pairs .hd7 .now {
+  background: linear-gradient(var(--p1), var(--p1)) 0 / 20px 100% no-repeat;
+}
+/* The months stand on the paper too: each name in one row, from the start of a square */
+@media (min-width: 1001px) {
+  .hs button {
+    flex: 0 0 var(--strip);
+    display: flex;
+    align-items: flex-end;
+  }
+  .hs button span {
+    height: 20px;
+    min-width: 40px;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+  }
+  .hs .hy {
+    flex: 0 0 60px;
+    padding: 0;
+  }
 }
 @media (max-width: 1000px) {
   #hab {
@@ -4314,21 +4340,30 @@ function fitProjects() {
   proj.style.gridTemplateColumns = innerWidth <= 640 ? '' : asTracks(splitWidth(room, shares));
 }
 
-// Days in half squares and the names of the habits in whole ones. The frame has room for 31 days in every month, so that
-// changing the month moves nothing. January 2027 also shows the end of 2026 and takes narrower days in the same frame.
+// Days in whole squares, or in one and a half on narrow windows, and the names of the habits in whole ones. Every month of
+// a year uses the same frame, so that changing the month moves nothing. January 2027 also shows the end of 2026: the frame
+// keeps room for those days where it can, and elsewhere that month takes narrower days.
 const MONTH_DAYS = 31;
+
+const dayWidth = px => (px < 2 * SQUARE ? Math.floor(px / 10) * 10 : inSquares(px));
 
 function fitHabits() {
   const hab = $('hab'),
     room = roomInside(hab),
     wide = innerWidth > 1000,
     n = habitDays().length,
-    frame = Math.floor((room - 13 * SQUARE) / MONTH_DAYS / 10) * 10 * MONTH_DAYS,
-    day = Math.floor(frame / n / 10) * 10;
-  if (wide)
+    space = room - 13 * SQUARE,
+    usual = dayWidth(space / MONTH_DAYS),
+    most = state.y === 2027 ? MONTH_DAYS + 4 : MONTH_DAYS,
+    frame = usual * (usual * most <= space ? most : MONTH_DAYS),
+    day = Math.min(usual, dayWidth(frame / n));
+  if (wide) {
     hab.style.setProperty('--hg', `${inSquares(room - 2 * SQUARE - frame)}px ${frame}px minmax(0,1fr)`);
-  else hab.style.removeProperty('--hg');
-  hab.style.setProperty('--slots', n <= MONTH_DAYS ? MONTH_DAYS : wide && day >= SQUARE ? frame / day : n);
+    hab.style.setProperty('--strip', inSquares((frame - 2 * SQUARE) / 12) + 'px');
+  } else hab.style.removeProperty('--hg');
+  hab.style.setProperty('--slots', wide && day >= SQUARE ? frame / day : Math.max(n, MONTH_DAYS));
+  // In a day of two squares the middle is a line of the paper: its number goes in the first square
+  hab.classList.toggle('pairs', wide && day % (2 * SQUARE) === 0);
 }
 
 const fitPaper = () => {
@@ -4908,7 +4943,7 @@ function renderHabits() {
 }
 
 // About: a full page over the planner, opened from the last line of the settings.
-const VERSION = '0.22.0';
+const VERSION = '0.22.1';
 
 // The folded strip shows today's date; the bands on it are only a drawing.
 // Each band is [left, width, top, project colour], in percent.

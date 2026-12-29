@@ -64,21 +64,30 @@ function fitProjects() {
   proj.style.gridTemplateColumns = innerWidth <= 640 ? '' : asTracks(splitWidth(room, shares));
 }
 
-// Days in half squares and the names of the habits in whole ones. The frame has room for 31 days in every month, so that
-// changing the month moves nothing. January 2027 also shows the end of 2026 and takes narrower days in the same frame.
+// Days in whole squares, or in one and a half on narrow windows, and the names of the habits in whole ones. Every month of
+// a year uses the same frame, so that changing the month moves nothing. January 2027 also shows the end of 2026: the frame
+// keeps room for those days where it can, and elsewhere that month takes narrower days.
 const MONTH_DAYS = 31;
+
+const dayWidth = px => (px < 2 * SQUARE ? Math.floor(px / 10) * 10 : inSquares(px));
 
 function fitHabits() {
   const hab = $('hab'),
     room = roomInside(hab),
     wide = innerWidth > 1000,
     n = habitDays().length,
-    frame = Math.floor((room - 13 * SQUARE) / MONTH_DAYS / 10) * 10 * MONTH_DAYS,
-    day = Math.floor(frame / n / 10) * 10;
-  if (wide)
+    space = room - 13 * SQUARE,
+    usual = dayWidth(space / MONTH_DAYS),
+    most = state.y === 2027 ? MONTH_DAYS + 4 : MONTH_DAYS,
+    frame = usual * (usual * most <= space ? most : MONTH_DAYS),
+    day = Math.min(usual, dayWidth(frame / n));
+  if (wide) {
     hab.style.setProperty('--hg', `${inSquares(room - 2 * SQUARE - frame)}px ${frame}px minmax(0,1fr)`);
-  else hab.style.removeProperty('--hg');
-  hab.style.setProperty('--slots', n <= MONTH_DAYS ? MONTH_DAYS : wide && day >= SQUARE ? frame / day : n);
+    hab.style.setProperty('--strip', inSquares((frame - 2 * SQUARE) / 12) + 'px');
+  } else hab.style.removeProperty('--hg');
+  hab.style.setProperty('--slots', wide && day >= SQUARE ? frame / day : Math.max(n, MONTH_DAYS));
+  // In a day of two squares the middle is a line of the paper: its number goes in the first square
+  hab.classList.toggle('pairs', wide && day % (2 * SQUARE) === 0);
 }
 
 const fitPaper = () => {
