@@ -12,8 +12,8 @@ the group is ready.
 1. **Paper that fits the content** (*design first*). Dots, grid and lines repeat every 20 px, but the rows do not: 19 px in
    the month, 28 px between the tasks of a week, 13.3 px for each hour. Rows and paper should share one measure.
 2. **Today and weekends** (*design first*). Today as a filled box in the month and in the week, always clear beside
-   the box of the selected day. In Appearance, an option for the "semana inglesa": a slightly different background on
-   Saturdays and Sundays, in the month and the week.
+   the box of the selected day. In Appearance, "Semana inglesa" with three choices: every day the same; Saturday and Sunday
+   different; Saturday faint and Sunday stronger. The difference can be a tint or a faint pattern of dots or lines.
 3. **Drawing that explains itself** (*design first*). The way into the drawing page is hard to recognise for someone new.
    Also a button to erase the whole drawing, beside the eraser.
 4. **Width of the dividing lines.** An option in Appearance for the lines between year, month, week and day only.
