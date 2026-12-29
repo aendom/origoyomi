@@ -28,9 +28,10 @@ is a band of colour with its name, and its tasks keep that colour at every scale
 
 ![A day open beside its week, its month and the year](docs/images/day.png)
 
-Each day has a 24-hour strip, a log and a page to draw on, with pen pressure.
+Each day has its tasks, a 24-hour strip and notes. *Full day* gives it the whole screen, with a page to draw on: pen
+pressure, three colours, three widths, and the drawing can be saved as a picture.
 
-![The page of a day, with its hours, notes and a drawing](docs/images/day-page.png)
+![The full day, with its hours, its tasks and notes, and a drawing](docs/images/day-page.png)
 
 ## Projects
 
@@ -53,8 +54,8 @@ Mark each day and see the month as bands, or the year week by week.
 
 ## Make it yours
 
-Ten palettes, each in light and dark, and four papers: dots, grid, lines or blank. The date and the name can also be
-written and placed in other ways.
+Ten palettes, each in light and dark, and four papers: dots, grid, lines or blank. You also choose the width of the lines
+between areas, how today and the weekend are marked, and how the date and the name are written.
 
 ![The ten palettes, half in light and half in dark](docs/images/palettes.png)
 
