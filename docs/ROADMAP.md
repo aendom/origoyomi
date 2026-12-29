@@ -11,8 +11,9 @@ the group is ready.
 
 1. **Paper that fits the content.** Done in 0.19.0.
 2. **Today and weekends.** Done in 0.20.0.
-3. **Drawing that explains itself** (*design first*). The way into the drawing page is hard to recognise for someone new.
-   Also a button to erase the whole drawing, beside the eraser.
+3. **The day page and drawing** (*design first*, drawn on 2026-12-29, waiting for his choice). A clearer way into the page of
+   a day, five places for tasks as in a Hobonichi beside the hours, a braindump area and the drawing. Tools: three widths
+   for the three colours, and a button to erase the whole drawing.
 4. **Width of the dividing lines.** An option in Appearance for the lines between year, month, week and day only.
 5. **Compact logo at the foot of the settings pages**, on wide screens, in all of them except About.
 
