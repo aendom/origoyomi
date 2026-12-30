@@ -63,11 +63,11 @@ Mark each day and see the month as bands, or the year week by week.
 | **Colour** | Ten palettes |
 | **Paper** | Dots, dotted grid, grid, dotted lines, lines or blank |
 | **Dividing lines** | Thin, medium or thick |
-| **Name of the app** | At the foot, on a spine, on a spine of ink, in the bar or hidden |
+| **Name of the app** | At the foot, on the spine or in the bar, plain or in ink |
 | **Title** | Your own |
 | **Dates** | Year, day or month first, with or without the week |
 | **Date at the top** | Folded strip, text, day or hidden |
-| **Date of the full day** | Title or folded strip |
+| **Date of the full day** | Title, folded strip or box |
 | **Today** | The number or the whole row |
 | **Weekend** | No shade, soft Saturday or both days |
 

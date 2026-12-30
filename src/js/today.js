@@ -1,12 +1,17 @@
 // Today's date in the header, the planner's name, and the settings for both.
 // settings.date: strip, text, day or none. settings.order: ymd, dmy or mdy. settings.week: show the week.
-// settings.dayDate, the date of the full day: title or strip.
-// settings.mark, where the name goes: foot, spine, ink (a dark spine), bar or none. Phones have no room for the name.
+// settings.dayDate, the date of the full day: title, strip or box.
+// settings.mark, where the name goes: foot, spine or bar, and the same three in ink. Phones have no room for it.
 const DATE_LOOKS = ['strip', 'text', 'day', 'none'];
 
 const DATE_ORDERS = ['ymd', 'dmy', 'mdy'];
 
-const MARKS = ['foot', 'spine', 'ink', 'bar', 'none'];
+const MARKS = ['foot', 'spine', 'bar', 'footink', 'ink', 'barink'];
+
+// Hidden, until 0.22, is now the quietest one. `ink` is the spine, which was the first in ink
+if (!MARKS.includes(settings.mark)) settings.mark = 'foot';
+
+const markPlace = () => (settings.mark === 'ink' ? 'spine' : settings.mark.replace('ink', ''));
 
 const weekday = d => (d.getDay() + 6) % 7;
 
@@ -67,8 +72,8 @@ const showToday = () => {
   document.body.dataset.today = settings.today;
   document.body.dataset.weekend = settings.weekend;
   document.body.dataset.lines = settings.lines;
-  document.body.dataset.mark = settings.mark === 'ink' ? 'spine' : settings.mark;
-  document.body.dataset.ink = settings.mark === 'ink';
+  document.body.dataset.mark = markPlace();
+  document.body.dataset.ink = settings.mark.includes('ink');
   document.body.dataset.date = settings.date;
   $('mark').title = tr('about');
   watchFolds();
@@ -97,7 +102,7 @@ const dateSettingsHtml = () => {
   return `${settingsBack('dates')}
 <h3>${tr('order')}</h3><div class="rows">${DATE_ORDERS.map((o, i) => `<button id="l-order-${o}" data-a="look" data-k="order" data-v="${o}" aria-pressed="${settings.order === o}"><span>${tr('orders')[i]}</span><small>${plain(o)}</small></button>`).join('')}<button id="l-week" data-a="look" data-k="week" data-v="${settings.week ? '' : 1}" role="switch" aria-checked="${!!settings.week}"><span>${tr('showWeek')}</span><i></i></button></div>
 <h3>${tr('dateTop')}</h3>${choices('date', DATE_LOOKS, tr('dateLooks'), v => look[v])}
-<h3>${tr('fullDay')}</h3>${choices('dayDate', DAY_DATES, tr('dayDates'), v => (v === 'title' ? '<span class="ttp"><i></i><i></i></span>' : look.strip))}
+<h3>${tr('fullDay')}</h3>${choices('dayDate', DAY_DATES, tr('dayDates'), v => (v === 'strip' ? look.strip : `<span class="ttp ${v}"><i></i><i></i></span>`))}
 <h3>${tr('todayMark')}</h3>${choices('today', TODAY_MARKS, tr('todayMarks'), v => `<span class="tdp ${v}"><b>${d.getDate()}</b></span>`)}
 <h3>${tr('weekend')}</h3>${choices('weekend', WEEKENDS, tr('weekends'), v => `<span class="wkp w-${v}">${'<i></i>'.repeat(7)}</span>`)}`;
 };

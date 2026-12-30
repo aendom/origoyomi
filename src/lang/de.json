@@ -286,9 +286,10 @@
   "marks": [
     "Unten",
     "Rücken",
-    "Tinte",
     "Leiste",
-    "Aus"
+    "Unten, Tinte",
+    "Rücken, Tinte",
+    "Leiste, Tinte"
   ],
   "today": "Heute",
   "daysShort": [
@@ -399,7 +400,8 @@
   "dateTop": "Oben",
   "dayDates": [
     "Titel",
-    "Streifen"
+    "Streifen",
+    "Kästchen"
   ],
   "rules": "Trennlinien",
   "ruleWidths": [

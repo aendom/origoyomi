@@ -286,9 +286,10 @@
   "marks": [
     "In basso",
     "Dorso",
-    "Dorso d’inchiostro",
     "Barra",
-    "Nascosto"
+    "Basso inchiostro",
+    "Dorso inchiostro",
+    "Barra inchiostro"
   ],
   "today": "Oggi",
   "daysShort": [
@@ -399,7 +400,8 @@
   "dateTop": "In alto",
   "dayDates": [
     "Titolo",
-    "Striscia"
+    "Striscia",
+    "Riquadro"
   ],
   "rules": "Linee divisorie",
   "ruleWidths": [

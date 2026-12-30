@@ -1,7 +1,7 @@
 // --- the full day: hours, tasks and notes, and a sheet to draw on
-const DAY_DATES = ['title', 'strip'];
+const DAY_DATES = ['title', 'strip', 'box'];
 
-// The box and the three folds of 0.21 to 0.23 are now the strip
+// The three large folds of 0.21 are now the strip
 if (!DAY_DATES.includes(settings.dayDate)) settings.dayDate = 'strip';
 
 const PEN_WIDTHS = [0.5, 2.2, 5];
@@ -28,6 +28,10 @@ const dayDate = date => {
   if (settings.dayDate === 'title') {
     part.d = `<span class="${hot}">${dayTitle(date)}</span>`;
     return `<div class="day-title">${inOrder()}</div>`;
+  }
+  if (settings.dayDate === 'box') {
+    part.d = '';
+    return `<div class="day-title day-box"><b class="${hot}">${date.getDate()}</b><span>${tr('days')[weekday(date)]}</span>${inOrder()}</div>`;
   }
   const stamp = tr(settings.order === 'mdy' ? 'dayStampLast' : 'dayStamp', {
       n: `<b>${date.getDate()}</b>`,

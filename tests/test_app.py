@@ -295,6 +295,28 @@ def test_today_at_every_scale(browser):
     assert marked() == ["Mar"] and red() == ["year"], "away from today, only the way back stays"
 
 
+def test_name_in_ink(browser):
+    p = open_page(browser, 1500, 860)
+    edge = lambda s, side: p.eval_on_selector(s, f"e => e.getBoundingClientRect().{side}")
+    colour = lambda s, what: p.eval_on_selector(s, f"e => getComputedStyle(e).{what}")
+    ink = colour("body", "color")
+    # The name hidden in older versions is now plain and at the foot
+    p.evaluate("localStorage.agendaLook = JSON.stringify({ ...JSON.parse(localStorage.agendaLook), mark: 'none' })")
+    p.reload()
+    assert p.locator("body[data-mark=foot][data-ink=false] #mark").is_visible()
+    p.click("#gear")
+    p.click("#set-look")
+    assert p.locator("[id^=l-mark-]").count() == 6
+    p.click("#l-mark-footink")
+    assert colour("#mark", "backgroundColor") == ink
+    assert edge("main", "right") - edge("#mark", "right") == 20 and edge("#mark", "bottom") == 860, "one square of paper beside it"
+    p.click("#l-mark-barink")
+    assert colour("header", "backgroundColor") == ink != colour("header .hot", "color")
+    assert colour("main", "color") == ink, "only the bar turns around"
+    p.click("#l-mark-ink")
+    assert colour("header", "backgroundColor") != ink == colour("#mark", "backgroundColor")
+
+
 def test_the_day_about_to_be_marked(browser):
     p = open_page(browser, 1500, 900)
     p.click("#tab-hab")
@@ -465,9 +487,9 @@ def test_today_and_name(browser):
         assert p.locator("#now").is_visible() == (look != "none")
     p.click("#set-back")
     p.click("#set-look")
-    for mark in ("spine", "ink", "bar", "none", "foot"):
+    for mark in ("spine", "bar", "footink", "ink", "barink", "foot"):
         p.click(f"#l-mark-{mark}")
-        assert p.locator("#mark").is_visible() == (mark != "none")
+        assert p.locator("#mark").is_visible()
     p.click("#mark")
     p.wait_for_selector("#about[open]")
     p.reload()
@@ -701,7 +723,7 @@ def test_full_day(browser):
         p.click(f".folded [data-a={part}]")
         assert here()[0] == depth
     # Every look of the date, today and another day
-    for look, part in (("title", ".day-title"), ("strip", ".folded")):
+    for look, part in (("title", ".day-title"), ("strip", ".folded"), ("box", ".day-box")):
         p.click('#now [data-v="3"]')
         p.click("#day .go-full")
         p.click("#gear")

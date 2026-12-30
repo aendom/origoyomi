@@ -286,9 +286,10 @@
   "marks": [
     "Al pie",
     "Lomo",
-    "Lomo de tinta",
     "Barra",
-    "Oculto"
+    "Pie en tinta",
+    "Lomo en tinta",
+    "Barra en tinta"
   ],
   "today": "Hoy",
   "daysShort": [
@@ -331,7 +332,8 @@
   "dateTop": "Arriba",
   "dayDates": [
     "Título",
-    "Tira"
+    "Tira",
+    "Caja"
   ],
   "rules": "Líneas divisorias",
   "ruleWidths": [

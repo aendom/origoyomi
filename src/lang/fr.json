@@ -286,9 +286,10 @@
   "marks": [
     "Bas",
     "Dos",
-    "Dos encré",
     "Barre",
-    "Caché"
+    "Bas encré",
+    "Dos encré",
+    "Barre encrée"
   ],
   "today": "Aujourd’hui",
   "daysShort": [
@@ -399,7 +400,8 @@
   "dateTop": "En haut",
   "dayDates": [
     "Titre",
-    "Bande"
+    "Bande",
+    "Case"
   ],
   "rules": "Lignes de séparation",
   "ruleWidths": [

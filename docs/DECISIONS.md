@@ -17,11 +17,14 @@ What has been decided and why. What comes next is in [ROADMAP.md](ROADMAP.md).
 - **Today is in colour at every scale**, not only in the day: a filled box for its month, week and day, and the headings of
   the columns that hold it. Away from today, its month stays marked in the year, which shows the way back.
 - **What opens and what closes the full day share one place.** On the other side of the page it was looked for and not found.
+- **Ink covers the whole edge or only the name.** On the spine and in the bar it covers the edge, like the cover of a
+  notebook. At the foot a whole band was refused: there it is a label.
 - **Weekends are shaded, not patterned.** Diagonal lines compete with the text and fine dots mix with dotted paper.
 - **The full day has one job for each column:** hours, writing, drawing. One sheet for text and drawing was refused because
   it was not clear where to do each thing, and a fold that hides tasks and notes because they must always be seen.
-- **The date of the full day stands in the first row**, written like the headings of the columns or folded, so that hours,
-  tasks and drawing start together. A box with the number, three large folds and the seven days of the week beside it were
+- **The date of the full day stands in the first row**, written like the headings of the columns, folded or with
+  its number in a box, so that hours,
+  tasks and drawing start together. Three large folds and the seven days of the week beside it were
   refused. Its look is chosen in the settings, not by clicking on it: a click on a date always takes you somewhere.
 - **Settings answer one question for each page:** how the planner looks (Appearance) and how days look (Dates).
 - **One general kanban.** Each card carries its project's colour.

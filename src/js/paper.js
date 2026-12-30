@@ -45,8 +45,7 @@ function fitCalendar() {
   );
   time.style.setProperty(
     '--sheet',
-    inSquares(document.querySelector('main').clientHeight - (settings.mark === 'foot' ? 5 : 4) * SQUARE) +
-      'px',
+    inSquares(document.querySelector('main').clientHeight - (markPlace() === 'foot' ? 5 : 4) * SQUARE) + 'px',
   );
   // The wide year: months of whole squares when little width is lost that way
   const whole = inSquares(room / 12) * 12;

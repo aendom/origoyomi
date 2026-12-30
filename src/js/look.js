@@ -132,6 +132,9 @@ const showTitle = () => {
 function applyLook() {
   const c = paletteColors(),
     s = document.body.style;
+  // The same two again, for the parts in ink, which turn them around
+  s.setProperty('--page', c[0]);
+  s.setProperty('--tint', c[1]);
   ['bg', 'ink', 'mut', 'line', 'dot', 'on', 'p0', 'p1', 'p2', 'p3', 'p4', 'p5'].forEach((n, i) =>
     s.setProperty('--' + n, c[i]),
   );

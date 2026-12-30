@@ -85,9 +85,6 @@ main {
   gap: 6px;
   white-space: nowrap;
 }
-[data-mark='none'] #mark {
-  display: none;
-}
 [data-mark='foot'] #mark {
   position: absolute;
   right: 40px;
@@ -170,8 +167,43 @@ main {
 
 [data-ink='true'] #mark,
 [data-ink='true'] #mark:hover {
-  background: var(--ink);
-  color: var(--bg);
+  color: var(--page);
+  background: var(--tint);
+}
+/* In ink at the foot: a label that ends one square before the edge */
+[data-mark='foot'][data-ink='true'] #mark {
+  right: 20px;
+  bottom: 0;
+  align-items: center;
+  height: 40px;
+  padding: 0 20px;
+}
+[data-mark='foot'][data-ink='true']
+  :is(#time.d1 #month, #time.d2 #week, #time.d3 #day, #time.d4 #day, #k2, #hab) {
+  padding-bottom: 40px;
+}
+[data-mark='foot'][data-ink='true'] #pn {
+  bottom: 60px;
+}
+@media (min-width: 641px) {
+  /* In ink above: the whole bar, with its two colours turned around */
+  [data-mark='bar'][data-ink='true'] header {
+    --bg: var(--tint);
+    --ink: var(--page);
+    --mut: color-mix(in srgb, var(--page) 72%, var(--tint));
+    --line: color-mix(in srgb, var(--page) 45%, var(--tint));
+    color: var(--ink);
+    border-color: var(--tint);
+  }
+  [data-mark='bar'][data-ink='true'] header .hot {
+    color: var(--page);
+  }
+  [data-mark='bar'][data-ink='true'] .now-day b {
+    padding-inline: 6px;
+    line-height: 36px;
+    color: var(--page);
+    background: var(--p1);
+  }
 }
 
 /* Settings */
@@ -267,45 +299,42 @@ main {
   inset: 14px 0 auto;
   border-top: 1px solid var(--line);
 }
-.mk.ink::before {
+.mk:is(.spine, .ink)::before {
   inset: 0 auto 0 0;
   width: 14px;
   border: 0;
+  border-right: 1px solid var(--line);
+}
+.mk.ink::before {
   background: var(--ink);
 }
-.mk.ink i {
-  left: 5px;
-  top: 5px;
-  width: 4px;
-  height: 22px;
-  background: var(--bg);
-}
-.mk.spine::before {
-  inset: 0 auto 0 14px;
-  border: 0;
-  border-left: 1px solid var(--line);
+.mk.barink::before {
+  inset: 0 0 auto;
+  height: 14px;
+  background: var(--ink);
 }
 .mk i {
   position: absolute;
-  background: var(--ink);
-}
-.mk.foot i {
-  right: 5px;
-  bottom: 5px;
-  width: 18px;
-  height: 4px;
-}
-.mk.spine i {
   left: 5px;
   top: 5px;
+  width: 18px;
+  height: 4px;
+  background: var(--ink);
+}
+.mk:is(.foot, .footink) i {
+  inset: auto 5px 5px auto;
+}
+.mk.footink i {
+  bottom: 0;
+  width: 26px;
+  height: 10px;
+}
+.mk:is(.spine, .ink) i {
   width: 4px;
   height: 22px;
 }
-.mk.bar i {
-  left: 5px;
-  top: 5px;
-  width: 18px;
-  height: 4px;
+.mk:is(.ink, .barink) i {
+  background: var(--bg);
 }
 /* A row of the month with today in it */
 .tdp {

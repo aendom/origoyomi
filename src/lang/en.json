@@ -286,9 +286,10 @@
   "marks": [
     "Foot",
     "Spine",
-    "Ink spine",
     "Bar",
-    "Hidden"
+    "Ink foot",
+    "Ink spine",
+    "Ink bar"
   ],
   "today": "Today",
   "daysShort": [
@@ -399,7 +400,8 @@
   "dateTop": "At the top",
   "dayDates": [
     "Title",
-    "Strip"
+    "Strip",
+    "Box"
   ],
   "rules": "Dividing lines",
   "ruleWidths": [
