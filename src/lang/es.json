@@ -330,9 +330,8 @@
   "dates": "Fechas",
   "dateTop": "Arriba",
   "dayDates": [
-    "Tira",
-    "Recuadro",
-    "Tres dobleces"
+    "Título",
+    "Tira"
   ],
   "rules": "Líneas divisorias",
   "ruleWidths": [

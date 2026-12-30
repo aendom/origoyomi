@@ -398,9 +398,8 @@
   "dates": "Datum",
   "dateTop": "Oben",
   "dayDates": [
-    "Streifen",
-    "Kästchen",
-    "Drei Falten"
+    "Titel",
+    "Streifen"
   ],
   "rules": "Trennlinien",
   "ruleWidths": [

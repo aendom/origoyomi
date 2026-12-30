@@ -398,9 +398,8 @@
   "dates": "Dates",
   "dateTop": "At the top",
   "dayDates": [
-    "Strip",
-    "Box",
-    "Three folds"
+    "Title",
+    "Strip"
   ],
   "rules": "Dividing lines",
   "ruleWidths": [

@@ -398,9 +398,8 @@
   "dates": "Date",
   "dateTop": "In alto",
   "dayDates": [
-    "Striscia",
-    "Riquadro",
-    "Tre pieghe"
+    "Titolo",
+    "Striscia"
   ],
   "rules": "Linee divisorie",
   "ruleWidths": [

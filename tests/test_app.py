@@ -266,12 +266,18 @@ def test_way_out_is_where_the_way_in_was(browser):
     p = open_page(browser, 1500, 860)
     p.click("#gear")
     p.click("#set-date")
-    p.click("#l-dayDate-box")
+    p.click("#l-dayDate-title")
     p.click("#gear")
     p.click('#now [data-v="3"]')
     p.click("#day .go-full")
     top = lambda s: p.locator(s).first.bounding_box()["y"] - p.locator("main").bounding_box()["y"]
-    assert top(".t1") == top(".fc") == top(".day-box") == 60, "three free squares above"
+    assert top(".t1") == top(".fc") == top(".full .h24") == 60, "the three columns start together, under the date"
+    # Looks of the date that are gone become the strip
+    p.evaluate("localStorage.agendaLook = JSON.stringify({ ...JSON.parse(localStorage.agendaLook), dayDate: 'folds' })")
+    p.reload()
+    p.click('#now [data-v="3"]')
+    p.click("#day .go-full")
+    assert p.locator("#day .folded").count() == 1
 
 
 def test_today_at_every_scale(browser):
@@ -695,20 +701,20 @@ def test_full_day(browser):
         p.click(f".folded [data-a={part}]")
         assert here()[0] == depth
     # Every look of the date, today and another day
-    for look in ("box", "folds", "strip"):
+    for look, part in (("title", ".day-title"), ("strip", ".folded")):
         p.click('#now [data-v="3"]')
         p.click("#day .go-full")
         p.click("#gear")
         if p.locator("#set-date").count():
             p.click("#set-date")
         p.click(f"#l-dayDate-{look}")
-        assert p.locator(f".day-{look} .hot:not(.other)").count() == 1
+        assert p.locator(f"{part} .hot:not(.other)").count() == 1
         p.click("#gear")
         p.click(".shut")
         p.click(f"#week .dn7 >> nth={(day + 1) % 7}")
         assert "Full day" in p.inner_text("#day .go-full"), "the word is there on every day"
         p.click("#day .go-full")
-        assert p.locator(f".day-{look} .hot.other").count() == 1
+        assert p.locator(f"{part} .hot.other").count() == 1
 
 
 def test_lines_between_areas(browser):

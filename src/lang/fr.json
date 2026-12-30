@@ -398,9 +398,8 @@
   "dates": "Dates",
   "dateTop": "En haut",
   "dayDates": [
-    "Bande",
-    "Case",
-    "Trois plis"
+    "Titre",
+    "Bande"
   ],
   "rules": "Lignes de séparation",
   "ruleWidths": [

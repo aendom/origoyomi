@@ -67,7 +67,7 @@ Mark each day and see the month as bands, or the year week by week.
 | **Title** | Your own |
 | **Dates** | Year, day or month first, with or without the week |
 | **Date at the top** | Folded strip, text, day or hidden |
-| **Date of the full day** | Folded strip, box or three folds |
+| **Date of the full day** | Title or folded strip |
 | **Today** | The number or the whole row |
 | **Weekend** | No shade, soft Saturday or both days |
 

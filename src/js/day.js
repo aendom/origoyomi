@@ -1,5 +1,8 @@
 // --- the full day: hours, tasks and notes, and a sheet to draw on
-const DAY_DATES = ['strip', 'box', 'folds'];
+const DAY_DATES = ['title', 'strip'];
+
+// The box and the three folds of 0.21 to 0.23 are now the strip
+if (!DAY_DATES.includes(settings.dayDate)) settings.dayDate = 'strip';
 
 const PEN_WIDTHS = [0.5, 2.2, 5];
 
@@ -8,35 +11,41 @@ let penWidth = 0,
   // Height of the sheet for each unit of width; the page to draw on takes this shape
   sheetShape = 2 / 3;
 
-// The date of the page. Today is in colour and any other day in ink. The month and the year open their own view.
+// The date of the page, in its first row: written like the headings of the columns, or folded. Today is in colour and any
+// other day in ink. The month and the year open their own view.
 const dayDate = date => {
   const month = date.getMonth(),
     year = date.getFullYear(),
-    long = tr('days')[weekday(date)],
     hot = isT(date) ? 'hot' : 'hot other',
-    open = (action, value, text) =>
-      `<button data-a="${action}" data-v="${value}" title="${tr('open', { x: text })}">${text}</button>`,
-    m = open('month', Math.max(0, monthOf(date)), tr('months')[month]),
-    y = open('openYear', year, tr('yearStamp', { y: year }));
-  if (settings.dayDate === 'box')
-    return `<div class="day-box"><b class="${hot}">${date.getDate()}</b><div><span>${long}</span><div>${settings.order === 'ymd' ? y + ' ' + m : m + ' ' + y}</div></div></div>`;
+    open = (action, value, text, name) =>
+      `<button data-a="${action}" data-v="${value}" title="${tr('open', { x: name })}">${text}</button>`,
+    name = tr('months')[month],
+    part = {
+      m: open('month', Math.max(0, monthOf(date)), innerWidth > 640 ? name : tr('monthsShort')[month], name),
+      y: open('openYear', year, tr('yearStamp', { y: year }), year),
+    },
+    inOrder = () => [...settings.order].map(k => part[k]).join('');
+  if (settings.dayDate === 'title') {
+    part.d = `<span class="${hot}">${dayTitle(date)}</span>`;
+    return `<div class="day-title">${inOrder()}</div>`;
+  }
   const stamp = tr(settings.order === 'mdy' ? 'dayStampLast' : 'dayStamp', {
       n: `<b>${date.getDate()}</b>`,
-      d: `<span>${long}</span>`,
+      d: `<span>${tr('days')[weekday(date)]}</span>`,
     }),
     // Number and weekday are one piece each, also where the number carries its own sign, as in 23日
     pieces = stamp
       .split(/(<span>.*<\/span>)/)
       .filter(x => x.trim())
       .map(x => (x.startsWith('<span') ? x : `<em>${x.trim()}</em>`))
-      .join(''),
-    part = { y, m, d: `<span class="${hot}">${pieces}</span>` };
-  return `<div class="folded day-${settings.dayDate}" data-rise="${settings.dayDate === 'folds' ? 12 : 9}">${[...settings.order].map(k => part[k]).join('')}</div>`;
+      .join('');
+  part.d = `<span class="${hot}">${pieces}</span>`;
+  return `<div class="folded" data-rise="6">${inOrder()}</div>`;
 };
 
 // The way out stands exactly where the way in was, at the end of the first row
-const closeDay = () =>
-  `<div class="hd"><button class="ib go-full shut" data-a="up" data-v="3">${ICONS.shut}<span>${tr('closeDay')}</span></button></div>`;
+const dayBar = date =>
+  `<div class="hd bar">${dayDate(date)}<button class="ib go-full shut" data-a="up" data-v="3">${ICONS.shut}<span>${tr('closeDay')}</span></button></div>`;
 
 // One empty place always waits after the last task
 const freePlace = key =>
@@ -65,7 +74,7 @@ const drawingTools = () => {
 };
 
 const fullDay = k =>
-  `${closeDay()}<div class="full" data-sc="p"><div class="fa" data-sc="f${k}"><div class="fd">${dayDate(dateOf(state.week, state.day))}</div>${hourStrip(k)}</div><div class="fb" data-sc="n${k}"><h2 class="t1">${tr('tasks')}</h2><div class="un" data-drop="d:${k}">${untimedTasks(k)}${freePlace('d:' + k)}</div><h2 class="t2">${tr('notes')}</h2>${logBox(k)}</div><div class="fc">${drawingTools()}<div class="fs2"><svg id="sheet" preserveAspectRatio="xMinYMin meet" role="img" aria-label="${tr('drawArea')}"><g id="ig">${strokesSvg(k)}</g><path id="lv" d="M0 0" fill="${INK_COLORS[penTool] || 'transparent'}"/></svg><p id="hint" ${ink[k]?.length ? 'hidden' : ''}>${ICONS.pen}${tr('drawHere')}</p></div></div></div>`;
+  `${dayBar(dateOf(state.week, state.day))}<div class="full" data-sc="p"><div class="fa" data-sc="f${k}">${hourStrip(k)}</div><div class="fb" data-sc="n${k}"><h2 class="t1">${tr('tasks')}</h2><div class="un" data-drop="d:${k}">${untimedTasks(k)}${freePlace('d:' + k)}</div><h2 class="t2">${tr('notes')}</h2>${logBox(k)}</div><div class="fc">${drawingTools()}<div class="fs2"><svg id="sheet" preserveAspectRatio="xMinYMin meet" role="img" aria-label="${tr('drawArea')}"><g id="ig">${strokesSvg(k)}</g><path id="lv" d="M0 0" fill="${INK_COLORS[penTool] || 'transparent'}"/></svg><p id="hint" ${ink[k]?.length ? 'hidden' : ''}>${ICONS.pen}${tr('drawHere')}</p></div></div></div>`;
 
 // What the sheet shows: the page, as tall as its frame, grown to hold every stroke
 const sheetBounds = k => {

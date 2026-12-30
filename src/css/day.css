@@ -15,12 +15,6 @@
   display: flex;
   flex-direction: column;
 }
-.fd {
-  display: flex;
-  align-items: flex-start;
-  height: 100px;
-  margin-bottom: 20px;
-}
 .full h2 {
   flex: none;
   font-size: 16px;
@@ -42,20 +36,32 @@
   color: var(--mut);
 }
 
-/* The way out, at the end of its row like the way in */
-.hd:has(> .shut) {
-  justify-content: flex-end;
+/* The first row: the date, and the way out where the way in was */
+.bar {
+  justify-content: space-between;
 }
-#day .hd > .shut {
+#day .bar > .shut {
   flex: none;
   font-size: 16px;
 }
-
-/* The date of the page */
+.day-title {
+  display: flex;
+  gap: 12px;
+  font-size: 20px;
+  white-space: nowrap;
+}
+.day-title button {
+  color: var(--mut);
+}
+.day-title .hot {
+  font-weight: 500;
+  color: var(--p1);
+}
+.day-title .hot.other {
+  color: var(--ink);
+}
 .folded {
   display: flex;
-  /* Room for the corners that rise */
-  margin-top: 10px;
 }
 .folded > * {
   box-sizing: border-box;
@@ -63,80 +69,48 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 56px;
-  padding: 0 18px;
-  font-size: 18px;
+  gap: 7px;
+  height: 32px;
+  padding: 0 14px;
   white-space: nowrap;
   color: var(--ink);
   background: var(--bg);
-  border: 1.5px solid var(--ink);
+  border: 1px solid var(--ink);
 }
 .folded > * + * {
-  margin-inline-start: -1.5px;
+  margin-inline-start: -1px;
 }
 .folded > :nth-child(even) {
   background: color-mix(in srgb, var(--ink) 6%, var(--bg));
 }
-.folded > .hot,
-.day-box > .hot {
-  gap: 8px;
+.folded > .hot {
   color: var(--bg);
   background: var(--p1);
   border-color: var(--p1);
 }
-.folded > .hot.other,
-.day-box > .hot.other {
+.folded > .hot.other {
   background: var(--ink);
   border-color: var(--ink);
 }
 .folded b {
-  font-size: 28px;
-}
-.folded button:hover,
-.day-box button:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-.day-folds > * {
-  width: 104px;
-  height: 74px;
-  padding: 0;
-}
-.day-folds > .hot {
-  flex-direction: column;
-  gap: 0;
-  font-size: 16px;
-  line-height: 20px;
+  font-size: 20px;
 }
 .folded em {
   font-style: normal;
 }
-.day-folds b {
-  font-size: 34px;
-  line-height: 36px;
+.folded button:hover,
+.day-title button:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
-.day-box {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-}
-.day-box > b {
-  width: 80px;
-  height: 80px;
-  display: grid;
-  place-items: center;
-  font-size: 48px;
-  font-weight: 500;
-}
-.day-box > div {
-  font-size: 28px;
-  line-height: 40px;
-  font-weight: 500;
-}
-.day-box > div > div {
-  font-size: 18px;
-  font-weight: 400;
-  color: var(--mut);
+@media (max-width: 640px) {
+  .day-title {
+    gap: 8px;
+    font-size: 18px;
+  }
+  .folded > * {
+    padding: 0 8px;
+  }
 }
 
 /* The drawing: its tools are part of its frame */
@@ -269,9 +243,6 @@
   .fb {
     display: contents;
   }
-  .fd {
-    flex: none;
-  }
   .full .h24 {
     order: 1;
   }
@@ -341,30 +312,18 @@
 .rlp.thick {
   --rule: 4px;
 }
-.bxp {
-  display: grid;
-  grid-template: 1fr 1fr / 26px 32px;
-  gap: 0 6px;
-  align-items: center;
-  height: 26px;
+
+/* The preview of the date as a title */
+.ttp {
+  display: flex;
+  gap: 5px;
 }
-.ch .bxp b {
-  grid-row: 1/3;
-  height: 26px;
-  font-size: 15px;
-  line-height: 26px;
-  color: var(--bg);
+.ttp i {
+  width: 26px;
+  height: 4px;
   background: var(--p1);
 }
-.bxp i {
-  height: 4px;
-  background: var(--ink);
-}
-.bxp i + i {
-  width: 24px;
-  height: 3px;
-  background: var(--mut);
-}
-.fs.folds i {
-  height: 28px;
+.ttp i + i {
+  width: 18px;
+  background: var(--line);
 }

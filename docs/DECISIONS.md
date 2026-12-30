@@ -20,7 +20,8 @@ What has been decided and why. What comes next is in [ROADMAP.md](ROADMAP.md).
 - **Weekends are shaded, not patterned.** Diagonal lines compete with the text and fine dots mix with dotted paper.
 - **The full day has one job for each column:** hours, writing, drawing. One sheet for text and drawing was refused because
   it was not clear where to do each thing, and a fold that hides tasks and notes because they must always be seen.
-- **The date of the full day speaks the planner's own language**, the fold and the box, not Hobonichi's. A written line was
+- **The date of the full day stands in the first row**, written like the headings of the columns or folded, so that hours,
+  tasks and drawing start together. A box with the number, three large folds and the seven days of the week beside it were
   refused. Its look is chosen in the settings, not by clicking on it: a click on a date always takes you somewhere.
 - **Settings answer one question for each page:** how the planner looks (Appearance) and how days look (Dates).
 - **One general kanban.** Each card carries its project's colour.
