@@ -387,6 +387,9 @@ dialog select {
   border: 1px solid var(--line);
   background-size: 12px 12px;
 }
+#l-dotgrid span {
+  background-size: 20px 20px;
+}
 .pa[aria-pressed='true'] span,
 .pl[aria-pressed='true'] {
   box-shadow: 0 0 0 2px var(--ink);

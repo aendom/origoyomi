@@ -63,7 +63,7 @@ const PALETTES = {
   ],
 };
 
-const PAPERS = ['dots', 'grid', 'lines', 'blank'];
+const PAPERS = ['dots', 'dotgrid', 'grid', 'lines', 'blank'];
 
 const TODAY_MARKS = ['box', 'row'];
 
@@ -107,8 +107,12 @@ const isDark = () =>
 
 const paletteColors = (p = settings.pal) => PALETTES[p][isDark() ? 3 : 2].split(' ');
 
+// The lines of a grid made of points, five to a square
+const dottedLines = [0, 4, 8, 12, 16].map(n => `M${n} 0h1v1h-1zM0 ${n}h1v1h-1z`).join('');
+
 const paperImage = (k, d) =>
   ({
+    dotgrid: `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" shape-rendering="crispEdges"><path fill="${d}" d="${dottedLines}"/></svg>`)}")`,
     dots: `radial-gradient(circle,${d} 1px,transparent 1.5px)`,
     grid: `linear-gradient(${d}66 1px,transparent 1px),linear-gradient(90deg,${d}66 1px,transparent 1px)`,
     lines: `linear-gradient(${d}99 1px,transparent 1px)`,
@@ -154,7 +158,7 @@ function applyLook() {
 const appearanceHtml = c => {
   const papers = PAPERS.map(
       (k, i) =>
-        `<button class="pa" id="l-${k}" data-a="paper" data-v="${k}" aria-pressed="${settings.paper === k}"><span style="background-image:${paperImage(k, c[4])}"></span>${tr('papers')[i]}</button>`,
+        `<button class="pa" id="l-${k}" data-a="paper" data-v="${k}" aria-pressed="${settings.paper === k}"><span style="background-image:${escapeHtml(paperImage(k, c[4]))}"></span>${tr('papers')[i]}</button>`,
     ).join(''),
     palettes = Object.entries(PALETTES)
       .map(([k, v]) => {
@@ -172,7 +176,7 @@ const appearanceHtml = c => {
   return `${settingsBack('appearance')}
 <h3>${tr('light')}</h3><div class="g" style="grid-template-columns:1fr 1fr">${lights}</div>
 <h3>${tr('color')}</h3><div class="g" style="grid-template-columns:1fr 1fr">${palettes}</div>
-<h3>${tr('paper')}</h3><div class="g" style="grid-template-columns:repeat(4,1fr)">${papers}</div>
+<h3>${tr('paper')}</h3><div class="g" style="grid-template-columns:repeat(3,1fr)">${papers}</div>
 <h3>${tr('rules')}</h3>${choices('lines', RULES, tr('ruleWidths'), v => `<span class="rlp ${v}"><i></i><i></i></span>`)}
 <div class="marks"><h3>${tr('appName')}</h3>${choices('mark', MARKS, tr('marks'), v => `<span class="mk ${v}"><i></i></span>`)}</div>`;
 };

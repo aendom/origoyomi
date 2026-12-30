@@ -80,6 +80,7 @@
   "paper": "Papier",
   "papers": [
     "Points",
+    "Pointillé",
     "Carreaux",
     "Lignes",
     "Uni"
@@ -124,8 +125,6 @@
   "addDay": "Ajouter au jour",
   "add": "Ajouter",
   "open": "Ouvrir {x}",
-  "focus": "Priorité",
-  "carry": "Reporter {n} non terminées à {w}",
   "cameTrue": ", est-ce arrivé ?",
   "yes": "Oui",
   "no": "Non",

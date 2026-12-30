@@ -197,7 +197,6 @@ function renderCalendar() {
   const free = state.T.filter(t => t.w === w && !Object.keys(t.s).some(q => weekOfKey(q) === w)).sort(
       byProject,
     ),
-    left = state.T.filter(t => taskInWeek(t, w) && t.st < 2 && !t.ev).length,
     ask = state.N.filter(n => n.k === 'maybe' && n.rw === w && n.ok == null),
     // What each day holds, so that the seven share the height of the window
     needs = [0, 1, 2, 3, 4, 5, 6].map(
@@ -208,15 +207,7 @@ function renderCalendar() {
   $('week').innerHTML =
     D0 < 2 || D0 > 3
       ? ''
-      : columnHeader(
-          2,
-          tr('week', { n: weekNumber(w) }),
-          `<input id="focus" data-f="${w}" value="${escapeHtml(state.F[w] || '')}" placeholder="${tr('focus')}" aria-label="${tr('focus')}">` +
-            (left
-              ? `<button class="ib hv" data-a="carry" aria-label="${tr('carry', { n: left, w: weekShort(w + 1) })}" title="${tr('carry', { n: left, w: weekShort(w + 1) })}">${ICONS.next}</button>`
-              : '') +
-            addButton('w:' + w, tr('addWeek')),
-        ) +
+      : columnHeader(2, tr('week', { n: weekNumber(w) }), addButton('w:' + w, tr('addWeek'))) +
         `<div class="sc" data-sc="w${w}" style="--rows:${dayRows}"><div class="tray" data-drop="w:${w}">${free.map(t => taskLine(t)).join('')}${adderHtml('w:' + w)}</div>${ask.map(n => `<div class="ask"><span class="b">${escapeHtml(n.t)}${arrowOf(n)}${tr('cameTrue')}</span><button class="b" data-a="ok" data-v="${n.id}" data-d="1">${tr('yes')}</button><button class="b" data-a="ok" data-v="${n.id}" data-d="0">${tr('no')}</button></div>`).join('')}${[
           ...tr('dayInitials'),
         ]

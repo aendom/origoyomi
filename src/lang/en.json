@@ -80,6 +80,7 @@
   "paper": "Paper",
   "papers": [
     "Dots",
+    "Dotted grid",
     "Grid",
     "Lines",
     "Blank"
@@ -124,8 +125,6 @@
   "addDay": "Add to the day",
   "add": "Add",
   "open": "Open {x}",
-  "focus": "Focus",
-  "carry": "Move {n} unfinished to {w}",
   "cameTrue": ", did it happen?",
   "yes": "Yes",
   "no": "No",

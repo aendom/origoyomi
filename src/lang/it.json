@@ -80,6 +80,7 @@
   "paper": "Carta",
   "papers": [
     "Punti",
+    "Tratteggio",
     "Quadretti",
     "Righe",
     "Bianca"
@@ -124,8 +125,6 @@
   "addDay": "Aggiungi al giorno",
   "add": "Aggiungi",
   "open": "Apri {x}",
-  "focus": "Focus",
-  "carry": "Sposta {n} non finite a {w}",
   "cameTrue": ", si è avverato?",
   "yes": "Sì",
   "no": "No",

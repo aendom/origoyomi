@@ -80,6 +80,7 @@
   "paper": "Papel",
   "papers": [
     "Puntos",
+    "Punteado",
     "Cuadros",
     "Líneas",
     "Liso"
@@ -124,8 +125,6 @@
   "addDay": "Agregar al día",
   "add": "Agregar",
   "open": "Abrir {x}",
-  "focus": "Enfoque",
-  "carry": "Pasar {n} sin terminar a {w}",
   "cameTrue": ", ¿se cumplió?",
   "yes": "Sí",
   "no": "No",

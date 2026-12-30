@@ -30,7 +30,7 @@ convert, and `weekLabel` or `weekNumber` to show a week. The planner cannot go b
 | `T` | Tasks |
 | `H` | Habits |
 | `hy` | 1 while Habits shows the year |
-| `F` | Focus text by week |
+| `F` | Focus text by week. No longer shown since 0.23; kept so that nobody loses what they wrote |
 | `J` | Log text by day |
 | `open`, `fo`, `flt`, `lp`, `sel` | Open projects, folded goals, filter, last project used, selected node |
 

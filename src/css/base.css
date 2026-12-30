@@ -209,6 +209,7 @@ main > section {
   text-overflow: ellipsis;
   white-space: nowrap;
   font-size: 15px;
+  font-weight: 700;
   letter-spacing: 0.04em;
 }
 header {

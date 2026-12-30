@@ -333,25 +333,6 @@ button.vb {
   font-weight: 700;
   text-decoration: underline;
 }
-#focus {
-  flex: 1;
-  background: transparent;
-  color: var(--mut);
-  height: 20px;
-}
-#week .hd > button:first-child {
-  flex: none;
-}
-#focus::placeholder {
-  color: transparent;
-}
-#week:hover #focus::placeholder,
-#focus:focus::placeholder {
-  color: var(--mut);
-}
-#focus:not(:placeholder-shown) {
-  background: var(--bg);
-}
 .h24 {
   position: relative;
   flex: none;
@@ -636,6 +617,7 @@ button.vb {
 }
 .yr1 > span {
   display: none;
+  font-weight: 700;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;

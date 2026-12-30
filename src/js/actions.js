@@ -200,29 +200,6 @@ const actions = {
   },
   tok: v => change(() => setStatus(taskById(v), 0)),
   gk: v => change(() => state.T.unshift(taskFromGoal(v))),
-  next: (v, d) =>
-    change(() => {
-      const t = taskById(v);
-      t.s[d.k] = 1;
-      t.s[d.n] = 0;
-      t.st = 1;
-      t.w = weekOfKey(d.n);
-      t.m = monthOfWeek(t.w);
-    }),
-  carry: () =>
-    change(() => {
-      const w = state.week;
-      state.T.forEach(t => {
-        if (taskInWeek(t, w) && t.st < 2 && !t.ev) {
-          for (const q in t.s)
-            if (weekOfKey(q) === w && !t.s[q]) {
-              t.s[q] = 1;
-              t.st = 1;
-            }
-          schedule(t, null, w + 1);
-        }
-      });
-    }),
   edit: v => {
     openTaskId = v;
     renderDialog();

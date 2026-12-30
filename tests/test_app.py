@@ -235,6 +235,21 @@ def test_changing_the_month_moves_nothing(browser):
         assert second() == february
 
 
+def test_dotted_grid_and_quiet_week(browser):
+    p = open_page(browser)
+    p.click("#gear")
+    p.fill("#nm", "My year")
+    assert p.eval_on_selector("#ttl", "e => getComputedStyle(e).fontWeight") == "700"
+    p.click("#set-look")
+    p.click("#l-dotgrid")
+    p.reload()
+    assert "svg" in p.evaluate("document.body.style.getPropertyValue('--pp')"), "the paper is kept"
+    p.click('#now [data-v="2"]')
+    p.hover("#week .hd")
+    assert p.locator("#week .hd input").count() == 0
+    assert p.locator("#week .hd button").count() == 2, "the name of the week and the plus"
+
+
 def test_the_day_about_to_be_marked(browser):
     p = open_page(browser, 1500, 900)
     p.click("#tab-hab")

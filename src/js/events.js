@@ -93,7 +93,7 @@ document.addEventListener('input', e => {
     } catch {}
     return;
   }
-  if (!(d.t || d.h || d.f || d.j)) return;
+  if (!(d.t || d.h || d.j)) return;
   if (editedField !== x) {
     snapshot();
     editedField = x;
@@ -106,7 +106,6 @@ document.addEventListener('input', e => {
     if (n) n.firstChild.data = x.value + arrowOf(o);
   }
   if (d.h) nodeById(d.h).h = x.value;
-  if (d.f) state.F[d.f] = x.value;
   if (d.j) {
     state.J[d.j] = x.value;
     if (x.rows > 0 && state.depth === 4) x.rows = Math.min(8, Math.max(2, x.value.split('\n').length + 1));
@@ -249,10 +248,7 @@ document.addEventListener('keydown', e => {
     e.preventDefault();
     pickNode(d.n);
   }
-  if (
-    e.key === 'Enter' &&
-    (x.id === 'nm' || d.ht || d.hu || d.gw || d.gt || d.f || (d.t && x.tagName === 'INPUT'))
-  )
+  if (e.key === 'Enter' && (x.id === 'nm' || d.ht || d.hu || d.gw || d.gt || (d.t && x.tagName === 'INPUT')))
     return x.blur();
   if (e.key !== 'Enter' || x.tagName !== 'INPUT') return;
   const v = x.value.trim();

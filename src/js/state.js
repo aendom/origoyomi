@@ -164,8 +164,6 @@ const weekRange = w => {
 
 const weekOfKey = k => +k.split('-')[0];
 
-const taskInWeek = (t, w) => t.w === w || Object.keys(t.s).some(k => weekOfKey(k) === w);
-
 const goalsWhere = f =>
   projectNodes().flatMap(p =>
     p.g

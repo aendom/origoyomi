@@ -80,6 +80,7 @@
   "paper": "Papier",
   "papers": [
     "Punkte",
+    "Punktkaro",
     "Karo",
     "Linien",
     "Blanko"
@@ -124,8 +125,6 @@
   "addDay": "Zum Tag hinzufügen",
   "add": "Hinzufügen",
   "open": "{x} öffnen",
-  "focus": "Fokus",
-  "carry": "{n} offene nach {w} verschieben",
   "cameTrue": ", ist es eingetreten?",
   "yes": "Ja",
   "no": "Nein",
