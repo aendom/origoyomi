@@ -61,7 +61,7 @@ Mark each day and see the month as bands, or the year week by week.
 |---|---|
 | **Light** | Light or dark |
 | **Colour** | Ten palettes |
-| **Paper** | Dots, dotted grid, grid, lines or blank |
+| **Paper** | Dots, dotted grid, grid, dotted lines, lines or blank |
 | **Dividing lines** | Thin, medium or thick |
 | **Name of the app** | At the foot, on a spine, on a spine of ink, in the bar or hidden |
 | **Title** | Your own |

@@ -34,8 +34,9 @@ const dayDate = date => {
   return `<div class="folded day-${settings.dayDate}" data-rise="${settings.dayDate === 'folds' ? 12 : 9}">${[...settings.order].map(k => part[k]).join('')}</div>`;
 };
 
-// The way out says the opposite of the way in, in the same place of the page
-const closeDay = () => `<button class="shut" data-a="up" data-v="3">${ICONS.shut}${tr('closeDay')}</button>`;
+// The way out stands exactly where the way in was, at the end of the first row
+const closeDay = () =>
+  `<div class="hd"><button class="ib go-full shut" data-a="up" data-v="3">${ICONS.shut}<span>${tr('closeDay')}</span></button></div>`;
 
 // One empty place always waits after the last task
 const freePlace = key =>
@@ -64,7 +65,7 @@ const drawingTools = () => {
 };
 
 const fullDay = k =>
-  `<div class="full" data-sc="p"><div class="fa" data-sc="f${k}">${closeDay()}<div class="fd">${dayDate(dateOf(state.week, state.day))}</div>${hourStrip(k)}</div><div class="fb" data-sc="n${k}"><h2 class="t1">${tr('tasks')}</h2><div class="un" data-drop="d:${k}">${untimedTasks(k)}${freePlace('d:' + k)}</div><h2 class="t2">${tr('notes')}</h2>${logBox(k)}</div><div class="fc">${drawingTools()}<div class="fs2"><svg id="sheet" preserveAspectRatio="xMinYMin meet" role="img" aria-label="${tr('drawArea')}"><g id="ig">${strokesSvg(k)}</g><path id="lv" d="M0 0" fill="${INK_COLORS[penTool] || 'transparent'}"/></svg><p id="hint" ${ink[k]?.length ? 'hidden' : ''}>${ICONS.pen}${tr('drawHere')}</p></div></div></div>`;
+  `${closeDay()}<div class="full" data-sc="p"><div class="fa" data-sc="f${k}"><div class="fd">${dayDate(dateOf(state.week, state.day))}</div>${hourStrip(k)}</div><div class="fb" data-sc="n${k}"><h2 class="t1">${tr('tasks')}</h2><div class="un" data-drop="d:${k}">${untimedTasks(k)}${freePlace('d:' + k)}</div><h2 class="t2">${tr('notes')}</h2>${logBox(k)}</div><div class="fc">${drawingTools()}<div class="fs2"><svg id="sheet" preserveAspectRatio="xMinYMin meet" role="img" aria-label="${tr('drawArea')}"><g id="ig">${strokesSvg(k)}</g><path id="lv" d="M0 0" fill="${INK_COLORS[penTool] || 'transparent'}"/></svg><p id="hint" ${ink[k]?.length ? 'hidden' : ''}>${ICONS.pen}${tr('drawHere')}</p></div></div></div>`;
 
 // What the sheet shows: the page, as tall as its frame, grown to hold every stroke
 const sheetBounds = k => {

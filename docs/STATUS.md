@@ -14,8 +14,6 @@ The full day with its drawing tools, settings in a new order, today as a box of 
 
 ## Waiting for the owner
 
-- Try "Close day" as the way out of the full day. The week beside a button was tried first and replaced; the other one he
-  liked is the larger text "‹ Week 12".
 - Try Habits with real ones.
 - Try the pen on a drawing tablet: drawing has only been tested with a simulated pen.
 - Try the [date and name settings](proposals/0004-personal-settings.md) and say which ones are worth keeping.

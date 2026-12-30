@@ -80,8 +80,9 @@
   "paper": "Papier",
   "papers": [
     "Points",
-    "Pointillé",
+    "Carré pointillé",
     "Carreaux",
+    "Ligne pointillée",
     "Lignes",
     "Uni"
   ],

@@ -80,8 +80,9 @@
   "paper": "Papel",
   "papers": [
     "Puntos",
-    "Punteado",
+    "Cuadro punteado",
     "Cuadros",
+    "Línea punteada",
     "Líneas",
     "Liso"
   ],

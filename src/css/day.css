@@ -8,31 +8,16 @@
 .fa,
 .fb {
   overflow-y: auto;
-  padding: 20px 0;
-  /* The paper starts where the page does: the padding is inside */
+  padding-bottom: 20px;
 }
 .fb {
   margin-inline: 20px;
   display: flex;
   flex-direction: column;
 }
-.shut {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  /* Tall enough to touch, with its word on the first row of the page */
-  height: 40px;
-  margin-block: -10px 10px;
-  padding-inline-end: 20px;
-  font-weight: 700;
-}
-.shut:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
 .fd {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   height: 100px;
   margin-bottom: 20px;
 }
@@ -57,9 +42,20 @@
   color: var(--mut);
 }
 
+/* The way out, at the end of its row like the way in */
+.hd:has(> .shut) {
+  justify-content: flex-end;
+}
+#day .hd > .shut {
+  flex: none;
+  font-size: 16px;
+}
+
 /* The date of the page */
 .folded {
   display: flex;
+  /* Room for the corners that rise */
+  margin-top: 10px;
 }
 .folded > * {
   box-sizing: border-box;
@@ -149,7 +145,6 @@
   display: flex;
   flex-direction: column;
   height: var(--sheet, 600px);
-  margin-top: 20px;
   border: 1px solid var(--ink);
 }
 .tl {
@@ -274,13 +269,8 @@
   .fb {
     display: contents;
   }
-  .shut,
   .fd {
     flex: none;
-  }
-  .shut {
-    align-self: flex-start;
-    margin-top: 10px;
   }
   .full .h24 {
     order: 1;

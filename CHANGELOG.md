@@ -4,7 +4,10 @@ Versions follow [Semantic Versioning](https://semver.org). Before 1.0, features 
 
 ## 0.23.0 - 2026-12-30
 
-- A fifth paper: the lines of a grid made of points.
+- Two more papers, a grid and lines made of points.
+- Today is in colour at every scale: its month, its week and its day in a filled box, and the headings of the columns that
+  hold it.
+- "Close day" stands exactly where "Full day" was, and the full day leaves three squares free above.
 - The week only offers to add: its focus field and the arrow that moved pending tasks to the next week are gone. What was
   written in the field stays in the data and in the backups.
 - The title is in bold.

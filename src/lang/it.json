@@ -80,8 +80,9 @@
   "paper": "Carta",
   "papers": [
     "Punti",
-    "Tratteggio",
+    "Quadri a punti",
     "Quadretti",
+    "Righe a punti",
     "Righe",
     "Bianca"
   ],

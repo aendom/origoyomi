@@ -377,17 +377,22 @@ dialog select {
   margin-bottom: 18px;
 }
 .pa {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
   font-size: 14px;
-  text-align: center;
+  white-space: nowrap;
 }
 .pa span {
-  display: block;
+  align-self: stretch;
   height: 40px;
   margin-bottom: 4px;
   border: 1px solid var(--line);
   background-size: 12px 12px;
 }
-#l-dotgrid span {
+#l-dotgrid span,
+#l-dotlines span {
   background-size: 20px 20px;
 }
 .pa[aria-pressed='true'] span,

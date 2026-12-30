@@ -241,6 +241,7 @@ def test_dotted_grid_and_quiet_week(browser):
     p.fill("#nm", "My year")
     assert p.eval_on_selector("#ttl", "e => getComputedStyle(e).fontWeight") == "700"
     p.click("#set-look")
+    p.click("#l-dotlines")
     p.click("#l-dotgrid")
     p.reload()
     assert "svg" in p.evaluate("document.body.style.getPropertyValue('--pp')"), "the paper is kept"
@@ -248,6 +249,44 @@ def test_dotted_grid_and_quiet_week(browser):
     p.hover("#week .hd")
     assert p.locator("#week .hd input").count() == 0
     assert p.locator("#week .hd button").count() == 2, "the name of the week and the plus"
+
+
+def test_way_out_is_where_the_way_in_was(browser):
+    for width in (1920, 1500, 1360, 900, 390):
+        p = open_page(browser, width, 860)
+        p.click('#now [data-v="3"]') if width > 640 else p.click("#now button >> nth=-1")
+        p.wait_for_timeout(300)
+        way_in = p.locator("#day .go-full").bounding_box()
+        p.click("#day .go-full")
+        way_out = p.locator("#day .shut").bounding_box()
+        assert abs(way_in["x"] + way_in["width"] - way_out["x"] - way_out["width"]) < 1, width
+        assert way_in["y"] == way_out["y"] and abs(way_in["width"] - way_out["width"]) < 30, width
+        p.mouse.click(way_in["x"] + way_in["width"] - 20, way_in["y"] + way_in["height"] / 2)
+        assert p.locator("#day .go-full:not(.shut)").count() == 1, "the same place opens and closes"
+    p = open_page(browser, 1500, 860)
+    p.click("#gear")
+    p.click("#set-date")
+    p.click("#l-dayDate-box")
+    p.click("#gear")
+    p.click('#now [data-v="3"]')
+    p.click("#day .go-full")
+    top = lambda s: p.locator(s).first.bounding_box()["y"] - p.locator("main").bounding_box()["y"]
+    assert top(".t1") == top(".fc") == top(".day-box") == 60, "three free squares above"
+
+
+def test_today_at_every_scale(browser):
+    p = open_page(browser, 1500, 860)
+    p.clock.set_fixed_time("2027-03-23T12:00:00")
+    p.reload()
+    p.click('#now [data-v="3"]')
+    p.wait_for_timeout(300)
+    marked = lambda: p.eval_on_selector_all("#time .now", "a => a.map(e => e.innerText.replace(/\\s+/g, ' ').trim())")
+    red = lambda: p.eval_on_selector_all("#time .has-now", "a => a.map(e => e.parentElement.id)")
+    assert marked() == ["Mar", "W12", "23 T", "23 T"], marked()
+    assert red() == ["year", "month", "week", "day"]
+    p.click('#year [data-a=month][data-v="3"] span')
+    p.wait_for_timeout(200)
+    assert marked() == ["Mar"] and red() == ["year"], "away from today, only the way back stays"
 
 
 def test_the_day_about_to_be_marked(browser):

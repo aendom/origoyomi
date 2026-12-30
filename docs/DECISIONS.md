@@ -14,6 +14,9 @@ What has been decided and why. What comes next is in [ROADMAP.md](ROADMAP.md).
 - **Today is coloured, the chosen day is ink.** Today wins when both are the same day, which is how the planner opens.
   Ink for today with an outline for the chosen day was refused. The box along the whole row is a choice, for people who
   need more help to find the day.
+- **Today is in colour at every scale**, not only in the day: a filled box for its month, week and day, and the headings of
+  the columns that hold it. Away from today, its month stays marked in the year, which shows the way back.
+- **What opens and what closes the full day share one place.** On the other side of the page it was looked for and not found.
 - **Weekends are shaded, not patterned.** Diagonal lines compete with the text and fine dots mix with dotted paper.
 - **The full day has one job for each column:** hours, writing, drawing. One sheet for text and drawing was refused because
   it was not clear where to do each thing, and a fold that hides tasks and notes because they must always be seen.

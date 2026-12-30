@@ -56,7 +56,7 @@ function yearStrip(big) {
   return `<div class="st12">${tr('months')
     .map(
       (m, i) =>
-        `<button data-a="month" data-v="${Y0 + i}" data-drop="m:${Y0 + i}" aria-label="${m}"><span class="${state.month === Y0 + i ? 'on' : 'b'}">${tr('monthsShort')[i]}</span></button>`,
+        `<button data-a="month" data-v="${Y0 + i}" data-drop="m:${Y0 + i}" aria-label="${m}"><span class="${state.month === Y0 + i ? 'on' : 'b'} ${Y0 + i === todayPlace().month ? 'now' : ''}">${tr('monthsShort')[i]}</span></button>`,
     )
     .join('')}${big ? wideBars(P) : narrowBars(P)}</div>`;
 }
@@ -70,8 +70,9 @@ const monthHeading = () => {
     : `<span class="yt">${yearOfMonth(state.month)}${after[0]}</span>${after.slice(1)}`;
 };
 
-const columnHeader = (v, t, x = '') =>
-  `<div class="hd hh"><button data-a="up" data-v="${v}"><span class="b"><span class="bk">‹ </span>${t}</span></button>${x}</div>`;
+// The heading of a column is in the colour of today when today is in it
+const columnHeader = (v, t, x = '', now = false) =>
+  `<div class="hd hh ${now ? 'has-now' : ''}"><button data-a="up" data-v="${v}"><span class="b"><span class="bk">‹ </span>${t}</span></button>${x}</div>`;
 
 // One square for each hour, from five in the morning
 function hourStrip(k) {
@@ -124,6 +125,7 @@ function renderCalendar() {
     k = dayKey(),
     D0 = state.depth,
     dt = dateOf(w, state.day),
+    today = todayPlace(),
     ph = innerWidth <= 640;
   $('time').className = 'd' + D0;
   if (D0 === 0) {
@@ -137,7 +139,7 @@ function renderCalendar() {
       ),
       gap = band > 3 ? SQUARE : 1;
     $('year').innerHTML =
-      `<div class="yr1"><h1 class="yh b">${yearNav()}</h1><span class="b">${escapeHtml(settings.name)}</span></div>` +
+      `<div class="yr1"><h1 class="yh b ${state.y === today.y ? 'has-now' : ''}">${yearNav()}</h1><span class="b">${escapeHtml(settings.name)}</span></div>` +
       (ph
         ? yearStrip(1)
         : `<div class="yg" id="yg" data-sc="y" style="grid-template-rows:${5 * SQUARE - gap}px repeat(${Math.max(1, n)},${band * SQUARE - gap}px) minmax(0,1fr);row-gap:${gap}px">${tr(
@@ -145,7 +147,7 @@ function renderCalendar() {
           )
             .map(
               (m, i) =>
-                `<button class="ym" style="grid-column:${i + 1}" data-a="month" data-v="${Y0 + i}" data-drop="m:${Y0 + i}" aria-label="${m}"><b class="${state.month === Y0 + i ? 'on' : 'b'}">${i + 1}</b><span class="b">${tr('monthsShort')[i]}</span></button>`,
+                `<button class="ym" style="grid-column:${i + 1}" data-a="month" data-v="${Y0 + i}" data-drop="m:${Y0 + i}" aria-label="${m}"><b class="${state.month === Y0 + i ? 'on' : 'b'} ${Y0 + i === todayPlace().month ? 'now' : ''}">${i + 1}</b><span class="b">${tr('monthsShort')[i]}</span></button>`,
             )
             .join(
               '',
@@ -163,7 +165,7 @@ function renderCalendar() {
                 )}<i class="eg" data-eg="a" style="left:0" title="${tr('changeStart')}"></i><i class="eg" data-eg="b" style="right:0" title="${tr('changeEnd')}"></i></div>`;
             },
           ).join('')}</div>`);
-  } else $('year').innerHTML = columnHeader(0, state.y) + yearStrip();
+  } else $('year').innerHTML = columnHeader(0, state.y, '', state.y === today.y) + yearStrip();
   const un = state.T.filter(t => t.m === state.month && t.w == null && !Object.keys(t.s).length).sort(
     byProject,
   );
@@ -171,7 +173,12 @@ function renderCalendar() {
   $('month').innerHTML =
     D0 < 1 || D0 > 3
       ? ''
-      : columnHeader(1, monthHeading(), addButton('m:' + state.month, tr('addMonth'))) +
+      : columnHeader(
+          1,
+          monthHeading(),
+          addButton('m:' + state.month, tr('addMonth')),
+          state.month === today.month,
+        ) +
         `<div class="sc" data-sc="m${state.month}">${un.length || adderKey === 'm:' + state.month ? `<div class="tray" data-drop="m:${state.month}">${un.map(taskFlat).join('')}${adderHtml('m:' + state.month)}</div>` : ''}${weeksOfMonth(
           state.month,
         )
@@ -180,7 +187,7 @@ function renderCalendar() {
                 byProject,
               ),
               G = goalsWhere(y => y === x);
-            return `<div class="wm" data-drop="w:${x}"><button class="wb" data-a="week" data-v="${x}" aria-label="${tr('open', { x: tr('week', { n: weekNumber(x) }) })}" title="${tr('open', { x: tr('week', { n: weekNumber(x) }) })}"><b class="${D0 > 1 && w === x ? 'on' : 'b'}">${weekShort(x)}</b></button><div>${G.length || fr.length ? `<div class="mw">${G.map(goalLine).join('')}${fr.map(t => taskLine(t)).join('')}</div>` : ''}${[
+            return `<div class="wm" data-drop="w:${x}"><button class="wb" data-a="week" data-v="${x}" aria-label="${tr('open', { x: tr('week', { n: weekNumber(x) }) })}" title="${tr('open', { x: tr('week', { n: weekNumber(x) }) })}"><b class="${D0 > 1 && w === x ? 'on' : 'b'} ${x === today.week ? 'now' : ''}">${weekShort(x)}</b></button><div>${G.length || fr.length ? `<div class="mw">${G.map(goalLine).join('')}${fr.map(t => taskLine(t)).join('')}</div>` : ''}${[
               ...tr('dayInitials'),
             ]
               .map((l, d) => {
@@ -207,7 +214,12 @@ function renderCalendar() {
   $('week').innerHTML =
     D0 < 2 || D0 > 3
       ? ''
-      : columnHeader(2, tr('week', { n: weekNumber(w) }), addButton('w:' + w, tr('addWeek'))) +
+      : columnHeader(
+          2,
+          tr('week', { n: weekNumber(w) }),
+          addButton('w:' + w, tr('addWeek')),
+          w === today.week,
+        ) +
         `<div class="sc" data-sc="w${w}" style="--rows:${dayRows}"><div class="tray" data-drop="w:${w}">${free.map(t => taskLine(t)).join('')}${adderHtml('w:' + w)}</div>${ask.map(n => `<div class="ask"><span class="b">${escapeHtml(n.t)}${arrowOf(n)}${tr('cameTrue')}</span><button class="b" data-a="ok" data-v="${n.id}" data-d="1">${tr('yes')}</button><button class="b" data-a="ok" data-v="${n.id}" data-d="0">${tr('no')}</button></div>`).join('')}${[
           ...tr('dayInitials'),
         ]
@@ -228,6 +240,7 @@ function renderCalendar() {
             2,
             name,
             `<button class="ib go-full" data-a="sheet">${ICONS.open}<span>${tr('fullDay')}</span></button>`,
+            isT(dt),
           ) +
           `<div class="sc" data-sc="d${k}"><div class="un" data-drop="d:${k}">${untimedTasks(k)}${freePlace('d:' + k)}</div>${hourStrip(k)}${logBox(k)}${ink[k]?.length ? `<button class="th" data-a="sheet" aria-label="${tr('openDrawing')}" title="${tr('fullDay')}"><svg viewBox="${pageViewBox(k, 1)}"><rect ${pageRect(k)} fill="none" stroke="var(--line)" vector-effect="non-scaling-stroke"/>${strokesSvg(k)}</svg></button>` : ''}</div>`
         : fullDay(k);

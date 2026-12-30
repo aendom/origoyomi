@@ -672,6 +672,10 @@ button.vb {
   color: var(--bg) !important;
   opacity: 1;
 }
+#time .has-now > button:first-child,
+#time .has-now .yn {
+  color: var(--p1);
+}
 #time .now.on {
   box-shadow: inset 0 -3px var(--ink);
 }

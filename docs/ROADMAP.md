@@ -8,17 +8,13 @@ The order the owner has agreed to. No dates. An idea enters here when its propos
 Ten points the owner asked for on 2026-12-30, in the order proposed to him. Those marked *design first* are drawn and
 approved before any code.
 
-**1. Small fixes**
-
-- A paper of dotted grid lines.
-- The week without its focus field and without the arrow that sends pending tasks to the next week: only the + stays.
-- The title in bold.
+**Done in 0.23:** the dotted papers, the quieter week, the title in bold, today in colour at every scale, and the way out of
+the full day.
 
 **2. Small designs**, *design first*
 
-- Today in colour in the year, the month and the week too, not only in the day.
-- A way out of the full day that is where the way in was.
-- The name of the app in three places, foot, spine and bar, each of them plain or in ink.
+- The name of the app in three places, foot, spine and bar, each of them plain or in ink. The hidden name
+  goes: at the foot and plain is already the quiet version.
 
 **3. A look of one's own**, *design first*. After the new paper and the new places of the name, because it mixes them.
 

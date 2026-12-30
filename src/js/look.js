@@ -63,7 +63,7 @@ const PALETTES = {
   ],
 };
 
-const PAPERS = ['dots', 'dotgrid', 'grid', 'lines', 'blank'];
+const PAPERS = ['dots', 'dotgrid', 'grid', 'dotlines', 'lines', 'blank'];
 
 const TODAY_MARKS = ['box', 'row'];
 
@@ -107,12 +107,14 @@ const isDark = () =>
 
 const paletteColors = (p = settings.pal) => PALETTES[p][isDark() ? 3 : 2].split(' ');
 
-// The lines of a grid made of points, five to a square
-const dottedLines = [0, 4, 8, 12, 16].map(n => `M${n} 0h1v1h-1zM0 ${n}h1v1h-1z`).join('');
+// Lines made of points, five to a square: across, and down as well for a grid
+const dottedPaper = (d, grid) =>
+  `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" shape-rendering="crispEdges"><path fill="${d}" d="${[0, 4, 8, 12, 16].map(n => `M${n} 0h1v1h-1z${grid ? `M0 ${n}h1v1h-1z` : ''}`).join('')}"/></svg>`)}")`;
 
 const paperImage = (k, d) =>
   ({
-    dotgrid: `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" shape-rendering="crispEdges"><path fill="${d}" d="${dottedLines}"/></svg>`)}")`,
+    dotgrid: dottedPaper(d, true),
+    dotlines: dottedPaper(d, false),
     dots: `radial-gradient(circle,${d} 1px,transparent 1.5px)`,
     grid: `linear-gradient(${d}66 1px,transparent 1px),linear-gradient(90deg,${d}66 1px,transparent 1px)`,
     lines: `linear-gradient(${d}99 1px,transparent 1px)`,
