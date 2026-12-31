@@ -20,6 +20,9 @@ full day with its date and its way out, and the name of the app in three places,
 
 - A better page for the year. Someone who did not know the planner clicked on a project expecting the calendar and landed
   in Projects. Ideas to draw: icons, more information, the weeks and the days.
+- Eight ideas were drawn on 2026-12-30. Two stay as strong candidates: a summary under the year (this week, the next goals,
+  this month), and twelve months like a wall calendar, which that same person liked best. Combinations are being drawn.
+- Whatever is chosen, clicking on a project should not take anyone out of the calendar.
 
 **5. Plans to write**
 
