@@ -19,6 +19,12 @@ full day with its date and its way out, and the name of the app in three places,
 **4. The Big Picture**: built in 0.24 as a cover and a new year, [proposal](proposals/0010-cover-and-year.md). The owner is
 trying them. Twelve months like a wall calendar stays as a candidate for the year.
 
+**4b. Two details of the day**, *drawn on 2026-12-30, to be chosen*
+
+- Hours in 12 or 24, as a setting. It would reach the day, the full day, the cover and the hours of a task. Three ways of
+  writing the 12 hours were drawn: am and pm only where each half starts, on every number, or a sun and a moon.
+- A small calendar in the full day, with its week in red. Drawn below the hours, below the notes and in the first row.
+
 **5. Plans to write**
 
 - Versions for Windows 10 and 11, Mac, Linux and online. Starting points: installing the online page from the browser, to
@@ -28,6 +34,8 @@ trying them. Twelve months like a wall calendar stays as a candidate for the yea
 
 ## Next
 
+- Before the next push to GitHub: remake the pictures and animations of the README, which show the year before 0.24.
+- Settle the name of the cover, after some days of use.
 - A palette from the logo: [proposal](proposals/0007-logo-palette.md), after the logo is chosen.
 - Tutorial for the four areas: [proposal](proposals/0006-tutorial.md), asked for by the owner, to be designed later.
 

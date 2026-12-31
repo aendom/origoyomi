@@ -2,6 +2,10 @@
 
 Versions follow [Semantic Versioning](https://semver.org). Before 1.0, features may change.
 
+## 0.24.1 - 2026-12-30
+
+- The tails of the letters in the names of the projects are no longer cut on the cover.
+
 ## 0.24.0 - 2026-12-30
 
 - The cover, a new first page: the projects of this year, the goals and pending tasks of this month, this week, and today

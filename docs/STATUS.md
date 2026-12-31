@@ -1,6 +1,6 @@
 # Status
 
-**Version:** 0.24.0. **Stage:** working prototype, used and adjusted by the owner. Public on
+**Version:** 0.24.1. **Stage:** working prototype, used and adjusted by the owner. Public on
 GitHub, not final. GitHub has 0.22.1.
 
 ## Works today
@@ -17,6 +17,7 @@ Before that: The full day with its drawing tools, settings in a new order, today
 
 ## Waiting for the owner
 
+- Choose among the drawings of 2026-12-30: hours in 12 or 24, and a small calendar in the full day.
 - Use the cover and the year for some days, and say whether "Cover" is the right name.
 - Try Habits with real ones.
 - Try the pen on a drawing tablet: drawing has only been tested with a simulated pen.

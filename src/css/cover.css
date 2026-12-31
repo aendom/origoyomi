@@ -70,6 +70,9 @@
 }
 .cp > span > b {
   font-size: 18px;
+  /* Room for the tails of the letters */
+  padding-bottom: 4px;
+  margin-bottom: -4px;
   color: var(--c);
 }
 .cp small,

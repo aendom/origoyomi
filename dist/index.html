@@ -3522,6 +3522,9 @@ main {
 }
 .cp > span > b {
   font-size: 18px;
+  /* Room for the tails of the letters */
+  padding-bottom: 4px;
+  margin-bottom: -4px;
   color: var(--c);
 }
 .cp small,
@@ -5626,7 +5629,7 @@ function renderHabits() {
 }
 
 // About: a full page over the planner, opened from the last line of the settings.
-const VERSION = '0.24.0';
+const VERSION = '0.24.1';
 
 // The folded strip shows today's date; the bands on it are only a drawing.
 // Each band is [left, width, top, project colour], in percent.
