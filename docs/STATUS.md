@@ -1,7 +1,7 @@
 # Status
 
 **Version:** 0.25.0. **Stage:** working prototype, used and adjusted by the owner. Public on
-GitHub, not final. GitHub has 0.22.1.
+GitHub, not final. GitHub has 0.25.0.
 
 ## Works today
 
