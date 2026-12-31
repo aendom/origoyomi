@@ -119,7 +119,10 @@ document.addEventListener('change', e => {
     v = x.value,
     t = taskById(openTaskId);
   if (i === 'lng') setLanguage(v);
-  else if (x.dataset.ht) {
+  else if (i === 'opn') {
+    settings.opens = v;
+    applyLook();
+  } else if (x.dataset.ht) {
     if (v.trim()) change(() => (habitById(x.dataset.ht).t = v.trim()));
     else render();
   } else if (x.dataset.hu) change(() => (habitById(x.dataset.hu).u = v.trim()));

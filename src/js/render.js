@@ -6,6 +6,7 @@ function render() {
     b.setAttribute('aria-selected', b.dataset.tab === state.tab);
     $(b.dataset.tab).hidden = b.dataset.tab !== state.tab;
   });
+  document.body.dataset.area = state.tab;
   $('undo').hidden = !undoStack.length;
   const a = document.activeElement,
     f =
@@ -22,6 +23,7 @@ function render() {
     Y = {};
   document.querySelectorAll('[data-sc]').forEach(e => (Y[e.dataset.sc] = e.scrollTop));
   ({
+    cover: renderCover,
     time: renderCalendar,
     proj: renderProjects,
     map: renderMap,

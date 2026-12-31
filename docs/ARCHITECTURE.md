@@ -31,6 +31,8 @@ Drawings are the exception: strokes go to `ink` and IndexedDB, and have their ow
 | `today.js` | Today's date, the name, and the settings for both |
 | `logo.js` | The compact logo, in the colours of the palette |
 | `day.js` | The full day: its date, the way out, tasks, notes, the sheet and its tools |
+| `zoom.js` | The year on wide screens: year, open month and open week |
+| `cover.js` | The cover: year, month, week and today |
 | `tasks.js` | Moving and scheduling tasks: `setStatus`, `schedule`, `moveTo` |
 | `map.js` | Map nodes, links, effects of possibilities |
 | `render.js` | `render()` |
@@ -49,6 +51,8 @@ Drawings are the exception: strokes go to `ink` and IndexedDB, and have their ow
 - `data-drop="kind:value"`: where a task can be dropped. Kinds: `m` month, `w` week, `d` day, `h` hour strip,
   `k` kanban column, `c` card, `p` project. All but `c`, `p` and `h` are handled by `moveTo`.
 - `data-sc`: a scroll area whose position survives a redraw.
+- `state.tab`: `cover`, `time`, `proj`, `map` or `hab`. The cover always stands on today, wherever `state` is.
+- `body[data-area]` repeats the tab for the styles. It cannot be `data-tab`: a click looks for that name to change tab.
 - `state.depth`: 0 year, 1 month, 2 week, 3 day, 4 full day sheet.
 
 ## Adding things

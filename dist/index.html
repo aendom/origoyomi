@@ -3130,12 +3130,634 @@ main {
   height: 16px;
 }
 
+/* The year with its month and its week. Names at the left, and three scales of the same width at the right.
+   What holds today is lit in its colour; anything else that is open, in ink. */
+.zoom {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: var(--names) var(--wide);
+  grid-template-rows: auto 40px auto 40px minmax(160px, 1fr);
+  margin: 20px 0;
+}
+.zoom {
+  --z: var(--ink);
+}
+.zoom .is-now {
+  --z: var(--p1);
+}
+.zt {
+  padding-inline-end: 10px;
+}
+.zt .yh {
+  font-size: 28px;
+  margin: 0;
+}
+.zt > button {
+  font-size: 28px;
+  line-height: 40px;
+  font-weight: 500;
+}
+.zt > button.is-now {
+  color: var(--p1);
+}
+.zt > button:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-decoration-thickness: 2px;
+}
+.zt .tray {
+  margin: 20px 0 0;
+}
+.zoom .yg {
+  overflow: visible;
+  width: 100%;
+  margin: 0;
+}
+.zoom .ym {
+  flex-direction: row;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 6px;
+  color: var(--mut);
+}
+.zoom .ym:hover {
+  background: color-mix(in srgb, var(--ink) 4%, transparent);
+}
+.zoom .ym.lit {
+  background: color-mix(in srgb, var(--z) 9%, transparent);
+}
+.zoom .ym b {
+  font-size: 20px;
+  line-height: 20px;
+  min-width: 20px;
+  text-align: center;
+  padding: 0 4px;
+  margin: 0 0 0 -4px;
+  color: var(--ink);
+}
+.zoom .ym span {
+  padding: 0;
+  margin: 0;
+}
+.zoom .ym.lit span {
+  color: var(--z);
+  font-weight: 700;
+}
+.zoom .ym:hover b {
+  box-shadow: none;
+}
+/* A band is painted thinner than its two squares. Clicks on it reach the month under the pointer. */
+.zoom .bn {
+  height: 40px;
+  border-block: 5px solid transparent;
+  background-clip: padding-box;
+  pointer-events: none;
+  align-items: center;
+}
+.zoom .bn > b {
+  font-size: 16px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.zoom .bn.low {
+  height: 20px;
+  border-block-width: 0 1px;
+}
+.zoom .bn.low > b {
+  font-size: 14px;
+}
+.zoom .bn.fin {
+  box-shadow: none;
+  outline: 1.5px solid var(--c);
+  outline-offset: -6.5px;
+}
+.zoom .bn.low.fin {
+  outline-offset: -1.5px;
+}
+.zoom :is(.dm, .eg) {
+  pointer-events: auto;
+}
+.zoom .dm {
+  top: 0;
+  bottom: 0;
+  height: auto;
+}
+.zoom .dm span {
+  position: absolute;
+  font-size: 14px;
+  line-height: 20px;
+  white-space: nowrap;
+}
+.zoom .dm .after {
+  left: 24px;
+}
+.zoom .dm .before {
+  right: 24px;
+}
+.zoom .first {
+  grid-row: 2;
+  grid-column: 1/6;
+}
+.zbeam {
+  display: block;
+  width: 100%;
+  height: 40px;
+  fill: var(--z);
+  opacity: 0.09;
+}
+.zm {
+  position: relative;
+  height: calc(120px + var(--goals, 1) * 20px);
+  box-shadow: inset 0 1px var(--ink);
+}
+.zd {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: calc(100% / 31);
+  padding-top: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: color-mix(in srgb, var(--z) 3%, transparent);
+}
+.zd.lit {
+  background: color-mix(in srgb, var(--z) 9%, transparent);
+}
+.zd b {
+  width: 24px;
+  max-width: 100%;
+  line-height: 20px;
+  font-weight: 500;
+  text-align: center;
+}
+.zd.lit b {
+  font-weight: 700;
+}
+.zd span {
+  font-size: 14px;
+  color: var(--mut);
+}
+.zd:is(.d5, .d6) b {
+  color: var(--mut);
+}
+.zd:hover b {
+  box-shadow: inset 0 -3px var(--ink);
+}
+.zd > i {
+  width: 10px;
+  height: 10px;
+  margin: 2px 0;
+  border: 2px solid var(--c, var(--ink));
+  border-radius: 50%;
+}
+.zd > i.dn {
+  background: var(--c, var(--ink));
+}
+.zd > small {
+  font-size: 12px;
+  line-height: 14px;
+}
+.zg {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  height: 20px;
+  max-width: 30%;
+  color: var(--c);
+  font-weight: 700;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.zg > i {
+  flex: none;
+  width: 11px;
+  height: 11px;
+  margin-inline: calc((var(--wide) / 31 - 11px) / 2) 6px;
+  transform: rotate(45deg);
+  background: var(--c);
+}
+.zg.late {
+  flex-direction: row-reverse;
+}
+.zg.late > i {
+  margin-inline: 6px calc((var(--wide) / 31 - 11px) / 2);
+}
+.zg span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.zg:hover span {
+  text-decoration: underline;
+}
+.zw {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  box-shadow: inset 0 1px var(--ink);
+}
+.zc {
+  padding: 0 10px 20px;
+  cursor: text;
+}
+.zc + .zc {
+  border-inline-start: 1px solid var(--line);
+}
+.zc > button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 60px;
+  color: var(--mut);
+  font-size: 15px;
+}
+.zc > button b {
+  width: 32px;
+  font-size: 20px;
+  line-height: 32px;
+  font-weight: 500;
+  text-align: center;
+  color: var(--ink);
+}
+.zc > button:hover b {
+  box-shadow: inset 0 -3px var(--ink);
+}
+[data-weekend='step'] :is(.zd, .zc).d5 {
+  background-color: color-mix(in srgb, var(--ink) 5%, transparent);
+}
+[data-weekend='step'] :is(.zd, .zc).d6,
+[data-weekend='full'] :is(.zd, .zc):is(.d5, .d6) {
+  background-color: color-mix(in srgb, var(--ink) 10%, transparent);
+}
+[data-today='row'] #time .zc:has(> button > .now) {
+  background-color: color-mix(in srgb, var(--p1) 12%, transparent);
+}
+@media (max-width: 1000px) {
+  .zt .yh,
+  .zt > button {
+    font-size: 20px;
+  }
+  .zt .yn button {
+    width: 24px;
+  }
+  .zoom .ym {
+    padding: 0 4px;
+    gap: 2px;
+    font-size: 14px;
+  }
+  .zoom .ym b {
+    display: none;
+  }
+  .zoom .ym span {
+    line-height: 20px;
+    padding: 0 3px;
+    margin-left: -3px;
+  }
+  .zoom .ym.is-now span {
+    background: var(--p1);
+    color: var(--bg);
+  }
+  .zoom .dm span {
+    display: none;
+  }
+  .zd b {
+    font-size: 14px;
+  }
+  .zw {
+    grid-template-columns: 1fr;
+    align-content: start;
+  }
+  .zc {
+    display: flex;
+    gap: 10px;
+    min-height: 40px;
+    padding: 0;
+  }
+  .zc + .zc {
+    border: 0;
+    box-shadow: inset 0 1px var(--line);
+  }
+  .zc > button {
+    flex: none;
+    width: 120px;
+    height: 40px;
+  }
+  .zc > div {
+    flex: 1;
+    padding: 10px 0;
+  }
+}
+
+/* The cover: year, month, week and today, from the largest to the smallest */
+#cover {
+  padding: 0 40px;
+}
+.cvr {
+  height: 100%;
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: var(--cols);
+  grid-template-rows: var(--high) 1fr;
+  gap: 0 40px;
+  padding-top: 20px;
+}
+.cv {
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.ch1 {
+  display: block;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  width: 100%;
+  height: 80px;
+  background: var(--bg);
+  box-shadow: inset 0 -1px var(--ink);
+}
+.ch1 b,
+.cn b {
+  display: block;
+  font-size: 32px;
+  line-height: 40px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.ch1 span {
+  display: block;
+  color: var(--mut);
+}
+.ch1:hover b,
+.cn:hover b {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-decoration-thickness: 2px;
+}
+/* Projects: the whole year as a line, their months in a pale tone and what has gone by in full colour */
+.cps {
+  padding-top: 20px;
+}
+.cp {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: stretch;
+  width: 100%;
+  height: var(--step);
+}
+.cp > span {
+  flex: none;
+  display: flex;
+  align-items: baseline;
+  height: 20px;
+}
+.cp > span > :is(b, em) {
+  flex: 1;
+  font-style: normal;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cp > span > b {
+  font-size: 18px;
+  color: var(--c);
+}
+.cp small,
+.ci small {
+  flex: none;
+  padding-inline-start: 10px;
+}
+.cp > i {
+  flex: none;
+  display: block;
+  position: relative;
+  height: 20px;
+}
+.cp > i::before {
+  content: '';
+  position: absolute;
+  inset: 10px 0 auto;
+  border-top: 1px solid var(--line);
+}
+.cp > i > i {
+  position: absolute;
+  top: 4px;
+  height: 12px;
+  background: color-mix(in srgb, var(--c) 25%, var(--bg));
+}
+.cp > i > i + i {
+  background: var(--c);
+}
+.cp > span > i,
+.cg > i {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  margin: 0 11px 0 3px;
+  background: var(--c);
+  transform: rotate(45deg);
+}
+.cp:hover > span > b {
+  text-decoration: underline;
+}
+.cc {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  grid-auto-rows: 40px;
+  grid-template-rows: 40px;
+  padding-bottom: 20px;
+}
+.cc > span {
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  color: var(--mut);
+}
+.cc > i {
+  grid-column: 1/-1;
+  background: color-mix(in srgb, var(--p1) 10%, transparent);
+}
+.cc > button {
+  display: grid;
+  place-items: center;
+}
+.cc b {
+  width: 24px;
+  line-height: 20px;
+  font-weight: 500;
+  text-align: center;
+}
+.cc :is(.past, .d5, .d6) b {
+  color: var(--mut);
+}
+.cc .past b {
+  font-weight: 400;
+  opacity: 0.7;
+}
+.cc .goal b {
+  color: var(--c);
+  font-weight: 700;
+  opacity: 1;
+  box-shadow: inset 0 -3px var(--c);
+}
+.cc > button:hover b {
+  box-shadow: inset 0 -3px var(--ink);
+}
+#cover .now {
+  background: var(--p1);
+}
+#cover .now,
+#cover b.now {
+  color: var(--bg);
+  opacity: 1;
+}
+/* One thing for each two squares, with its line */
+.ci {
+  width: 100%;
+  min-height: 40px;
+  padding: 10px 0;
+  display: flex;
+  align-items: flex-start;
+  box-shadow: inset 0 -1px var(--line);
+}
+.ci .tk {
+  flex: 1;
+}
+.cg {
+  align-items: center;
+}
+.cg > b {
+  flex: 1;
+  color: var(--c);
+}
+.cg:hover > b {
+  text-decoration: underline;
+}
+.cw > :first-child {
+  flex: none;
+  width: 40px;
+  margin-inline-end: 10px;
+  text-align: center;
+}
+.cw > button.now {
+  line-height: 24px;
+  margin-block: -2px;
+}
+.cw > button:hover {
+  text-decoration: underline;
+}
+.free1 h2 {
+  font-size: 16px;
+  font-weight: 700;
+  margin-top: 20px;
+}
+/* Today */
+.cvd {
+  display: flex;
+  flex-direction: column;
+  padding: 0 20px 20px;
+  background: var(--p1);
+  color: var(--bg);
+  cursor: text;
+}
+.cvd :focus-visible {
+  outline-color: var(--bg);
+}
+.cn {
+  flex: none;
+  padding: 10px 0 30px;
+}
+.cn strong {
+  display: block;
+  font-size: 150px;
+  line-height: 160px;
+  font-weight: 500;
+  margin-inline-start: -0.02em;
+}
+.cvd .ci {
+  min-height: 60px;
+  padding: 20px 0;
+  box-shadow: inset 0 -1px color-mix(in srgb, var(--bg) 50%, transparent);
+}
+.cvd .ct > span {
+  flex: none;
+  width: 40px;
+  font-weight: 700;
+}
+.cvd .tk .cr,
+.cvd .tk.dn .tx {
+  color: var(--bg);
+}
+.cvd .tk.dn .tx {
+  text-decoration: line-through;
+}
+.cvd .ad {
+  margin-top: 20px;
+}
+.cvd .ad input {
+  background: none;
+  border-color: var(--bg);
+}
+.cvd .ad button::before {
+  background: none;
+  border-color: var(--bg);
+}
+/* The logo signs the cover, in the place of the name at the foot */
+.cvl {
+  grid-column: 1/-1;
+  place-self: center;
+  width: 130px;
+}
+.cvl svg {
+  display: block;
+  width: 100%;
+  margin: 0;
+}
+[data-area='cover'][data-mark='foot'] #mark {
+  display: none;
+}
+@media (max-width: 1000px) {
+  #cover {
+    padding: 0 20px;
+  }
+  .cvr {
+    grid-template-rows: auto;
+    align-content: start;
+    row-gap: 40px;
+  }
+  .cv {
+    overflow: visible;
+  }
+  .cvl {
+    padding-bottom: 40px;
+  }
+}
+@media (max-width: 640px) {
+  .cvd {
+    order: -1;
+  }
+  .cn strong {
+    font-size: 100px;
+    line-height: 100px;
+  }
+}
+/* Five areas in the width of a phone */
+@media (max-width: 420px) {
+  header nav {
+    gap: 10px;
+    font-size: 14px;
+  }
+}
+
     </style>
   </head>
   <body>
     <header>
       <nav role="tablist">
-        <button role="tab" id="tab-time" data-tab="time" data-text="calendar">Calendario</button
+        <button role="tab" id="tab-cover" data-tab="cover" data-text="cover">Portada</button
+        ><button role="tab" id="tab-time" data-tab="time" data-text="calendar">Calendario</button
         ><button role="tab" id="tab-proj" data-tab="proj" data-text="projects">Proyectos</button
         ><button role="tab" id="tab-map" data-tab="map" data-text="map">Mapa</button
         ><button role="tab" id="tab-hab" data-tab="hab" data-text="habits">Hábitos</button>
@@ -3149,6 +3771,7 @@ main {
     </header>
     <div id="app">
       <main>
+        <section id="cover" role="tabpanel" aria-labelledby="tab-cover" hidden></section>
         <section id="time" role="tabpanel" aria-labelledby="tab-time">
           <div class="col" id="year"></div>
           <div class="col" id="month"></div>
@@ -3236,7 +3859,7 @@ const newId = () => 'n' + Date.now().toString(36) + idCount++ + Math.floor(Math.
 
 // Interface text. Each language is one file in src/lang; build.py puts them all in LANGS.
 // tr('key', { x: 1 }) returns the text with {x} filled in. Values are placed as they are: escape them first.
-const LANGS = {"es":{"lang":"Español","months":["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"],"monthsShort":["Ene","Feb","Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov","Dic"],"monthInitials":["E","F","M","A","M","J","J","A","S","O","N","D"],"days":["Lunes","Martes","Miércoles","Jueves","Viernes","Sábado","Domingo"],"dayInitials":["L","M","M","J","V","S","D"],"dayTitle":"{day} {n}","monthYear":"{m} {y}","dayMonth":"{n} {m}","cardDate":"{i} {date}","range":"{a} a {b}","week":"Semana {n}","weekShort":"S{n}","weekMark":"S","weekField":"Semana","calendar":"Calendario","projects":"Proyectos","map":"Mapa","undo":"Deshacer","settings":"Ajustes","title":"Título","titleHint":"Tu nombre","language":"Idioma","paper":"Papel","papers":["Puntos","Cuadro punteado","Cuadros","Línea punteada","Líneas","Liso"],"color":"Color","light":"Luz","lightOn":"Claro","lightOff":"Oscuro","startEmpty":"Empezar vacía","sample":"Volver al ejemplo","wipeAsk":"¿Borrar todo? Toca otra vez","backupSave":"Guardar","backupOpen":"Abrir","backupAsk":"¿Reemplazar todo? Toca otra vez","backupBad":"Ese archivo no es un respaldo","saveFailed":"No se guardó el archivo","icsSave":"Exportar {y}","prevYear":"Año anterior","nextYear":"Año siguiente","year":"Año","projectChange":"Proyecto: {x}. Cambiar","none":"ninguno","noProject":"Sin proyecto","writeTask":"Escribe qué hay que hacer","event":"Evento","dayStates":["Por atender","Quedó pendiente, pasa al siguiente día","Logrado"],"goalOf":"Meta de {x}","newProject":"Nuevo proyecto","goalStates":["Sin empezar","En curso","Lograda"],"changeStart":"Cambiar inicio","changeEnd":"Cambiar fin","addMonth":"Agregar al mes","addWeek":"Agregar a la semana","addDay":"Agregar al día","add":"Agregar","open":"Abrir {x}","cameTrue":", ¿se cumplió?","yes":"Sí","no":"No","openDrawing":"Abrir el dibujo","lineToMap":"Llevar la línea al mapa","hours24":"Horario de 24 horas","dragMove":"Arrastra para mover","dragSize":"Estira para cambiar la duración","pens":["Tinta","Primer color","Segundo color","Goma"],"undoStroke":"Deshacer trazo","drawArea":"Área para dibujar","pressure":"Presión","onlyThis":"Ver solo {x}","showAll":"Ver todos","name":"Nombre","finished":"Terminado","addTask":"Agregar tarea","newTask":"Nueva tarea","ready":"Listo","edit":"Editar","goal":"Meta","removeGoal":"Quitar meta","newGoal":"Nueva meta","deleteProject":"Borrar proyecto","hideTasks":"Ocultar tareas de {x}","seeTasks":"Ver tareas de {x}","goalToKanban":"Pasar la meta al kanban","toKanban":"Pasar al kanban","changeWeek":"Cambiar semana","columns":["Siguiente","Haciendo","Hecho"],"steps":["Empezar","Terminar","Reabrir"],"what":"Qué","editTask":"Editar tarea","project":"Proyecto","status":"Estado","month":"Mes","day":"Día","hour":"Hora","length":"Duración","nothing":"Ninguno","noDate":"Sin fecha","noWeek":"Sin semana","noDay":"Sin día","noHour":"Sin hora","delete":"Borrar","newIdea":"Nueva idea","text":"Texto","writeHere":"Escribe aquí","spark":"Chispa: unir dos ideas","loose":"Ideas sueltas","centre":"Centrar","joins":"¿Qué une {a} con {b}?","bridge":"Idea que las conecta","connect":"Conectar","another":"Otra pareja","close":"Cerrar","cancel":"Cancelar","tapIdea":"Toca la idea que se conecta con {x}","effects":["Favorece","Frena","Mixto"],"relations":["frena","con","favorece"],"size":"Tamaño","sizes":["Chico","Mediano","Grande","Título"],"type":"Tipo","nodeTypes":["idea","concepto","acción","posibilidad","texto"],"directions":["Baja","Igual","Sube"],"timeframe":"Plazo","reviewWeek":"Semana de revisión","noReview":"Sin revisión","review":"Revisar {w}","seeProject":"Ver proyecto","toNext":"Llevar a Siguiente","changeLink":"Cambiar relación","habits":"Hábitos","newHabit":"Nuevo hábito","habitKinds":["Cada día","Veces por semana","Cantidad al día"],"perWeek":"{n} por semana","habitUnit":"veces","habitCount":"Qué se cuenta","less":"Menos","more":"Más","remove":"Quitar","about":"Acerca de Origoyomi","aboutBack":"Volver a la agenda","version":"Versión {v}","licence":"Licencia MIT","foldLabel":"La fecha de hoy en una tira doblada en cuatro: año, mes, semana y día","aboutTitles":["Por qué","Qué es","Quién","Cómo","Tus datos","El nombre"],"aboutTexts":["Los calendarios digitales suelen mostrar el año, el mes o la semana, de uno en uno. En papel se ve todo junto, pero nada se puede mover. Origoyomi busca las dos cosas.","Una agenda personal para planear tu año, con calendario, proyectos, mapa de ideas y hábitos.","La hace Alejandro Treviño (AENDOM), artista digital: diseño, programación y arte. Nació como su agenda personal y es open source para que cualquiera pueda usarla y adaptarla a su manera.","El año se abre en meses, el mes en semanas y la semana en días. Al acercarte, lo demás sigue a la vista.","Se guardan solo en este navegador. Si borras sus datos, la agenda se pierde, así que guarda un respaldo de vez en cuando.","折暦 se lee «origoyomi» y significa calendario plegado: una tira de papel que se dobla como acordeón."],"date":"Fecha","dateLooks":["Tira","Texto","Día","Oculta"],"order":"Orden","orders":["Año primero","Día primero","Mes primero"],"showWeek":"Mostrar la semana","appName":"Nombre de la app","marks":["Al pie","Lomo","Barra","Pie en tinta","Lomo en tinta","Barra en tinta"],"today":"Hoy","daysShort":["LUN","MAR","MIÉ","JUE","VIE","SÁB","DOM"],"yearStamp":"{y}","dayStamp":"{n} {d}","dayStampLast":"{d} {n}","monthDay":"{m} {n}","appearance":"Apariencia","data":"Datos","dataWhere":"Todo se guarda solo en este navegador.","backup":"Respaldo","lastBackup":"Respaldo: {d}","noBackup":"Sin respaldo","startOver":"Empezar de nuevo","todayMark":"Hoy","todayMarks":["Número","Todo el renglón"],"weekend":"Semana inglesa","weekends":["Sin tono","Sábado suave","Completa"],"fullDay":"Día completo","closeDay":"Cerrar día","tasks":"Tareas","notes":"Notas","drawHere":"Dibuja aquí","dates":"Fechas","dateTop":"Arriba","dayDates":["Título","Tira","Caja"],"rules":"Líneas divisorias","ruleWidths":["Fina","Media","Gruesa"],"widths":["Trazo fino","Trazo medio","Trazo grueso"],"saveDrawing":"Descargar el dibujo","clearInk":"Borrar todo","clearAsk":"¿Borrar todo?"},"en":{"lang":"English","months":["January","February","March","April","May","June","July","August","September","October","November","December"],"monthsShort":["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],"monthInitials":["J","F","M","A","M","J","J","A","S","O","N","D"],"days":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"dayInitials":["M","T","W","T","F","S","S"],"dayTitle":"{day} {n}","monthYear":"{m} {y}","dayMonth":"{n} {m}","cardDate":"{i} {date}","range":"{a} – {b}","week":"Week {n}","weekShort":"W{n}","weekMark":"W","weekField":"Week","calendar":"Calendar","projects":"Projects","map":"Map","undo":"Undo","settings":"Settings","title":"Title","titleHint":"Your name","language":"Language","paper":"Paper","papers":["Dots","Dotted grid","Grid","Dotted lines","Lines","Blank"],"color":"Colour","light":"Light","lightOn":"Light","lightOff":"Dark","startEmpty":"Start empty","sample":"Back to the example","wipeAsk":"Erase everything? Tap again","backupSave":"Save","backupOpen":"Open","backupAsk":"Replace everything? Tap again","backupBad":"That file is not a backup","saveFailed":"The file was not saved","icsSave":"Export {y}","prevYear":"Previous year","nextYear":"Next year","year":"Year","projectChange":"Project: {x}. Change","none":"none","noProject":"No project","writeTask":"Write what needs doing","event":"Event","dayStates":["Needs attention","Left pending, moves to the next day","Achieved"],"goalOf":"Goal of {x}","newProject":"New project","goalStates":["Not started","In progress","Reached"],"changeStart":"Change the start","changeEnd":"Change the end","addMonth":"Add to the month","addWeek":"Add to the week","addDay":"Add to the day","add":"Add","open":"Open {x}","cameTrue":", did it happen?","yes":"Yes","no":"No","openDrawing":"Open the drawing","lineToMap":"Take this line to the map","hours24":"24-hour timetable","dragMove":"Drag to move","dragSize":"Stretch to change the length","pens":["Ink","First colour","Second colour","Eraser"],"undoStroke":"Undo stroke","drawArea":"Drawing area","pressure":"Pressure","onlyThis":"Show only {x}","showAll":"Show all","name":"Name","finished":"Finished","addTask":"Add a task","newTask":"New task","ready":"Done","edit":"Edit","goal":"Goal","removeGoal":"Remove goal","newGoal":"New goal","deleteProject":"Delete project","hideTasks":"Hide tasks of {x}","seeTasks":"Show tasks of {x}","goalToKanban":"Send the goal to the kanban","toKanban":"Send to the kanban","changeWeek":"Change the week","columns":["Next","Doing","Done"],"steps":["Start","Finish","Reopen"],"what":"What","editTask":"Edit task","project":"Project","status":"Status","month":"Month","day":"Day","hour":"Time","length":"Length","nothing":"None","noDate":"No date","noWeek":"No week","noDay":"No day","noHour":"No time","delete":"Delete","newIdea":"New idea","text":"Text","writeHere":"Write here","spark":"Spark: join two ideas","loose":"Loose ideas","centre":"Fit to view","joins":"What joins {a} and {b}?","bridge":"Idea that connects them","connect":"Connect","another":"Another pair","close":"Close","cancel":"Cancel","tapIdea":"Tap the idea that connects with {x}","effects":["Helps","Hinders","Mixed"],"relations":["hinders","with","helps"],"size":"Size","sizes":["Small","Medium","Large","Title"],"type":"Type","nodeTypes":["idea","concept","action","possibility","text"],"directions":["Goes down","Same","Goes up"],"timeframe":"When","reviewWeek":"Review week","noReview":"No review","review":"Review {w}","seeProject":"See project","toNext":"Take to Next","changeLink":"Change the relation","habits":"Habits","newHabit":"New habit","habitKinds":["Every day","Times a week","Amount a day"],"perWeek":"{n} a week","habitUnit":"times","habitCount":"What is counted","less":"Less","more":"More","remove":"Remove","about":"About Origoyomi","aboutBack":"Back to the planner","version":"Version {v}","licence":"MIT license","foldLabel":"Today’s date on a strip folded in four: year, month, week and day","aboutTitles":["Why","What","Who","How","Your data","The name"],"aboutTexts":["Digital calendars tend to show the year, the month or the week, one at a time. Paper shows it all together, but nothing on it can move. Origoyomi aims for both.","A personal planner for your year, with a calendar, projects, a map of ideas and habits.","Made by Alejandro Treviño (AENDOM), digital artist: design, programming and art. It began as his own planner and is open source, so that anyone can use it and make it their own.","The year opens into months, the month into weeks and the week into days. As you move closer, the rest stays in sight.","It stays in this browser only. If you clear the browser’s data, the planner is lost, so save a backup now and then.","折暦 is read “origoyomi” and means folded calendar: a strip of paper that folds like an accordion."],"date":"Date","dateLooks":["Strip","Text","Day","Hidden"],"order":"Order","orders":["Year first","Day first","Month first"],"showWeek":"Show the week","appName":"App name","marks":["Foot","Spine","Bar","Ink foot","Ink spine","Ink bar"],"today":"Today","daysShort":["MON","TUE","WED","THU","FRI","SAT","SUN"],"yearStamp":"{y}","dayStamp":"{n} {d}","dayStampLast":"{d} {n}","monthDay":"{m} {n}","appearance":"Appearance","data":"Data","dataWhere":"Everything is kept in this browser only.","backup":"Backup","lastBackup":"Backup: {d}","noBackup":"No backup","startOver":"Start over","sampleText":{"Juego de la isla":"Island game","Prototipo jugable":"Playable prototype","Primera isla":"First island","Lanzamiento":"Release","App del clima":"Weather app","Bocetos":"Sketches","Beta":"Beta","En la tienda":"In the store","Charla":"Conference talk","Estructura":"Outline","Dar la charla":"Give the talk","Ventas en consola":"Console sales","Costo del motor":"Engine fees","Ahorros":"Savings","3 meses":"3 months","6 meses":"6 months","½ año":"½ year","Versión para consola":"Console version","Contratar compositora":"Hire a composer","Versión para celular":"Phone version","Viento que se ve":"Wind you can see","Un solo número":"One number is enough","Diario de desarrollo":"Dev diary","Aprender shaders":"Learn shaders","Sin enemigos":"No enemies","Escribir la idea":"Write the pitch","Probar los controles":"Test the controls","Dibujar las pantallas":"Draw the screens","Ajustar el salto":"Tune the jump","Elegir íconos":"Choose icons","Arreglar la cámara":"Fix the camera","Construir la playa":"Build the beach","Pronóstico por hora":"Hourly forecast","Shader del agua":"Water shader","Construir el bosque":"Build the forest","Probar avisos de lluvia":"Test rain alerts","Esconder el tesoro":"Hide the treasure","Colores para la lluvia":"Colours for rain","Enviar versión de prueba":"Send build to testers","Llamada con compositora":"Call with composer","Elegir la canción inicial":"Pick the title song","Nadar":"Swim","Guardar partida":"Save system","Probar sin conexión":"Test offline","Pantalla de título":"Title screen","Luz de noche":"Night lighting","Página de ajustes":"Settings page","Widget de inicio":"Home screen widget","Animar el bote":"Animate the boat","Segunda isla":"Second island","Prueba de batería":"Battery test","Grabar el tráiler":"Record the trailer","Lista de ejemplos":"List of examples","Últimos errores":"Last bugs","Diapositivas":"Slides","Ensayar":"Rehearse","Compartir las diapositivas":"Share the slides","El bote gira mejor con menos viento.":"The boat turns better with less wind.","Probar una playa más chica.":"Try a smaller beach.","Dormir bien":"Sleep well","Ejercicio":"Exercise","Tocar guitarra":"Practise guitar","Leer":"Read","Agua":"Water","vasos":"glasses","Sin pantalla de noche":"No screens at night"},"todayMark":"Today","todayMarks":["Number","Whole row"],"weekend":"Weekend","weekends":["No shade","Soft Saturday","Both days"],"fullDay":"Full day","closeDay":"Close day","tasks":"Tasks","notes":"Notes","drawHere":"Draw here","dates":"Dates","dateTop":"At the top","dayDates":["Title","Strip","Box"],"rules":"Dividing lines","ruleWidths":["Thin","Medium","Thick"],"widths":["Thin line","Medium line","Thick line"],"saveDrawing":"Download the drawing","clearInk":"Erase everything","clearAsk":"Erase everything?"},"fr":{"lang":"Français","months":["Janvier","Février","Mars","Avril","Mai","Juin","Juillet","Août","Septembre","Octobre","Novembre","Décembre"],"monthsShort":["Janv","Févr","Mars","Avr","Mai","Juin","Juil","Août","Sept","Oct","Nov","Déc"],"monthInitials":["J","F","M","A","M","J","J","A","S","O","N","D"],"days":["Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi","Dimanche"],"dayInitials":["L","M","M","J","V","S","D"],"dayTitle":"{day} {n}","monthYear":"{m} {y}","dayMonth":"{n} {m}","cardDate":"{i} {date}","range":"{a} – {b}","week":"Semaine {n}","weekShort":"S{n}","weekMark":"S","weekField":"Semaine","calendar":"Calendrier","projects":"Projets","map":"Carte","undo":"Annuler","settings":"Réglages","title":"Titre","titleHint":"Votre nom","language":"Langue","paper":"Papier","papers":["Points","Carré pointillé","Carreaux","Ligne pointillée","Lignes","Uni"],"color":"Couleur","light":"Lumière","lightOn":"Clair","lightOff":"Sombre","startEmpty":"Commencer à vide","sample":"Revenir à l’exemple","wipeAsk":"Tout effacer ? Touchez encore","backupSave":"Enregistrer","backupOpen":"Ouvrir","backupAsk":"Tout remplacer ? Touchez encore","backupBad":"Ce fichier n’est pas une sauvegarde","saveFailed":"Le fichier n’a pas été enregistré","icsSave":"Exporter {y}","prevYear":"Année précédente","nextYear":"Année suivante","year":"Année","projectChange":"Projet : {x}. Changer","none":"aucun","noProject":"Sans projet","writeTask":"Écrivez ce qu’il faut faire","event":"Événement","dayStates":["À faire","Resté en attente, passe au jour suivant","Accompli"],"goalOf":"Objectif de {x}","newProject":"Nouveau projet","goalStates":["Pas commencé","En cours","Atteint"],"changeStart":"Changer le début","changeEnd":"Changer la fin","addMonth":"Ajouter au mois","addWeek":"Ajouter à la semaine","addDay":"Ajouter au jour","add":"Ajouter","open":"Ouvrir {x}","cameTrue":", est-ce arrivé ?","yes":"Oui","no":"Non","openDrawing":"Ouvrir le dessin","lineToMap":"Mettre la ligne sur la carte","hours24":"Horaire de 24 heures","dragMove":"Glissez pour déplacer","dragSize":"Étirez pour changer la durée","pens":["Encre","Première couleur","Deuxième couleur","Gomme"],"undoStroke":"Annuler le trait","drawArea":"Zone de dessin","pressure":"Pression","onlyThis":"Voir seulement {x}","showAll":"Tout voir","name":"Nom","finished":"Terminé","addTask":"Ajouter une tâche","newTask":"Nouvelle tâche","ready":"OK","edit":"Modifier","goal":"Objectif","removeGoal":"Retirer l’objectif","newGoal":"Nouvel objectif","deleteProject":"Supprimer le projet","hideTasks":"Masquer les tâches de {x}","seeTasks":"Voir les tâches de {x}","goalToKanban":"Envoyer l’objectif au kanban","toKanban":"Envoyer au kanban","changeWeek":"Changer la semaine","columns":["À faire","En cours","Fait"],"steps":["Commencer","Terminer","Rouvrir"],"what":"Quoi","editTask":"Modifier la tâche","project":"Projet","status":"État","month":"Mois","day":"Jour","hour":"Heure","length":"Durée","nothing":"Aucun","noDate":"Sans date","noWeek":"Sans semaine","noDay":"Sans jour","noHour":"Sans heure","delete":"Supprimer","newIdea":"Nouvelle idée","text":"Texte","writeHere":"Écrivez ici","spark":"Étincelle : relier deux idées","loose":"Idées isolées","centre":"Centrer","joins":"Qu’est-ce qui relie {a} et {b} ?","bridge":"Idée qui les relie","connect":"Relier","another":"Une autre paire","close":"Fermer","cancel":"Annuler","tapIdea":"Touchez l’idée à relier à {x}","effects":["Favorise","Freine","Mitigé"],"relations":["freine","avec","favorise"],"size":"Taille","sizes":["Petit","Moyen","Grand","Titre"],"type":"Type","nodeTypes":["idée","concept","action","possibilité","texte"],"directions":["Baisse","Stable","Monte"],"timeframe":"Délai","reviewWeek":"Semaine de révision","noReview":"Sans révision","review":"Revoir {w}","seeProject":"Voir le projet","toNext":"Mettre dans À faire","changeLink":"Changer la relation","habits":"Habitudes","newHabit":"Nouvelle habitude","habitKinds":["Chaque jour","Fois par semaine","Quantité par jour"],"perWeek":"{n} par semaine","habitUnit":"fois","habitCount":"Ce qui est compté","less":"Moins","more":"Plus","remove":"Retirer","about":"À propos d’Origoyomi","aboutBack":"Retour à l’agenda","version":"Version {v}","licence":"Licence MIT","foldLabel":"La date du jour sur une bande pliée en quatre : année, mois, semaine et jour","aboutTitles":["Pourquoi","Quoi","Qui","Comment","Vos données","Le nom"],"aboutTexts":["Les calendriers numériques montrent souvent l’année, le mois ou la semaine, un seul à la fois. Sur papier on voit tout ensemble, mais rien ne peut bouger. Origoyomi cherche les deux.","Un agenda personnel pour planifier votre année, avec calendrier, projets, carte d’idées et habitudes.","Créé par Alejandro Treviño (AENDOM), artiste numérique : design, programmation et art. C’était d’abord son agenda personnel ; il est open source pour que chacun puisse l’utiliser et l’adapter à sa façon.","L’année s’ouvre en mois, le mois en semaines et la semaine en jours. Quand vous vous approchez, le reste demeure visible.","Elles restent uniquement dans ce navigateur. Si vous effacez ses données, l’agenda est perdu : pensez à faire une sauvegarde de temps en temps.","折暦 se lit « origoyomi » et signifie calendrier plié : une bande de papier qui se plie en accordéon."],"date":"Date","dateLooks":["Bande","Texte","Jour","Cachée"],"order":"Ordre","orders":["Année d’abord","Jour d’abord","Mois d’abord"],"showWeek":"Afficher la semaine","appName":"Nom de l’app","marks":["Bas","Dos","Barre","Bas encré","Dos encré","Barre encrée"],"today":"Aujourd’hui","daysShort":["LUN","MAR","MER","JEU","VEN","SAM","DIM"],"yearStamp":"{y}","dayStamp":"{n} {d}","dayStampLast":"{d} {n}","monthDay":"{m} {n}","appearance":"Apparence","data":"Données","dataWhere":"Tout reste uniquement dans ce navigateur.","backup":"Sauvegarde","lastBackup":"Sauvegarde : {d}","noBackup":"Sans sauvegarde","startOver":"Recommencer","sampleText":{"Juego de la isla":"Jeu de l’île","Prototipo jugable":"Prototype jouable","Primera isla":"Première île","Lanzamiento":"Sortie","App del clima":"Appli météo","Bocetos":"Esquisses","Beta":"Bêta","En la tienda":"Dans la boutique","Charla":"Conférence","Estructura":"Plan","Dar la charla":"Donner la conférence","Ventas en consola":"Ventes sur console","Costo del motor":"Coût du moteur","Ahorros":"Économies","3 meses":"3 mois","6 meses":"6 mois","½ año":"½ an","Versión para consola":"Version console","Contratar compositora":"Engager une compositrice","Versión para celular":"Version mobile","Viento que se ve":"Un vent qui se voit","Un solo número":"Un seul chiffre suffit","Diario de desarrollo":"Journal de bord","Aprender shaders":"Apprendre les shaders","Sin enemigos":"Sans ennemis","Escribir la idea":"Rédiger l’idée","Probar los controles":"Tester les commandes","Dibujar las pantallas":"Dessiner les écrans","Ajustar el salto":"Régler le saut","Elegir íconos":"Choisir les icônes","Arreglar la cámara":"Corriger la caméra","Construir la playa":"Construire la plage","Pronóstico por hora":"Prévisions par heure","Shader del agua":"Shader de l’eau","Construir el bosque":"Construire la forêt","Probar avisos de lluvia":"Tester les alertes pluie","Esconder el tesoro":"Cacher le trésor","Colores para la lluvia":"Couleurs de la pluie","Enviar versión de prueba":"Envoyer la version test","Llamada con compositora":"Appel avec la compositrice","Elegir la canción inicial":"Choisir la chanson du titre","Nadar":"Nager","Guardar partida":"Système de sauvegarde","Probar sin conexión":"Tester hors ligne","Pantalla de título":"Écran titre","Luz de noche":"Lumière de nuit","Página de ajustes":"Page de réglages","Widget de inicio":"Widget d’accueil","Animar el bote":"Animer le bateau","Segunda isla":"Deuxième île","Prueba de batería":"Test de batterie","Grabar el tráiler":"Enregistrer la bande-annonce","Lista de ejemplos":"Liste d’exemples","Últimos errores":"Derniers bugs","Diapositivas":"Diapositives","Ensayar":"Répéter","Compartir las diapositivas":"Partager les diapositives","El bote gira mejor con menos viento.":"Le bateau tourne mieux avec moins de vent.","Probar una playa más chica.":"Essayer une plage plus petite.","Dormir bien":"Bien dormir","Ejercicio":"Exercice","Tocar guitarra":"Jouer de la guitare","Leer":"Lire","Agua":"Eau","vasos":"verres","Sin pantalla de noche":"Pas d’écran le soir"},"todayMark":"Aujourd’hui","todayMarks":["Numéro","Ligne entière"],"weekend":"Week-end","weekends":["Sans teinte","Samedi léger","Deux jours"],"fullDay":"Jour entier","closeDay":"Fermer le jour","tasks":"Tâches","notes":"Notes","drawHere":"Dessinez ici","dates":"Dates","dateTop":"En haut","dayDates":["Titre","Bande","Case"],"rules":"Lignes de séparation","ruleWidths":["Fine","Moyenne","Épaisse"],"widths":["Trait fin","Trait moyen","Trait épais"],"saveDrawing":"Télécharger le dessin","clearInk":"Tout effacer","clearAsk":"Tout effacer ?"},"de":{"lang":"Deutsch","months":["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"],"monthsShort":["Jan","Feb","Mär","Apr","Mai","Jun","Jul","Aug","Sep","Okt","Nov","Dez"],"monthInitials":["J","F","M","A","M","J","J","A","S","O","N","D"],"days":["Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag","Sonntag"],"dayInitials":["M","D","M","D","F","S","S"],"dayTitle":"{day} {n}","monthYear":"{m} {y}","dayMonth":"{n}. {m}","cardDate":"{i} {date}","range":"{a} – {b}","week":"Woche {n}","weekShort":"KW{n}","weekMark":"KW","weekField":"Woche","calendar":"Kalender","projects":"Projekte","map":"Karte","undo":"Rückgängig","settings":"Einstellungen","title":"Titel","titleHint":"Dein Name","language":"Sprache","paper":"Papier","papers":["Punkte","Punktkaro","Karo","Punktlinien","Linien","Blanko"],"color":"Farbe","light":"Licht","lightOn":"Hell","lightOff":"Dunkel","startEmpty":"Leer beginnen","sample":"Beispiel laden","wipeAsk":"Alles löschen? Nochmal tippen","backupSave":"Speichern","backupOpen":"Öffnen","backupAsk":"Alles ersetzen? Nochmal tippen","backupBad":"Diese Datei ist kein Backup","saveFailed":"Die Datei wurde nicht gespeichert","icsSave":"{y} exportieren","prevYear":"Voriges Jahr","nextYear":"Nächstes Jahr","year":"Jahr","projectChange":"Projekt: {x}. Ändern","none":"keins","noProject":"Ohne Projekt","writeTask":"Schreib, was zu tun ist","event":"Termin","dayStates":["Offen","Liegen geblieben, geht auf den nächsten Tag","Geschafft"],"goalOf":"Ziel von {x}","newProject":"Neues Projekt","goalStates":["Nicht begonnen","In Arbeit","Erreicht"],"changeStart":"Anfang ändern","changeEnd":"Ende ändern","addMonth":"Zum Monat hinzufügen","addWeek":"Zur Woche hinzufügen","addDay":"Zum Tag hinzufügen","add":"Hinzufügen","open":"{x} öffnen","cameTrue":", ist es eingetreten?","yes":"Ja","no":"Nein","openDrawing":"Zeichnung öffnen","lineToMap":"Zeile auf die Karte setzen","hours24":"24-Stunden-Plan","dragMove":"Zum Verschieben ziehen","dragSize":"Ziehen, um die Dauer zu ändern","pens":["Tinte","Erste Farbe","Zweite Farbe","Radierer"],"undoStroke":"Strich zurücknehmen","drawArea":"Zeichenfläche","pressure":"Druck","onlyThis":"Nur {x} zeigen","showAll":"Alle zeigen","name":"Name","finished":"Abgeschlossen","addTask":"Aufgabe hinzufügen","newTask":"Neue Aufgabe","ready":"Fertig","edit":"Bearbeiten","goal":"Ziel","removeGoal":"Ziel entfernen","newGoal":"Neues Ziel","deleteProject":"Projekt löschen","hideTasks":"Aufgaben von {x} ausblenden","seeTasks":"Aufgaben von {x} zeigen","goalToKanban":"Ziel ins Kanban schieben","toKanban":"Ins Kanban schieben","changeWeek":"Woche ändern","columns":["Nächstes","In Arbeit","Erledigt"],"steps":["Anfangen","Abschließen","Wieder öffnen"],"what":"Was","editTask":"Aufgabe bearbeiten","project":"Projekt","status":"Status","month":"Monat","day":"Tag","hour":"Uhrzeit","length":"Dauer","nothing":"Keins","noDate":"Ohne Datum","noWeek":"Ohne Woche","noDay":"Ohne Tag","noHour":"Ohne Uhrzeit","delete":"Löschen","newIdea":"Neue Idee","text":"Text","writeHere":"Hier schreiben","spark":"Funke: zwei Ideen verbinden","loose":"Lose Ideen","centre":"Einpassen","joins":"Was verbindet {a} und {b}?","bridge":"Idee, die sie verbindet","connect":"Verbinden","another":"Anderes Paar","close":"Schließen","cancel":"Abbrechen","tapIdea":"Tippe auf die Idee, die zu {x} gehört","effects":["Fördert","Bremst","Gemischt"],"relations":["bremst","mit","fördert"],"size":"Größe","sizes":["Klein","Mittel","Groß","Titel"],"type":"Art","nodeTypes":["Idee","Konzept","Aktion","Möglichkeit","Text"],"directions":["Sinkt","Gleich","Steigt"],"timeframe":"Zeitraum","reviewWeek":"Prüfwoche","noReview":"Ohne Prüfung","review":"Prüfen {w}","seeProject":"Projekt zeigen","toNext":"Zu Nächstes","changeLink":"Beziehung ändern","habits":"Gewohnheiten","newHabit":"Neue Gewohnheit","habitKinds":["Jeden Tag","Mal pro Woche","Menge pro Tag"],"perWeek":"{n} pro Woche","habitUnit":"Mal","habitCount":"Was gezählt wird","less":"Weniger","more":"Mehr","remove":"Entfernen","about":"Über Origoyomi","aboutBack":"Zurück zum Planer","version":"Version {v}","licence":"MIT-Lizenz","foldLabel":"Das heutige Datum auf einem vierfach gefalteten Streifen: Jahr, Monat, Woche und Tag","aboutTitles":["Warum","Was","Wer","Wie","Deine Daten","Der Name"],"aboutTexts":["Digitale Kalender zeigen meist das Jahr, den Monat oder die Woche, eins nach dem anderen. Auf Papier sieht man alles zusammen, aber nichts lässt sich verschieben. Origoyomi will beides.","Ein persönlicher Planer für dein Jahr, mit Kalender, Projekten, Ideenkarte und Gewohnheiten.","Von Alejandro Treviño (AENDOM), digitaler Künstler: Design, Programmierung und Kunst. Es begann als sein eigener Planer und ist Open Source, damit alle es nutzen und nach ihren Wünschen anpassen können.","Das Jahr öffnet sich in Monate, der Monat in Wochen und die Woche in Tage. Wenn du näher herangehst, bleibt der Rest sichtbar.","Sie bleiben nur in diesem Browser. Wenn du seine Daten löschst, ist der Planer verloren. Sichere ihn deshalb ab und zu.","折暦 wird „origoyomi“ gelesen und bedeutet gefalteter Kalender: ein Papierstreifen, der sich wie ein Akkordeon falten lässt."],"date":"Datum","dateLooks":["Streifen","Text","Tag","Aus"],"order":"Reihenfolge","orders":["Jahr zuerst","Tag zuerst","Monat zuerst"],"showWeek":"Woche zeigen","appName":"App-Name","marks":["Unten","Rücken","Leiste","Unten, Tinte","Rücken, Tinte","Leiste, Tinte"],"today":"Heute","daysShort":["MO","DI","MI","DO","FR","SA","SO"],"yearStamp":"{y}","dayStamp":"{n} {d}","dayStampLast":"{d} {n}","monthDay":"{m} {n}","appearance":"Darstellung","data":"Daten","dataWhere":"Alles bleibt nur in diesem Browser.","backup":"Backup","lastBackup":"Backup: {d}","noBackup":"Kein Backup","startOver":"Neu beginnen","sampleText":{"Juego de la isla":"Inselspiel","Prototipo jugable":"Spielbarer Prototyp","Primera isla":"Erste Insel","Lanzamiento":"Veröffentlichung","App del clima":"Wetter-App","Bocetos":"Skizzen","Beta":"Beta","En la tienda":"Im Store","Charla":"Vortrag","Estructura":"Gliederung","Dar la charla":"Vortrag halten","Ventas en consola":"Konsolenverkäufe","Costo del motor":"Engine-Gebühren","Ahorros":"Ersparnisse","3 meses":"3 Monate","6 meses":"6 Monate","½ año":"½ Jahr","Versión para consola":"Konsolenversion","Contratar compositora":"Komponistin engagieren","Versión para celular":"Handyversion","Viento que se ve":"Wind, den man sieht","Un solo número":"Eine Zahl genügt","Diario de desarrollo":"Entwicklertagebuch","Aprender shaders":"Shader lernen","Sin enemigos":"Keine Gegner","Escribir la idea":"Idee aufschreiben","Probar los controles":"Steuerung testen","Dibujar las pantallas":"Bildschirme zeichnen","Ajustar el salto":"Sprung abstimmen","Elegir íconos":"Icons wählen","Arreglar la cámara":"Kamera korrigieren","Construir la playa":"Strand bauen","Pronóstico por hora":"Stundenvorhersage","Shader del agua":"Wasser-Shader","Construir el bosque":"Wald bauen","Probar avisos de lluvia":"Regenwarnung testen","Esconder el tesoro":"Schatz verstecken","Colores para la lluvia":"Farben für Regen","Enviar versión de prueba":"Testversion senden","Llamada con compositora":"Anruf mit Komponistin","Elegir la canción inicial":"Titelmusik wählen","Nadar":"Schwimmen","Guardar partida":"Speichersystem","Probar sin conexión":"Offline testen","Pantalla de título":"Titelbildschirm","Luz de noche":"Nachtlicht","Página de ajustes":"Einstellungsseite","Widget de inicio":"Startbildschirm-Widget","Animar el bote":"Boot animieren","Segunda isla":"Zweite Insel","Prueba de batería":"Akkutest","Grabar el tráiler":"Trailer aufnehmen","Lista de ejemplos":"Liste der Beispiele","Últimos errores":"Letzte Fehler","Diapositivas":"Folien","Ensayar":"Proben","Compartir las diapositivas":"Folien teilen","El bote gira mejor con menos viento.":"Das Boot wendet besser bei weniger Wind.","Probar una playa más chica.":"Einen kleineren Strand testen.","Dormir bien":"Gut schlafen","Ejercicio":"Sport","Tocar guitarra":"Gitarre üben","Leer":"Lesen","Agua":"Wasser","vasos":"Gläser","Sin pantalla de noche":"Abends kein Bildschirm"},"todayMark":"Heute","todayMarks":["Zahl","Ganze Zeile"],"weekend":"Wochenende","weekends":["Ohne Ton","Samstag hell","Beide Tage"],"fullDay":"Ganzer Tag","closeDay":"Tag schließen","tasks":"Aufgaben","notes":"Notizen","drawHere":"Hier zeichnen","dates":"Datum","dateTop":"Oben","dayDates":["Titel","Streifen","Kästchen"],"rules":"Trennlinien","ruleWidths":["Dünn","Mittel","Dick"],"widths":["Dünner Strich","Mittlerer Strich","Dicker Strich"],"saveDrawing":"Zeichnung herunterladen","clearInk":"Alles löschen","clearAsk":"Alles löschen?"},"it":{"lang":"Italiano","months":["Gennaio","Febbraio","Marzo","Aprile","Maggio","Giugno","Luglio","Agosto","Settembre","Ottobre","Novembre","Dicembre"],"monthsShort":["Gen","Feb","Mar","Apr","Mag","Giu","Lug","Ago","Set","Ott","Nov","Dic"],"monthInitials":["G","F","M","A","M","G","L","A","S","O","N","D"],"days":["Lunedì","Martedì","Mercoledì","Giovedì","Venerdì","Sabato","Domenica"],"dayInitials":["L","M","M","G","V","S","D"],"dayTitle":"{day} {n}","monthYear":"{m} {y}","dayMonth":"{n} {m}","cardDate":"{i} {date}","range":"{a} – {b}","week":"Settimana {n}","weekShort":"S{n}","weekMark":"S","weekField":"Settimana","calendar":"Calendario","projects":"Progetti","map":"Mappa","undo":"Annulla","settings":"Impostazioni","title":"Titolo","titleHint":"Il tuo nome","language":"Lingua","paper":"Carta","papers":["Punti","Quadri a punti","Quadretti","Righe a punti","Righe","Bianca"],"color":"Colore","light":"Luce","lightOn":"Chiaro","lightOff":"Scuro","startEmpty":"Inizia vuota","sample":"Torna all’esempio","wipeAsk":"Cancellare tutto? Tocca ancora","backupSave":"Salva","backupOpen":"Apri","backupAsk":"Sostituire tutto? Tocca ancora","backupBad":"Quel file non è un backup","saveFailed":"Il file non è stato salvato","icsSave":"Esporta {y}","prevYear":"Anno precedente","nextYear":"Anno successivo","year":"Anno","projectChange":"Progetto: {x}. Cambia","none":"nessuno","noProject":"Senza progetto","writeTask":"Scrivi cosa c’è da fare","event":"Evento","dayStates":["Da fare","Rimasto in sospeso, passa al giorno dopo","Fatto"],"goalOf":"Obiettivo di {x}","newProject":"Nuovo progetto","goalStates":["Non iniziato","In corso","Raggiunto"],"changeStart":"Cambia l’inizio","changeEnd":"Cambia la fine","addMonth":"Aggiungi al mese","addWeek":"Aggiungi alla settimana","addDay":"Aggiungi al giorno","add":"Aggiungi","open":"Apri {x}","cameTrue":", si è avverato?","yes":"Sì","no":"No","openDrawing":"Apri il disegno","lineToMap":"Porta la riga sulla mappa","hours24":"Orario di 24 ore","dragMove":"Trascina per spostare","dragSize":"Allunga per cambiare la durata","pens":["Inchiostro","Primo colore","Secondo colore","Gomma"],"undoStroke":"Annulla il tratto","drawArea":"Area per disegnare","pressure":"Pressione","onlyThis":"Mostra solo {x}","showAll":"Mostra tutti","name":"Nome","finished":"Terminato","addTask":"Aggiungi un’attività","newTask":"Nuova attività","ready":"Fatto","edit":"Modifica","goal":"Obiettivo","removeGoal":"Togli l’obiettivo","newGoal":"Nuovo obiettivo","deleteProject":"Elimina il progetto","hideTasks":"Nascondi le attività di {x}","seeTasks":"Mostra le attività di {x}","goalToKanban":"Porta l’obiettivo nel kanban","toKanban":"Porta nel kanban","changeWeek":"Cambia la settimana","columns":["Prossimo","In corso","Fatto"],"steps":["Inizia","Termina","Riapri"],"what":"Cosa","editTask":"Modifica l’attività","project":"Progetto","status":"Stato","month":"Mese","day":"Giorno","hour":"Ora","length":"Durata","nothing":"Nessuno","noDate":"Senza data","noWeek":"Senza settimana","noDay":"Senza giorno","noHour":"Senza ora","delete":"Elimina","newIdea":"Nuova idea","text":"Testo","writeHere":"Scrivi qui","spark":"Scintilla: unisci due idee","loose":"Idee sciolte","centre":"Centra","joins":"Cosa unisce {a} e {b}?","bridge":"Idea che le collega","connect":"Collega","another":"Un’altra coppia","close":"Chiudi","cancel":"Annulla","tapIdea":"Tocca l’idea da collegare a {x}","effects":["Favorisce","Frena","Misto"],"relations":["frena","con","favorisce"],"size":"Dimensione","sizes":["Piccolo","Medio","Grande","Titolo"],"type":"Tipo","nodeTypes":["idea","concetto","azione","possibilità","testo"],"directions":["Scende","Uguale","Sale"],"timeframe":"Tempi","reviewWeek":"Settimana di verifica","noReview":"Senza verifica","review":"Verifica {w}","seeProject":"Vedi il progetto","toNext":"Porta in Prossimo","changeLink":"Cambia la relazione","habits":"Abitudini","newHabit":"Nuova abitudine","habitKinds":["Ogni giorno","Volte a settimana","Quantità al giorno"],"perWeek":"{n} a settimana","habitUnit":"volte","habitCount":"Cosa si conta","less":"Meno","more":"Più","remove":"Togli","about":"Informazioni su Origoyomi","aboutBack":"Torna all’agenda","version":"Versione {v}","licence":"Licenza MIT","foldLabel":"La data di oggi su una striscia piegata in quattro: anno, mese, settimana e giorno","aboutTitles":["Perché","Che cos’è","Chi","Come","I tuoi dati","Il nome"],"aboutTexts":["I calendari digitali di solito mostrano l’anno, il mese o la settimana, uno alla volta. Sulla carta si vede tutto insieme, ma niente si può spostare. Origoyomi cerca entrambe le cose.","Un’agenda personale per pianificare il tuo anno, con calendario, progetti, mappa di idee e abitudini.","La realizza Alejandro Treviño (AENDOM), artista digitale: design, programmazione e arte. È nata come sua agenda personale ed è open source, perché chiunque possa usarla e adattarla a modo suo.","L’anno si apre in mesi, il mese in settimane e la settimana in giorni. Quando ti avvicini, il resto rimane in vista.","Restano solo in questo browser. Se ne cancelli i dati, l’agenda va persa: salva una copia di tanto in tanto.","折暦 si legge «origoyomi» e significa calendario piegato: una striscia di carta che si piega a fisarmonica."],"date":"Data","dateLooks":["Striscia","Testo","Giorno","Nascosta"],"order":"Ordine","orders":["Prima l’anno","Prima il giorno","Prima il mese"],"showWeek":"Mostra la settimana","appName":"Nome dell’app","marks":["In basso","Dorso","Barra","Basso inchiostro","Dorso inchiostro","Barra inchiostro"],"today":"Oggi","daysShort":["LUN","MAR","MER","GIO","VEN","SAB","DOM"],"yearStamp":"{y}","dayStamp":"{n} {d}","dayStampLast":"{d} {n}","monthDay":"{m} {n}","appearance":"Aspetto","data":"Dati","dataWhere":"Tutto resta solo in questo browser.","backup":"Backup","lastBackup":"Backup: {d}","noBackup":"Nessun backup","startOver":"Ricominciare","sampleText":{"Juego de la isla":"Gioco dell’isola","Prototipo jugable":"Prototipo giocabile","Primera isla":"Prima isola","Lanzamiento":"Uscita","App del clima":"App meteo","Bocetos":"Schizzi","Beta":"Beta","En la tienda":"Nello store","Charla":"Conferenza","Estructura":"Scaletta","Dar la charla":"Tenere la conferenza","Ventas en consola":"Vendite su console","Costo del motor":"Costo del motore","Ahorros":"Risparmi","3 meses":"3 mesi","6 meses":"6 mesi","½ año":"½ anno","Versión para consola":"Versione per console","Contratar compositora":"Ingaggiare una compositrice","Versión para celular":"Versione per telefono","Viento que se ve":"Un vento che si vede","Un solo número":"Basta un numero","Diario de desarrollo":"Diario di sviluppo","Aprender shaders":"Imparare gli shader","Sin enemigos":"Senza nemici","Escribir la idea":"Scrivere l’idea","Probar los controles":"Provare i comandi","Dibujar las pantallas":"Disegnare le schermate","Ajustar el salto":"Regolare il salto","Elegir íconos":"Scegliere le icone","Arreglar la cámara":"Sistemare la camera","Construir la playa":"Costruire la spiaggia","Pronóstico por hora":"Previsioni orarie","Shader del agua":"Shader dell’acqua","Construir el bosque":"Costruire il bosco","Probar avisos de lluvia":"Provare gli avvisi di pioggia","Esconder el tesoro":"Nascondere il tesoro","Colores para la lluvia":"Colori per la pioggia","Enviar versión de prueba":"Inviare la versione di prova","Llamada con compositora":"Chiamata con la compositrice","Elegir la canción inicial":"Scegliere la musica iniziale","Nadar":"Nuotare","Guardar partida":"Sistema di salvataggio","Probar sin conexión":"Provare offline","Pantalla de título":"Schermata del titolo","Luz de noche":"Luce notturna","Página de ajustes":"Pagina delle impostazioni","Widget de inicio":"Widget per la home","Animar el bote":"Animare la barca","Segunda isla":"Seconda isola","Prueba de batería":"Prova della batteria","Grabar el tráiler":"Registrare il trailer","Lista de ejemplos":"Elenco degli esempi","Últimos errores":"Ultimi bug","Diapositivas":"Diapositive","Ensayar":"Fare le prove","Compartir las diapositivas":"Condividere le diapositive","El bote gira mejor con menos viento.":"La barca gira meglio con meno vento.","Probar una playa más chica.":"Provare una spiaggia più piccola.","Dormir bien":"Dormire bene","Ejercicio":"Esercizio","Tocar guitarra":"Suonare la chitarra","Leer":"Leggere","Agua":"Acqua","vasos":"bicchieri","Sin pantalla de noche":"Niente schermi la sera"},"todayMark":"Oggi","todayMarks":["Numero","Riga intera"],"weekend":"Fine settimana","weekends":["Senza tono","Sabato tenue","Due giorni"],"fullDay":"Giorno intero","closeDay":"Chiudi il giorno","tasks":"Attività","notes":"Note","drawHere":"Disegna qui","dates":"Date","dateTop":"In alto","dayDates":["Titolo","Striscia","Riquadro"],"rules":"Linee divisorie","ruleWidths":["Sottile","Media","Spessa"],"widths":["Tratto sottile","Tratto medio","Tratto spesso"],"saveDrawing":"Scarica il disegno","clearInk":"Cancella tutto","clearAsk":"Cancellare tutto?"},"ja":{"lang":"日本語","months":["1月","2月","3月","4月","5月","6月","7月","8月","9月","10月","11月","12月"],"monthsShort":["1月","2月","3月","4月","5月","6月","7月","8月","9月","10月","11月","12月"],"monthInitials":["1","2","3","4","5","6","7","8","9","10","11","12"],"days":["月曜日","火曜日","水曜日","木曜日","金曜日","土曜日","日曜日"],"dayInitials":["月","火","水","木","金","土","日"],"dayTitle":"{n}日 {day}","monthYear":"{y}年{m}","dayMonth":"{m}{n}日","cardDate":"{date}（{i}）","range":"{a} – {b}","week":"第{n}週","weekShort":"{n}週","weekMark":"週","weekField":"週","calendar":"カレンダー","projects":"プロジェクト","map":"マップ","undo":"元に戻す","settings":"設定","title":"タイトル","titleHint":"名前","language":"言語","paper":"用紙","papers":["ドット","点線方眼","方眼","点線横罫","横罫","無地"],"color":"カラー","light":"明るさ","lightOn":"ライト","lightOff":"ダーク","startEmpty":"白紙から始める","sample":"サンプルに戻す","wipeAsk":"全部消しますか？もう一度タップ","backupSave":"保存","backupOpen":"開く","backupAsk":"全部置き換えますか？もう一度タップ","backupBad":"バックアップではないファイルです","saveFailed":"ファイルは保存されませんでした","icsSave":"{y}年を書き出す","prevYear":"前の年","nextYear":"次の年","year":"年","projectChange":"プロジェクト：{x}。変更","none":"なし","noProject":"プロジェクトなし","writeTask":"やることを書く","event":"予定","dayStates":["未着手","持ち越し、翌日へ","達成"],"goalOf":"{x}の目標","newProject":"新しいプロジェクト","goalStates":["未着手","進行中","達成"],"changeStart":"開始を変更","changeEnd":"終了を変更","addMonth":"この月に追加","addWeek":"この週に追加","addDay":"この日に追加","add":"追加","open":"{x}を開く","cameTrue":"。実現しましたか？","yes":"はい","no":"いいえ","openDrawing":"絵を開く","lineToMap":"この行をマップへ","hours24":"24時間の時間軸","dragMove":"ドラッグで移動","dragSize":"伸ばして長さを変更","pens":["インク","1色目","2色目","消しゴム"],"undoStroke":"線を取り消す","drawArea":"描くスペース","pressure":"筆圧","onlyThis":"{x}だけ表示","showAll":"すべて表示","name":"名前","finished":"完了","addTask":"タスクを追加","newTask":"新しいタスク","ready":"完了","edit":"編集","goal":"目標","removeGoal":"目標を外す","newGoal":"新しい目標","deleteProject":"プロジェクトを削除","hideTasks":"{x}のタスクを隠す","seeTasks":"{x}のタスクを表示","goalToKanban":"目標をカンバンへ","toKanban":"カンバンへ","changeWeek":"週を変更","columns":["次","進行中","完了"],"steps":["始める","終える","戻す"],"what":"内容","editTask":"タスクを編集","project":"プロジェクト","status":"状態","month":"月","day":"日","hour":"時刻","length":"長さ","nothing":"なし","noDate":"日付なし","noWeek":"週なし","noDay":"日なし","noHour":"時刻なし","delete":"削除","newIdea":"新しいアイデア","text":"テキスト","writeHere":"ここに書く","spark":"ひらめき：2つのアイデアをつなぐ","loose":"つながっていないアイデア","centre":"全体を表示","joins":"{a}と{b}をつなぐものは？","bridge":"つなぐアイデア","connect":"つなぐ","another":"別の組み合わせ","close":"閉じる","cancel":"キャンセル","tapIdea":"{x}とつなぐアイデアをタップ","effects":["後押し","妨げ","両方"],"relations":["が妨げる→","と","が後押し→"],"size":"サイズ","sizes":["小","中","大","見出し"],"type":"種類","nodeTypes":["アイデア","コンセプト","行動","可能性","テキスト"],"directions":["下がる","同じ","上がる"],"timeframe":"期間","reviewWeek":"見直す週","noReview":"見直しなし","review":"{w}に見直す","seeProject":"プロジェクトを見る","toNext":"「次」へ送る","changeLink":"関係を変更","habits":"習慣","newHabit":"新しい習慣","habitKinds":["毎日","週に何回か","1日の量"],"perWeek":"週{n}回","habitUnit":"回","habitCount":"数えるもの","less":"減らす","more":"増やす","remove":"外す","about":"Origoyomiについて","aboutBack":"手帳に戻る","version":"バージョン {v}","licence":"MITライセンス","foldLabel":"四つに折った帯に示した今日の日付：年、月、週、日","aboutTitles":["なぜ","何か","だれが","しくみ","データ","名前"],"aboutTexts":["デジタルのカレンダーは、年・月・週をひとつずつ表示するものがほとんどです。紙ならすべてを一度に見られますが、書いたものは動かせません。Origoyomiはその両方を目指しています。","一年を計画するための個人用の手帳です。カレンダー、プロジェクト、アイデアのマップ、習慣があります。","デザイン、プログラミング、アートを手がけるデジタルアーティスト、アレハンドロ・トレビーニョ（AENDOM）が作っています。自分用の手帳として始まり、だれでも自由に使い、作り変えられるようにオープンソースにしています。","年は月へ、月は週へ、週は日へと開きます。近づいても、ほかの部分は見えたままです。","このブラウザーの中だけに保存されます。ブラウザーのデータを消すと手帳も消えるので、ときどきバックアップを保存してください。","折暦は「おりごよみ」と読みます。折りたたむ暦のことで、一枚の細長い紙を蛇腹に折ったものです。"],"date":"日付","dateLooks":["折り","文字","日","なし"],"order":"順序","orders":["年から","日から","月から"],"showWeek":"週を表示","appName":"アプリ名","marks":["下","背","上","墨の下","墨の背","墨の上"],"today":"今日","daysShort":["月","火","水","木","金","土","日"],"yearStamp":"{y}年","dayStamp":"{n}日 {d}","dayStampLast":"{n}日 {d}","monthDay":"{m}{n}日","appearance":"外観","data":"データ","dataWhere":"すべてこのブラウザーの中だけに保存されます。","backup":"バックアップ","lastBackup":"保存：{d}","noBackup":"未保存","startOver":"やり直す","sampleText":{"Juego de la isla":"島のゲーム","Prototipo jugable":"遊べる試作","Primera isla":"最初の島","Lanzamiento":"発売","App del clima":"天気アプリ","Bocetos":"下描き","Beta":"ベータ版","En la tienda":"ストア公開","Charla":"登壇","Estructura":"構成","Dar la charla":"本番","Ventas en consola":"家庭用機の売上","Costo del motor":"エンジンの料金","Ahorros":"貯金","3 meses":"3か月","6 meses":"6か月","½ año":"半年","Versión para consola":"家庭用機版","Contratar compositora":"作曲家に頼む","Versión para celular":"スマホ版","Viento que se ve":"目に見える風","Un solo número":"数字はひとつ","Diario de desarrollo":"開発日記","Aprender shaders":"シェーダーを学ぶ","Sin enemigos":"敵はいない","Escribir la idea":"企画を書く","Probar los controles":"操作を試す","Dibujar las pantallas":"画面を描く","Ajustar el salto":"ジャンプの調整","Elegir íconos":"アイコンを選ぶ","Arreglar la cámara":"カメラの修正","Construir la playa":"浜辺を作る","Pronóstico por hora":"1時間ごとの予報","Shader del agua":"水のシェーダー","Construir el bosque":"森を作る","Probar avisos de lluvia":"雨の通知を試す","Esconder el tesoro":"宝を隠す","Colores para la lluvia":"雨の色","Enviar versión de prueba":"テスト版を送る","Llamada con compositora":"作曲家と電話","Elegir la canción inicial":"タイトル曲を選ぶ","Nadar":"泳ぐ","Guardar partida":"セーブ機能","Probar sin conexión":"オフラインで試す","Pantalla de título":"タイトル画面","Luz de noche":"夜の明かり","Página de ajustes":"設定画面","Widget de inicio":"ホームのウィジェット","Animar el bote":"船を動かす","Segunda isla":"二つ目の島","Prueba de batería":"電池のテスト","Grabar el tráiler":"予告編を録る","Lista de ejemplos":"例のリスト","Últimos errores":"最後のバグ","Diapositivas":"スライド","Ensayar":"リハーサル","Compartir las diapositivas":"スライドを共有","El bote gira mejor con menos viento.":"風が弱い方が船は曲がりやすい。","Probar una playa más chica.":"浜辺を小さくしてみる。","Dormir bien":"よく眠る","Ejercicio":"運動","Tocar guitarra":"ギターの練習","Leer":"読書","Agua":"水","vasos":"杯","Sin pantalla de noche":"夜は画面を見ない"},"todayMark":"今日","todayMarks":["数字","行全体"],"weekend":"週末","weekends":["なし","土曜は淡く","土日とも"],"fullDay":"一日を開く","closeDay":"一日を閉じる","tasks":"タスク","notes":"メモ","drawHere":"ここに描く","dates":"日付","dateTop":"上部","dayDates":["見出し","帯","四角"],"rules":"仕切り線","ruleWidths":["細い","普通","太い"],"widths":["細い線","普通の線","太い線"],"saveDrawing":"絵を保存","clearInk":"すべて消す","clearAsk":"すべて消しますか？"}};
+const LANGS = {"es":{"lang":"Español","months":["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"],"monthsShort":["Ene","Feb","Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov","Dic"],"monthInitials":["E","F","M","A","M","J","J","A","S","O","N","D"],"days":["Lunes","Martes","Miércoles","Jueves","Viernes","Sábado","Domingo"],"dayInitials":["L","M","M","J","V","S","D"],"dayTitle":"{day} {n}","monthYear":"{m} {y}","dayMonth":"{n} {m}","cardDate":"{i} {date}","range":"{a} a {b}","week":"Semana {n}","weekShort":"S{n}","weekMark":"S","weekField":"Semana","calendar":"Calendario","projects":"Proyectos","map":"Mapa","undo":"Deshacer","settings":"Ajustes","title":"Título","titleHint":"Tu nombre","language":"Idioma","paper":"Papel","papers":["Puntos","Cuadro punteado","Cuadros","Línea punteada","Líneas","Liso"],"color":"Color","light":"Luz","lightOn":"Claro","lightOff":"Oscuro","startEmpty":"Empezar vacía","sample":"Volver al ejemplo","wipeAsk":"¿Borrar todo? Toca otra vez","backupSave":"Guardar","backupOpen":"Abrir","backupAsk":"¿Reemplazar todo? Toca otra vez","backupBad":"Ese archivo no es un respaldo","saveFailed":"No se guardó el archivo","icsSave":"Exportar {y}","prevYear":"Año anterior","nextYear":"Año siguiente","year":"Año","projectChange":"Proyecto: {x}. Cambiar","none":"ninguno","noProject":"Sin proyecto","writeTask":"Escribe qué hay que hacer","event":"Evento","dayStates":["Por atender","Quedó pendiente, pasa al siguiente día","Logrado"],"goalOf":"Meta de {x}","newProject":"Nuevo proyecto","goalStates":["Sin empezar","En curso","Lograda"],"changeStart":"Cambiar inicio","changeEnd":"Cambiar fin","addMonth":"Agregar al mes","addWeek":"Agregar a la semana","addDay":"Agregar al día","add":"Agregar","open":"Abrir {x}","cameTrue":", ¿se cumplió?","yes":"Sí","no":"No","openDrawing":"Abrir el dibujo","lineToMap":"Llevar la línea al mapa","hours24":"Horario de 24 horas","dragMove":"Arrastra para mover","dragSize":"Estira para cambiar la duración","pens":["Tinta","Primer color","Segundo color","Goma"],"undoStroke":"Deshacer trazo","drawArea":"Área para dibujar","pressure":"Presión","onlyThis":"Ver solo {x}","showAll":"Ver todos","name":"Nombre","finished":"Terminado","addTask":"Agregar tarea","newTask":"Nueva tarea","ready":"Listo","edit":"Editar","goal":"Meta","removeGoal":"Quitar meta","newGoal":"Nueva meta","deleteProject":"Borrar proyecto","hideTasks":"Ocultar tareas de {x}","seeTasks":"Ver tareas de {x}","goalToKanban":"Pasar la meta al kanban","toKanban":"Pasar al kanban","changeWeek":"Cambiar semana","columns":["Siguiente","Haciendo","Hecho"],"steps":["Empezar","Terminar","Reabrir"],"what":"Qué","editTask":"Editar tarea","project":"Proyecto","status":"Estado","month":"Mes","day":"Día","hour":"Hora","length":"Duración","nothing":"Ninguno","noDate":"Sin fecha","noWeek":"Sin semana","noDay":"Sin día","noHour":"Sin hora","delete":"Borrar","newIdea":"Nueva idea","text":"Texto","writeHere":"Escribe aquí","spark":"Chispa: unir dos ideas","loose":"Ideas sueltas","centre":"Centrar","joins":"¿Qué une {a} con {b}?","bridge":"Idea que las conecta","connect":"Conectar","another":"Otra pareja","close":"Cerrar","cancel":"Cancelar","tapIdea":"Toca la idea que se conecta con {x}","effects":["Favorece","Frena","Mixto"],"relations":["frena","con","favorece"],"size":"Tamaño","sizes":["Chico","Mediano","Grande","Título"],"type":"Tipo","nodeTypes":["idea","concepto","acción","posibilidad","texto"],"directions":["Baja","Igual","Sube"],"timeframe":"Plazo","reviewWeek":"Semana de revisión","noReview":"Sin revisión","review":"Revisar {w}","seeProject":"Ver proyecto","toNext":"Llevar a Siguiente","changeLink":"Cambiar relación","habits":"Hábitos","newHabit":"Nuevo hábito","habitKinds":["Cada día","Veces por semana","Cantidad al día"],"perWeek":"{n} por semana","habitUnit":"veces","habitCount":"Qué se cuenta","less":"Menos","more":"Más","remove":"Quitar","about":"Acerca de Origoyomi","aboutBack":"Volver a la agenda","version":"Versión {v}","licence":"Licencia MIT","foldLabel":"La fecha de hoy en una tira doblada en cuatro: año, mes, semana y día","aboutTitles":["Por qué","Qué es","Quién","Cómo","Tus datos","El nombre"],"aboutTexts":["Los calendarios digitales suelen mostrar el año, el mes o la semana, de uno en uno. En papel se ve todo junto, pero nada se puede mover. Origoyomi busca las dos cosas.","Una agenda personal para planear tu año, con calendario, proyectos, mapa de ideas y hábitos.","La hace Alejandro Treviño (AENDOM), artista digital: diseño, programación y arte. Nació como su agenda personal y es open source para que cualquiera pueda usarla y adaptarla a su manera.","El año se abre en meses, el mes en semanas y la semana en días. Al acercarte, lo demás sigue a la vista.","Se guardan solo en este navegador. Si borras sus datos, la agenda se pierde, así que guarda un respaldo de vez en cuando.","折暦 se lee «origoyomi» y significa calendario plegado: una tira de papel que se dobla como acordeón."],"date":"Fecha","dateLooks":["Tira","Texto","Día","Oculta"],"order":"Orden","orders":["Año primero","Día primero","Mes primero"],"showWeek":"Mostrar la semana","appName":"Nombre de la app","marks":["Al pie","Lomo","Barra","Pie en tinta","Lomo en tinta","Barra en tinta"],"today":"Hoy","daysShort":["LUN","MAR","MIÉ","JUE","VIE","SÁB","DOM"],"yearStamp":"{y}","dayStamp":"{n} {d}","dayStampLast":"{d} {n}","monthDay":"{m} {n}","appearance":"Apariencia","data":"Datos","dataWhere":"Todo se guarda solo en este navegador.","backup":"Respaldo","lastBackup":"Respaldo: {d}","noBackup":"Sin respaldo","startOver":"Empezar de nuevo","todayMark":"Hoy","todayMarks":["Número","Todo el renglón"],"weekend":"Semana inglesa","weekends":["Sin tono","Sábado suave","Completa"],"fullDay":"Día completo","closeDay":"Cerrar día","tasks":"Tareas","notes":"Notas","drawHere":"Dibuja aquí","dates":"Fechas","dateTop":"Arriba","dayDates":["Título","Tira","Caja"],"rules":"Líneas divisorias","ruleWidths":["Fina","Media","Gruesa"],"widths":["Trazo fino","Trazo medio","Trazo grueso"],"saveDrawing":"Descargar el dibujo","clearInk":"Borrar todo","clearAsk":"¿Borrar todo?","cover":"Portada","opens":"Al abrir","projectCount":["{n} proyecto","{n} proyectos"],"goalCount":["{n} meta","{n} metas"],"pendingCount":["{n} pendiente","{n} pendientes"]},"en":{"lang":"English","months":["January","February","March","April","May","June","July","August","September","October","November","December"],"monthsShort":["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],"monthInitials":["J","F","M","A","M","J","J","A","S","O","N","D"],"days":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"dayInitials":["M","T","W","T","F","S","S"],"dayTitle":"{day} {n}","monthYear":"{m} {y}","dayMonth":"{n} {m}","cardDate":"{i} {date}","range":"{a} – {b}","week":"Week {n}","weekShort":"W{n}","weekMark":"W","weekField":"Week","calendar":"Calendar","projects":"Projects","map":"Map","undo":"Undo","settings":"Settings","title":"Title","titleHint":"Your name","language":"Language","paper":"Paper","papers":["Dots","Dotted grid","Grid","Dotted lines","Lines","Blank"],"color":"Colour","light":"Light","lightOn":"Light","lightOff":"Dark","startEmpty":"Start empty","sample":"Back to the example","wipeAsk":"Erase everything? Tap again","backupSave":"Save","backupOpen":"Open","backupAsk":"Replace everything? Tap again","backupBad":"That file is not a backup","saveFailed":"The file was not saved","icsSave":"Export {y}","prevYear":"Previous year","nextYear":"Next year","year":"Year","projectChange":"Project: {x}. Change","none":"none","noProject":"No project","writeTask":"Write what needs doing","event":"Event","dayStates":["Needs attention","Left pending, moves to the next day","Achieved"],"goalOf":"Goal of {x}","newProject":"New project","goalStates":["Not started","In progress","Reached"],"changeStart":"Change the start","changeEnd":"Change the end","addMonth":"Add to the month","addWeek":"Add to the week","addDay":"Add to the day","add":"Add","open":"Open {x}","cameTrue":", did it happen?","yes":"Yes","no":"No","openDrawing":"Open the drawing","lineToMap":"Take this line to the map","hours24":"24-hour timetable","dragMove":"Drag to move","dragSize":"Stretch to change the length","pens":["Ink","First colour","Second colour","Eraser"],"undoStroke":"Undo stroke","drawArea":"Drawing area","pressure":"Pressure","onlyThis":"Show only {x}","showAll":"Show all","name":"Name","finished":"Finished","addTask":"Add a task","newTask":"New task","ready":"Done","edit":"Edit","goal":"Goal","removeGoal":"Remove goal","newGoal":"New goal","deleteProject":"Delete project","hideTasks":"Hide tasks of {x}","seeTasks":"Show tasks of {x}","goalToKanban":"Send the goal to the kanban","toKanban":"Send to the kanban","changeWeek":"Change the week","columns":["Next","Doing","Done"],"steps":["Start","Finish","Reopen"],"what":"What","editTask":"Edit task","project":"Project","status":"Status","month":"Month","day":"Day","hour":"Time","length":"Length","nothing":"None","noDate":"No date","noWeek":"No week","noDay":"No day","noHour":"No time","delete":"Delete","newIdea":"New idea","text":"Text","writeHere":"Write here","spark":"Spark: join two ideas","loose":"Loose ideas","centre":"Fit to view","joins":"What joins {a} and {b}?","bridge":"Idea that connects them","connect":"Connect","another":"Another pair","close":"Close","cancel":"Cancel","tapIdea":"Tap the idea that connects with {x}","effects":["Helps","Hinders","Mixed"],"relations":["hinders","with","helps"],"size":"Size","sizes":["Small","Medium","Large","Title"],"type":"Type","nodeTypes":["idea","concept","action","possibility","text"],"directions":["Goes down","Same","Goes up"],"timeframe":"When","reviewWeek":"Review week","noReview":"No review","review":"Review {w}","seeProject":"See project","toNext":"Take to Next","changeLink":"Change the relation","habits":"Habits","newHabit":"New habit","habitKinds":["Every day","Times a week","Amount a day"],"perWeek":"{n} a week","habitUnit":"times","habitCount":"What is counted","less":"Less","more":"More","remove":"Remove","about":"About Origoyomi","aboutBack":"Back to the planner","version":"Version {v}","licence":"MIT license","foldLabel":"Today’s date on a strip folded in four: year, month, week and day","aboutTitles":["Why","What","Who","How","Your data","The name"],"aboutTexts":["Digital calendars tend to show the year, the month or the week, one at a time. Paper shows it all together, but nothing on it can move. Origoyomi aims for both.","A personal planner for your year, with a calendar, projects, a map of ideas and habits.","Made by Alejandro Treviño (AENDOM), digital artist: design, programming and art. It began as his own planner and is open source, so that anyone can use it and make it their own.","The year opens into months, the month into weeks and the week into days. As you move closer, the rest stays in sight.","It stays in this browser only. If you clear the browser’s data, the planner is lost, so save a backup now and then.","折暦 is read “origoyomi” and means folded calendar: a strip of paper that folds like an accordion."],"date":"Date","dateLooks":["Strip","Text","Day","Hidden"],"order":"Order","orders":["Year first","Day first","Month first"],"showWeek":"Show the week","appName":"App name","marks":["Foot","Spine","Bar","Ink foot","Ink spine","Ink bar"],"today":"Today","daysShort":["MON","TUE","WED","THU","FRI","SAT","SUN"],"yearStamp":"{y}","dayStamp":"{n} {d}","dayStampLast":"{d} {n}","monthDay":"{m} {n}","appearance":"Appearance","data":"Data","dataWhere":"Everything is kept in this browser only.","backup":"Backup","lastBackup":"Backup: {d}","noBackup":"No backup","startOver":"Start over","sampleText":{"Juego de la isla":"Island game","Prototipo jugable":"Playable prototype","Primera isla":"First island","Lanzamiento":"Release","App del clima":"Weather app","Bocetos":"Sketches","Beta":"Beta","En la tienda":"In the store","Charla":"Conference talk","Estructura":"Outline","Dar la charla":"Give the talk","Ventas en consola":"Console sales","Costo del motor":"Engine fees","Ahorros":"Savings","3 meses":"3 months","6 meses":"6 months","½ año":"½ year","Versión para consola":"Console version","Contratar compositora":"Hire a composer","Versión para celular":"Phone version","Viento que se ve":"Wind you can see","Un solo número":"One number is enough","Diario de desarrollo":"Dev diary","Aprender shaders":"Learn shaders","Sin enemigos":"No enemies","Escribir la idea":"Write the pitch","Probar los controles":"Test the controls","Dibujar las pantallas":"Draw the screens","Ajustar el salto":"Tune the jump","Elegir íconos":"Choose icons","Arreglar la cámara":"Fix the camera","Construir la playa":"Build the beach","Pronóstico por hora":"Hourly forecast","Shader del agua":"Water shader","Construir el bosque":"Build the forest","Probar avisos de lluvia":"Test rain alerts","Esconder el tesoro":"Hide the treasure","Colores para la lluvia":"Colours for rain","Enviar versión de prueba":"Send build to testers","Llamada con compositora":"Call with composer","Elegir la canción inicial":"Pick the title song","Nadar":"Swim","Guardar partida":"Save system","Probar sin conexión":"Test offline","Pantalla de título":"Title screen","Luz de noche":"Night lighting","Página de ajustes":"Settings page","Widget de inicio":"Home screen widget","Animar el bote":"Animate the boat","Segunda isla":"Second island","Prueba de batería":"Battery test","Grabar el tráiler":"Record the trailer","Lista de ejemplos":"List of examples","Últimos errores":"Last bugs","Diapositivas":"Slides","Ensayar":"Rehearse","Compartir las diapositivas":"Share the slides","El bote gira mejor con menos viento.":"The boat turns better with less wind.","Probar una playa más chica.":"Try a smaller beach.","Dormir bien":"Sleep well","Ejercicio":"Exercise","Tocar guitarra":"Practise guitar","Leer":"Read","Agua":"Water","vasos":"glasses","Sin pantalla de noche":"No screens at night"},"todayMark":"Today","todayMarks":["Number","Whole row"],"weekend":"Weekend","weekends":["No shade","Soft Saturday","Both days"],"fullDay":"Full day","closeDay":"Close day","tasks":"Tasks","notes":"Notes","drawHere":"Draw here","dates":"Dates","dateTop":"At the top","dayDates":["Title","Strip","Box"],"rules":"Dividing lines","ruleWidths":["Thin","Medium","Thick"],"widths":["Thin line","Medium line","Thick line"],"saveDrawing":"Download the drawing","clearInk":"Erase everything","clearAsk":"Erase everything?","cover":"Cover","opens":"Opens on","projectCount":["{n} project","{n} projects"],"goalCount":["{n} goal","{n} goals"],"pendingCount":["{n} to do","{n} to do"]},"fr":{"lang":"Français","months":["Janvier","Février","Mars","Avril","Mai","Juin","Juillet","Août","Septembre","Octobre","Novembre","Décembre"],"monthsShort":["Janv","Févr","Mars","Avr","Mai","Juin","Juil","Août","Sept","Oct","Nov","Déc"],"monthInitials":["J","F","M","A","M","J","J","A","S","O","N","D"],"days":["Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi","Dimanche"],"dayInitials":["L","M","M","J","V","S","D"],"dayTitle":"{day} {n}","monthYear":"{m} {y}","dayMonth":"{n} {m}","cardDate":"{i} {date}","range":"{a} – {b}","week":"Semaine {n}","weekShort":"S{n}","weekMark":"S","weekField":"Semaine","calendar":"Calendrier","projects":"Projets","map":"Carte","undo":"Annuler","settings":"Réglages","title":"Titre","titleHint":"Votre nom","language":"Langue","paper":"Papier","papers":["Points","Carré pointillé","Carreaux","Ligne pointillée","Lignes","Uni"],"color":"Couleur","light":"Lumière","lightOn":"Clair","lightOff":"Sombre","startEmpty":"Commencer à vide","sample":"Revenir à l’exemple","wipeAsk":"Tout effacer ? Touchez encore","backupSave":"Enregistrer","backupOpen":"Ouvrir","backupAsk":"Tout remplacer ? Touchez encore","backupBad":"Ce fichier n’est pas une sauvegarde","saveFailed":"Le fichier n’a pas été enregistré","icsSave":"Exporter {y}","prevYear":"Année précédente","nextYear":"Année suivante","year":"Année","projectChange":"Projet : {x}. Changer","none":"aucun","noProject":"Sans projet","writeTask":"Écrivez ce qu’il faut faire","event":"Événement","dayStates":["À faire","Resté en attente, passe au jour suivant","Accompli"],"goalOf":"Objectif de {x}","newProject":"Nouveau projet","goalStates":["Pas commencé","En cours","Atteint"],"changeStart":"Changer le début","changeEnd":"Changer la fin","addMonth":"Ajouter au mois","addWeek":"Ajouter à la semaine","addDay":"Ajouter au jour","add":"Ajouter","open":"Ouvrir {x}","cameTrue":", est-ce arrivé ?","yes":"Oui","no":"Non","openDrawing":"Ouvrir le dessin","lineToMap":"Mettre la ligne sur la carte","hours24":"Horaire de 24 heures","dragMove":"Glissez pour déplacer","dragSize":"Étirez pour changer la durée","pens":["Encre","Première couleur","Deuxième couleur","Gomme"],"undoStroke":"Annuler le trait","drawArea":"Zone de dessin","pressure":"Pression","onlyThis":"Voir seulement {x}","showAll":"Tout voir","name":"Nom","finished":"Terminé","addTask":"Ajouter une tâche","newTask":"Nouvelle tâche","ready":"OK","edit":"Modifier","goal":"Objectif","removeGoal":"Retirer l’objectif","newGoal":"Nouvel objectif","deleteProject":"Supprimer le projet","hideTasks":"Masquer les tâches de {x}","seeTasks":"Voir les tâches de {x}","goalToKanban":"Envoyer l’objectif au kanban","toKanban":"Envoyer au kanban","changeWeek":"Changer la semaine","columns":["À faire","En cours","Fait"],"steps":["Commencer","Terminer","Rouvrir"],"what":"Quoi","editTask":"Modifier la tâche","project":"Projet","status":"État","month":"Mois","day":"Jour","hour":"Heure","length":"Durée","nothing":"Aucun","noDate":"Sans date","noWeek":"Sans semaine","noDay":"Sans jour","noHour":"Sans heure","delete":"Supprimer","newIdea":"Nouvelle idée","text":"Texte","writeHere":"Écrivez ici","spark":"Étincelle : relier deux idées","loose":"Idées isolées","centre":"Centrer","joins":"Qu’est-ce qui relie {a} et {b} ?","bridge":"Idée qui les relie","connect":"Relier","another":"Une autre paire","close":"Fermer","cancel":"Annuler","tapIdea":"Touchez l’idée à relier à {x}","effects":["Favorise","Freine","Mitigé"],"relations":["freine","avec","favorise"],"size":"Taille","sizes":["Petit","Moyen","Grand","Titre"],"type":"Type","nodeTypes":["idée","concept","action","possibilité","texte"],"directions":["Baisse","Stable","Monte"],"timeframe":"Délai","reviewWeek":"Semaine de révision","noReview":"Sans révision","review":"Revoir {w}","seeProject":"Voir le projet","toNext":"Mettre dans À faire","changeLink":"Changer la relation","habits":"Habitudes","newHabit":"Nouvelle habitude","habitKinds":["Chaque jour","Fois par semaine","Quantité par jour"],"perWeek":"{n} par semaine","habitUnit":"fois","habitCount":"Ce qui est compté","less":"Moins","more":"Plus","remove":"Retirer","about":"À propos d’Origoyomi","aboutBack":"Retour à l’agenda","version":"Version {v}","licence":"Licence MIT","foldLabel":"La date du jour sur une bande pliée en quatre : année, mois, semaine et jour","aboutTitles":["Pourquoi","Quoi","Qui","Comment","Vos données","Le nom"],"aboutTexts":["Les calendriers numériques montrent souvent l’année, le mois ou la semaine, un seul à la fois. Sur papier on voit tout ensemble, mais rien ne peut bouger. Origoyomi cherche les deux.","Un agenda personnel pour planifier votre année, avec calendrier, projets, carte d’idées et habitudes.","Créé par Alejandro Treviño (AENDOM), artiste numérique : design, programmation et art. C’était d’abord son agenda personnel ; il est open source pour que chacun puisse l’utiliser et l’adapter à sa façon.","L’année s’ouvre en mois, le mois en semaines et la semaine en jours. Quand vous vous approchez, le reste demeure visible.","Elles restent uniquement dans ce navigateur. Si vous effacez ses données, l’agenda est perdu : pensez à faire une sauvegarde de temps en temps.","折暦 se lit « origoyomi » et signifie calendrier plié : une bande de papier qui se plie en accordéon."],"date":"Date","dateLooks":["Bande","Texte","Jour","Cachée"],"order":"Ordre","orders":["Année d’abord","Jour d’abord","Mois d’abord"],"showWeek":"Afficher la semaine","appName":"Nom de l’app","marks":["Bas","Dos","Barre","Bas encré","Dos encré","Barre encrée"],"today":"Aujourd’hui","daysShort":["LUN","MAR","MER","JEU","VEN","SAM","DIM"],"yearStamp":"{y}","dayStamp":"{n} {d}","dayStampLast":"{d} {n}","monthDay":"{m} {n}","appearance":"Apparence","data":"Données","dataWhere":"Tout reste uniquement dans ce navigateur.","backup":"Sauvegarde","lastBackup":"Sauvegarde : {d}","noBackup":"Sans sauvegarde","startOver":"Recommencer","sampleText":{"Juego de la isla":"Jeu de l’île","Prototipo jugable":"Prototype jouable","Primera isla":"Première île","Lanzamiento":"Sortie","App del clima":"Appli météo","Bocetos":"Esquisses","Beta":"Bêta","En la tienda":"Dans la boutique","Charla":"Conférence","Estructura":"Plan","Dar la charla":"Donner la conférence","Ventas en consola":"Ventes sur console","Costo del motor":"Coût du moteur","Ahorros":"Économies","3 meses":"3 mois","6 meses":"6 mois","½ año":"½ an","Versión para consola":"Version console","Contratar compositora":"Engager une compositrice","Versión para celular":"Version mobile","Viento que se ve":"Un vent qui se voit","Un solo número":"Un seul chiffre suffit","Diario de desarrollo":"Journal de bord","Aprender shaders":"Apprendre les shaders","Sin enemigos":"Sans ennemis","Escribir la idea":"Rédiger l’idée","Probar los controles":"Tester les commandes","Dibujar las pantallas":"Dessiner les écrans","Ajustar el salto":"Régler le saut","Elegir íconos":"Choisir les icônes","Arreglar la cámara":"Corriger la caméra","Construir la playa":"Construire la plage","Pronóstico por hora":"Prévisions par heure","Shader del agua":"Shader de l’eau","Construir el bosque":"Construire la forêt","Probar avisos de lluvia":"Tester les alertes pluie","Esconder el tesoro":"Cacher le trésor","Colores para la lluvia":"Couleurs de la pluie","Enviar versión de prueba":"Envoyer la version test","Llamada con compositora":"Appel avec la compositrice","Elegir la canción inicial":"Choisir la chanson du titre","Nadar":"Nager","Guardar partida":"Système de sauvegarde","Probar sin conexión":"Tester hors ligne","Pantalla de título":"Écran titre","Luz de noche":"Lumière de nuit","Página de ajustes":"Page de réglages","Widget de inicio":"Widget d’accueil","Animar el bote":"Animer le bateau","Segunda isla":"Deuxième île","Prueba de batería":"Test de batterie","Grabar el tráiler":"Enregistrer la bande-annonce","Lista de ejemplos":"Liste d’exemples","Últimos errores":"Derniers bugs","Diapositivas":"Diapositives","Ensayar":"Répéter","Compartir las diapositivas":"Partager les diapositives","El bote gira mejor con menos viento.":"Le bateau tourne mieux avec moins de vent.","Probar una playa más chica.":"Essayer une plage plus petite.","Dormir bien":"Bien dormir","Ejercicio":"Exercice","Tocar guitarra":"Jouer de la guitare","Leer":"Lire","Agua":"Eau","vasos":"verres","Sin pantalla de noche":"Pas d’écran le soir"},"todayMark":"Aujourd’hui","todayMarks":["Numéro","Ligne entière"],"weekend":"Week-end","weekends":["Sans teinte","Samedi léger","Deux jours"],"fullDay":"Jour entier","closeDay":"Fermer le jour","tasks":"Tâches","notes":"Notes","drawHere":"Dessinez ici","dates":"Dates","dateTop":"En haut","dayDates":["Titre","Bande","Case"],"rules":"Lignes de séparation","ruleWidths":["Fine","Moyenne","Épaisse"],"widths":["Trait fin","Trait moyen","Trait épais"],"saveDrawing":"Télécharger le dessin","clearInk":"Tout effacer","clearAsk":"Tout effacer ?","cover":"Couverture","opens":"À l’ouverture","projectCount":["{n} projet","{n} projets"],"goalCount":["{n} objectif","{n} objectifs"],"pendingCount":["{n} à faire","{n} à faire"]},"de":{"lang":"Deutsch","months":["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"],"monthsShort":["Jan","Feb","Mär","Apr","Mai","Jun","Jul","Aug","Sep","Okt","Nov","Dez"],"monthInitials":["J","F","M","A","M","J","J","A","S","O","N","D"],"days":["Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag","Sonntag"],"dayInitials":["M","D","M","D","F","S","S"],"dayTitle":"{day} {n}","monthYear":"{m} {y}","dayMonth":"{n}. {m}","cardDate":"{i} {date}","range":"{a} – {b}","week":"Woche {n}","weekShort":"KW{n}","weekMark":"KW","weekField":"Woche","calendar":"Kalender","projects":"Projekte","map":"Karte","undo":"Rückgängig","settings":"Einstellungen","title":"Titel","titleHint":"Dein Name","language":"Sprache","paper":"Papier","papers":["Punkte","Punktkaro","Karo","Punktlinien","Linien","Blanko"],"color":"Farbe","light":"Licht","lightOn":"Hell","lightOff":"Dunkel","startEmpty":"Leer beginnen","sample":"Beispiel laden","wipeAsk":"Alles löschen? Nochmal tippen","backupSave":"Speichern","backupOpen":"Öffnen","backupAsk":"Alles ersetzen? Nochmal tippen","backupBad":"Diese Datei ist kein Backup","saveFailed":"Die Datei wurde nicht gespeichert","icsSave":"{y} exportieren","prevYear":"Voriges Jahr","nextYear":"Nächstes Jahr","year":"Jahr","projectChange":"Projekt: {x}. Ändern","none":"keins","noProject":"Ohne Projekt","writeTask":"Schreib, was zu tun ist","event":"Termin","dayStates":["Offen","Liegen geblieben, geht auf den nächsten Tag","Geschafft"],"goalOf":"Ziel von {x}","newProject":"Neues Projekt","goalStates":["Nicht begonnen","In Arbeit","Erreicht"],"changeStart":"Anfang ändern","changeEnd":"Ende ändern","addMonth":"Zum Monat hinzufügen","addWeek":"Zur Woche hinzufügen","addDay":"Zum Tag hinzufügen","add":"Hinzufügen","open":"{x} öffnen","cameTrue":", ist es eingetreten?","yes":"Ja","no":"Nein","openDrawing":"Zeichnung öffnen","lineToMap":"Zeile auf die Karte setzen","hours24":"24-Stunden-Plan","dragMove":"Zum Verschieben ziehen","dragSize":"Ziehen, um die Dauer zu ändern","pens":["Tinte","Erste Farbe","Zweite Farbe","Radierer"],"undoStroke":"Strich zurücknehmen","drawArea":"Zeichenfläche","pressure":"Druck","onlyThis":"Nur {x} zeigen","showAll":"Alle zeigen","name":"Name","finished":"Abgeschlossen","addTask":"Aufgabe hinzufügen","newTask":"Neue Aufgabe","ready":"Fertig","edit":"Bearbeiten","goal":"Ziel","removeGoal":"Ziel entfernen","newGoal":"Neues Ziel","deleteProject":"Projekt löschen","hideTasks":"Aufgaben von {x} ausblenden","seeTasks":"Aufgaben von {x} zeigen","goalToKanban":"Ziel ins Kanban schieben","toKanban":"Ins Kanban schieben","changeWeek":"Woche ändern","columns":["Nächstes","In Arbeit","Erledigt"],"steps":["Anfangen","Abschließen","Wieder öffnen"],"what":"Was","editTask":"Aufgabe bearbeiten","project":"Projekt","status":"Status","month":"Monat","day":"Tag","hour":"Uhrzeit","length":"Dauer","nothing":"Keins","noDate":"Ohne Datum","noWeek":"Ohne Woche","noDay":"Ohne Tag","noHour":"Ohne Uhrzeit","delete":"Löschen","newIdea":"Neue Idee","text":"Text","writeHere":"Hier schreiben","spark":"Funke: zwei Ideen verbinden","loose":"Lose Ideen","centre":"Einpassen","joins":"Was verbindet {a} und {b}?","bridge":"Idee, die sie verbindet","connect":"Verbinden","another":"Anderes Paar","close":"Schließen","cancel":"Abbrechen","tapIdea":"Tippe auf die Idee, die zu {x} gehört","effects":["Fördert","Bremst","Gemischt"],"relations":["bremst","mit","fördert"],"size":"Größe","sizes":["Klein","Mittel","Groß","Titel"],"type":"Art","nodeTypes":["Idee","Konzept","Aktion","Möglichkeit","Text"],"directions":["Sinkt","Gleich","Steigt"],"timeframe":"Zeitraum","reviewWeek":"Prüfwoche","noReview":"Ohne Prüfung","review":"Prüfen {w}","seeProject":"Projekt zeigen","toNext":"Zu Nächstes","changeLink":"Beziehung ändern","habits":"Gewohnheiten","newHabit":"Neue Gewohnheit","habitKinds":["Jeden Tag","Mal pro Woche","Menge pro Tag"],"perWeek":"{n} pro Woche","habitUnit":"Mal","habitCount":"Was gezählt wird","less":"Weniger","more":"Mehr","remove":"Entfernen","about":"Über Origoyomi","aboutBack":"Zurück zum Planer","version":"Version {v}","licence":"MIT-Lizenz","foldLabel":"Das heutige Datum auf einem vierfach gefalteten Streifen: Jahr, Monat, Woche und Tag","aboutTitles":["Warum","Was","Wer","Wie","Deine Daten","Der Name"],"aboutTexts":["Digitale Kalender zeigen meist das Jahr, den Monat oder die Woche, eins nach dem anderen. Auf Papier sieht man alles zusammen, aber nichts lässt sich verschieben. Origoyomi will beides.","Ein persönlicher Planer für dein Jahr, mit Kalender, Projekten, Ideenkarte und Gewohnheiten.","Von Alejandro Treviño (AENDOM), digitaler Künstler: Design, Programmierung und Kunst. Es begann als sein eigener Planer und ist Open Source, damit alle es nutzen und nach ihren Wünschen anpassen können.","Das Jahr öffnet sich in Monate, der Monat in Wochen und die Woche in Tage. Wenn du näher herangehst, bleibt der Rest sichtbar.","Sie bleiben nur in diesem Browser. Wenn du seine Daten löschst, ist der Planer verloren. Sichere ihn deshalb ab und zu.","折暦 wird „origoyomi“ gelesen und bedeutet gefalteter Kalender: ein Papierstreifen, der sich wie ein Akkordeon falten lässt."],"date":"Datum","dateLooks":["Streifen","Text","Tag","Aus"],"order":"Reihenfolge","orders":["Jahr zuerst","Tag zuerst","Monat zuerst"],"showWeek":"Woche zeigen","appName":"App-Name","marks":["Unten","Rücken","Leiste","Unten, Tinte","Rücken, Tinte","Leiste, Tinte"],"today":"Heute","daysShort":["MO","DI","MI","DO","FR","SA","SO"],"yearStamp":"{y}","dayStamp":"{n} {d}","dayStampLast":"{d} {n}","monthDay":"{m} {n}","appearance":"Darstellung","data":"Daten","dataWhere":"Alles bleibt nur in diesem Browser.","backup":"Backup","lastBackup":"Backup: {d}","noBackup":"Kein Backup","startOver":"Neu beginnen","sampleText":{"Juego de la isla":"Inselspiel","Prototipo jugable":"Spielbarer Prototyp","Primera isla":"Erste Insel","Lanzamiento":"Veröffentlichung","App del clima":"Wetter-App","Bocetos":"Skizzen","Beta":"Beta","En la tienda":"Im Store","Charla":"Vortrag","Estructura":"Gliederung","Dar la charla":"Vortrag halten","Ventas en consola":"Konsolenverkäufe","Costo del motor":"Engine-Gebühren","Ahorros":"Ersparnisse","3 meses":"3 Monate","6 meses":"6 Monate","½ año":"½ Jahr","Versión para consola":"Konsolenversion","Contratar compositora":"Komponistin engagieren","Versión para celular":"Handyversion","Viento que se ve":"Wind, den man sieht","Un solo número":"Eine Zahl genügt","Diario de desarrollo":"Entwicklertagebuch","Aprender shaders":"Shader lernen","Sin enemigos":"Keine Gegner","Escribir la idea":"Idee aufschreiben","Probar los controles":"Steuerung testen","Dibujar las pantallas":"Bildschirme zeichnen","Ajustar el salto":"Sprung abstimmen","Elegir íconos":"Icons wählen","Arreglar la cámara":"Kamera korrigieren","Construir la playa":"Strand bauen","Pronóstico por hora":"Stundenvorhersage","Shader del agua":"Wasser-Shader","Construir el bosque":"Wald bauen","Probar avisos de lluvia":"Regenwarnung testen","Esconder el tesoro":"Schatz verstecken","Colores para la lluvia":"Farben für Regen","Enviar versión de prueba":"Testversion senden","Llamada con compositora":"Anruf mit Komponistin","Elegir la canción inicial":"Titelmusik wählen","Nadar":"Schwimmen","Guardar partida":"Speichersystem","Probar sin conexión":"Offline testen","Pantalla de título":"Titelbildschirm","Luz de noche":"Nachtlicht","Página de ajustes":"Einstellungsseite","Widget de inicio":"Startbildschirm-Widget","Animar el bote":"Boot animieren","Segunda isla":"Zweite Insel","Prueba de batería":"Akkutest","Grabar el tráiler":"Trailer aufnehmen","Lista de ejemplos":"Liste der Beispiele","Últimos errores":"Letzte Fehler","Diapositivas":"Folien","Ensayar":"Proben","Compartir las diapositivas":"Folien teilen","El bote gira mejor con menos viento.":"Das Boot wendet besser bei weniger Wind.","Probar una playa más chica.":"Einen kleineren Strand testen.","Dormir bien":"Gut schlafen","Ejercicio":"Sport","Tocar guitarra":"Gitarre üben","Leer":"Lesen","Agua":"Wasser","vasos":"Gläser","Sin pantalla de noche":"Abends kein Bildschirm"},"todayMark":"Heute","todayMarks":["Zahl","Ganze Zeile"],"weekend":"Wochenende","weekends":["Ohne Ton","Samstag hell","Beide Tage"],"fullDay":"Ganzer Tag","closeDay":"Tag schließen","tasks":"Aufgaben","notes":"Notizen","drawHere":"Hier zeichnen","dates":"Datum","dateTop":"Oben","dayDates":["Titel","Streifen","Kästchen"],"rules":"Trennlinien","ruleWidths":["Dünn","Mittel","Dick"],"widths":["Dünner Strich","Mittlerer Strich","Dicker Strich"],"saveDrawing":"Zeichnung herunterladen","clearInk":"Alles löschen","clearAsk":"Alles löschen?","cover":"Titelseite","opens":"Beim Öffnen","projectCount":["{n} Projekt","{n} Projekte"],"goalCount":["{n} Ziel","{n} Ziele"],"pendingCount":["{n} offen","{n} offen"]},"it":{"lang":"Italiano","months":["Gennaio","Febbraio","Marzo","Aprile","Maggio","Giugno","Luglio","Agosto","Settembre","Ottobre","Novembre","Dicembre"],"monthsShort":["Gen","Feb","Mar","Apr","Mag","Giu","Lug","Ago","Set","Ott","Nov","Dic"],"monthInitials":["G","F","M","A","M","G","L","A","S","O","N","D"],"days":["Lunedì","Martedì","Mercoledì","Giovedì","Venerdì","Sabato","Domenica"],"dayInitials":["L","M","M","G","V","S","D"],"dayTitle":"{day} {n}","monthYear":"{m} {y}","dayMonth":"{n} {m}","cardDate":"{i} {date}","range":"{a} – {b}","week":"Settimana {n}","weekShort":"S{n}","weekMark":"S","weekField":"Settimana","calendar":"Calendario","projects":"Progetti","map":"Mappa","undo":"Annulla","settings":"Impostazioni","title":"Titolo","titleHint":"Il tuo nome","language":"Lingua","paper":"Carta","papers":["Punti","Quadri a punti","Quadretti","Righe a punti","Righe","Bianca"],"color":"Colore","light":"Luce","lightOn":"Chiaro","lightOff":"Scuro","startEmpty":"Inizia vuota","sample":"Torna all’esempio","wipeAsk":"Cancellare tutto? Tocca ancora","backupSave":"Salva","backupOpen":"Apri","backupAsk":"Sostituire tutto? Tocca ancora","backupBad":"Quel file non è un backup","saveFailed":"Il file non è stato salvato","icsSave":"Esporta {y}","prevYear":"Anno precedente","nextYear":"Anno successivo","year":"Anno","projectChange":"Progetto: {x}. Cambia","none":"nessuno","noProject":"Senza progetto","writeTask":"Scrivi cosa c’è da fare","event":"Evento","dayStates":["Da fare","Rimasto in sospeso, passa al giorno dopo","Fatto"],"goalOf":"Obiettivo di {x}","newProject":"Nuovo progetto","goalStates":["Non iniziato","In corso","Raggiunto"],"changeStart":"Cambia l’inizio","changeEnd":"Cambia la fine","addMonth":"Aggiungi al mese","addWeek":"Aggiungi alla settimana","addDay":"Aggiungi al giorno","add":"Aggiungi","open":"Apri {x}","cameTrue":", si è avverato?","yes":"Sì","no":"No","openDrawing":"Apri il disegno","lineToMap":"Porta la riga sulla mappa","hours24":"Orario di 24 ore","dragMove":"Trascina per spostare","dragSize":"Allunga per cambiare la durata","pens":["Inchiostro","Primo colore","Secondo colore","Gomma"],"undoStroke":"Annulla il tratto","drawArea":"Area per disegnare","pressure":"Pressione","onlyThis":"Mostra solo {x}","showAll":"Mostra tutti","name":"Nome","finished":"Terminato","addTask":"Aggiungi un’attività","newTask":"Nuova attività","ready":"Fatto","edit":"Modifica","goal":"Obiettivo","removeGoal":"Togli l’obiettivo","newGoal":"Nuovo obiettivo","deleteProject":"Elimina il progetto","hideTasks":"Nascondi le attività di {x}","seeTasks":"Mostra le attività di {x}","goalToKanban":"Porta l’obiettivo nel kanban","toKanban":"Porta nel kanban","changeWeek":"Cambia la settimana","columns":["Prossimo","In corso","Fatto"],"steps":["Inizia","Termina","Riapri"],"what":"Cosa","editTask":"Modifica l’attività","project":"Progetto","status":"Stato","month":"Mese","day":"Giorno","hour":"Ora","length":"Durata","nothing":"Nessuno","noDate":"Senza data","noWeek":"Senza settimana","noDay":"Senza giorno","noHour":"Senza ora","delete":"Elimina","newIdea":"Nuova idea","text":"Testo","writeHere":"Scrivi qui","spark":"Scintilla: unisci due idee","loose":"Idee sciolte","centre":"Centra","joins":"Cosa unisce {a} e {b}?","bridge":"Idea che le collega","connect":"Collega","another":"Un’altra coppia","close":"Chiudi","cancel":"Annulla","tapIdea":"Tocca l’idea da collegare a {x}","effects":["Favorisce","Frena","Misto"],"relations":["frena","con","favorisce"],"size":"Dimensione","sizes":["Piccolo","Medio","Grande","Titolo"],"type":"Tipo","nodeTypes":["idea","concetto","azione","possibilità","testo"],"directions":["Scende","Uguale","Sale"],"timeframe":"Tempi","reviewWeek":"Settimana di verifica","noReview":"Senza verifica","review":"Verifica {w}","seeProject":"Vedi il progetto","toNext":"Porta in Prossimo","changeLink":"Cambia la relazione","habits":"Abitudini","newHabit":"Nuova abitudine","habitKinds":["Ogni giorno","Volte a settimana","Quantità al giorno"],"perWeek":"{n} a settimana","habitUnit":"volte","habitCount":"Cosa si conta","less":"Meno","more":"Più","remove":"Togli","about":"Informazioni su Origoyomi","aboutBack":"Torna all’agenda","version":"Versione {v}","licence":"Licenza MIT","foldLabel":"La data di oggi su una striscia piegata in quattro: anno, mese, settimana e giorno","aboutTitles":["Perché","Che cos’è","Chi","Come","I tuoi dati","Il nome"],"aboutTexts":["I calendari digitali di solito mostrano l’anno, il mese o la settimana, uno alla volta. Sulla carta si vede tutto insieme, ma niente si può spostare. Origoyomi cerca entrambe le cose.","Un’agenda personale per pianificare il tuo anno, con calendario, progetti, mappa di idee e abitudini.","La realizza Alejandro Treviño (AENDOM), artista digitale: design, programmazione e arte. È nata come sua agenda personale ed è open source, perché chiunque possa usarla e adattarla a modo suo.","L’anno si apre in mesi, il mese in settimane e la settimana in giorni. Quando ti avvicini, il resto rimane in vista.","Restano solo in questo browser. Se ne cancelli i dati, l’agenda va persa: salva una copia di tanto in tanto.","折暦 si legge «origoyomi» e significa calendario piegato: una striscia di carta che si piega a fisarmonica."],"date":"Data","dateLooks":["Striscia","Testo","Giorno","Nascosta"],"order":"Ordine","orders":["Prima l’anno","Prima il giorno","Prima il mese"],"showWeek":"Mostra la settimana","appName":"Nome dell’app","marks":["In basso","Dorso","Barra","Basso inchiostro","Dorso inchiostro","Barra inchiostro"],"today":"Oggi","daysShort":["LUN","MAR","MER","GIO","VEN","SAB","DOM"],"yearStamp":"{y}","dayStamp":"{n} {d}","dayStampLast":"{d} {n}","monthDay":"{m} {n}","appearance":"Aspetto","data":"Dati","dataWhere":"Tutto resta solo in questo browser.","backup":"Backup","lastBackup":"Backup: {d}","noBackup":"Nessun backup","startOver":"Ricominciare","sampleText":{"Juego de la isla":"Gioco dell’isola","Prototipo jugable":"Prototipo giocabile","Primera isla":"Prima isola","Lanzamiento":"Uscita","App del clima":"App meteo","Bocetos":"Schizzi","Beta":"Beta","En la tienda":"Nello store","Charla":"Conferenza","Estructura":"Scaletta","Dar la charla":"Tenere la conferenza","Ventas en consola":"Vendite su console","Costo del motor":"Costo del motore","Ahorros":"Risparmi","3 meses":"3 mesi","6 meses":"6 mesi","½ año":"½ anno","Versión para consola":"Versione per console","Contratar compositora":"Ingaggiare una compositrice","Versión para celular":"Versione per telefono","Viento que se ve":"Un vento che si vede","Un solo número":"Basta un numero","Diario de desarrollo":"Diario di sviluppo","Aprender shaders":"Imparare gli shader","Sin enemigos":"Senza nemici","Escribir la idea":"Scrivere l’idea","Probar los controles":"Provare i comandi","Dibujar las pantallas":"Disegnare le schermate","Ajustar el salto":"Regolare il salto","Elegir íconos":"Scegliere le icone","Arreglar la cámara":"Sistemare la camera","Construir la playa":"Costruire la spiaggia","Pronóstico por hora":"Previsioni orarie","Shader del agua":"Shader dell’acqua","Construir el bosque":"Costruire il bosco","Probar avisos de lluvia":"Provare gli avvisi di pioggia","Esconder el tesoro":"Nascondere il tesoro","Colores para la lluvia":"Colori per la pioggia","Enviar versión de prueba":"Inviare la versione di prova","Llamada con compositora":"Chiamata con la compositrice","Elegir la canción inicial":"Scegliere la musica iniziale","Nadar":"Nuotare","Guardar partida":"Sistema di salvataggio","Probar sin conexión":"Provare offline","Pantalla de título":"Schermata del titolo","Luz de noche":"Luce notturna","Página de ajustes":"Pagina delle impostazioni","Widget de inicio":"Widget per la home","Animar el bote":"Animare la barca","Segunda isla":"Seconda isola","Prueba de batería":"Prova della batteria","Grabar el tráiler":"Registrare il trailer","Lista de ejemplos":"Elenco degli esempi","Últimos errores":"Ultimi bug","Diapositivas":"Diapositive","Ensayar":"Fare le prove","Compartir las diapositivas":"Condividere le diapositive","El bote gira mejor con menos viento.":"La barca gira meglio con meno vento.","Probar una playa más chica.":"Provare una spiaggia più piccola.","Dormir bien":"Dormire bene","Ejercicio":"Esercizio","Tocar guitarra":"Suonare la chitarra","Leer":"Leggere","Agua":"Acqua","vasos":"bicchieri","Sin pantalla de noche":"Niente schermi la sera"},"todayMark":"Oggi","todayMarks":["Numero","Riga intera"],"weekend":"Fine settimana","weekends":["Senza tono","Sabato tenue","Due giorni"],"fullDay":"Giorno intero","closeDay":"Chiudi il giorno","tasks":"Attività","notes":"Note","drawHere":"Disegna qui","dates":"Date","dateTop":"In alto","dayDates":["Titolo","Striscia","Riquadro"],"rules":"Linee divisorie","ruleWidths":["Sottile","Media","Spessa"],"widths":["Tratto sottile","Tratto medio","Tratto spesso"],"saveDrawing":"Scarica il disegno","clearInk":"Cancella tutto","clearAsk":"Cancellare tutto?","cover":"Copertina","opens":"All’apertura","projectCount":["{n} progetto","{n} progetti"],"goalCount":["{n} obiettivo","{n} obiettivi"],"pendingCount":["{n} da fare","{n} da fare"]},"ja":{"lang":"日本語","months":["1月","2月","3月","4月","5月","6月","7月","8月","9月","10月","11月","12月"],"monthsShort":["1月","2月","3月","4月","5月","6月","7月","8月","9月","10月","11月","12月"],"monthInitials":["1","2","3","4","5","6","7","8","9","10","11","12"],"days":["月曜日","火曜日","水曜日","木曜日","金曜日","土曜日","日曜日"],"dayInitials":["月","火","水","木","金","土","日"],"dayTitle":"{n}日 {day}","monthYear":"{y}年{m}","dayMonth":"{m}{n}日","cardDate":"{date}（{i}）","range":"{a} – {b}","week":"第{n}週","weekShort":"{n}週","weekMark":"週","weekField":"週","calendar":"カレンダー","projects":"プロジェクト","map":"マップ","undo":"元に戻す","settings":"設定","title":"タイトル","titleHint":"名前","language":"言語","paper":"用紙","papers":["ドット","点線方眼","方眼","点線横罫","横罫","無地"],"color":"カラー","light":"明るさ","lightOn":"ライト","lightOff":"ダーク","startEmpty":"白紙から始める","sample":"サンプルに戻す","wipeAsk":"全部消しますか？もう一度タップ","backupSave":"保存","backupOpen":"開く","backupAsk":"全部置き換えますか？もう一度タップ","backupBad":"バックアップではないファイルです","saveFailed":"ファイルは保存されませんでした","icsSave":"{y}年を書き出す","prevYear":"前の年","nextYear":"次の年","year":"年","projectChange":"プロジェクト：{x}。変更","none":"なし","noProject":"プロジェクトなし","writeTask":"やることを書く","event":"予定","dayStates":["未着手","持ち越し、翌日へ","達成"],"goalOf":"{x}の目標","newProject":"新しいプロジェクト","goalStates":["未着手","進行中","達成"],"changeStart":"開始を変更","changeEnd":"終了を変更","addMonth":"この月に追加","addWeek":"この週に追加","addDay":"この日に追加","add":"追加","open":"{x}を開く","cameTrue":"。実現しましたか？","yes":"はい","no":"いいえ","openDrawing":"絵を開く","lineToMap":"この行をマップへ","hours24":"24時間の時間軸","dragMove":"ドラッグで移動","dragSize":"伸ばして長さを変更","pens":["インク","1色目","2色目","消しゴム"],"undoStroke":"線を取り消す","drawArea":"描くスペース","pressure":"筆圧","onlyThis":"{x}だけ表示","showAll":"すべて表示","name":"名前","finished":"完了","addTask":"タスクを追加","newTask":"新しいタスク","ready":"完了","edit":"編集","goal":"目標","removeGoal":"目標を外す","newGoal":"新しい目標","deleteProject":"プロジェクトを削除","hideTasks":"{x}のタスクを隠す","seeTasks":"{x}のタスクを表示","goalToKanban":"目標をカンバンへ","toKanban":"カンバンへ","changeWeek":"週を変更","columns":["次","進行中","完了"],"steps":["始める","終える","戻す"],"what":"内容","editTask":"タスクを編集","project":"プロジェクト","status":"状態","month":"月","day":"日","hour":"時刻","length":"長さ","nothing":"なし","noDate":"日付なし","noWeek":"週なし","noDay":"日なし","noHour":"時刻なし","delete":"削除","newIdea":"新しいアイデア","text":"テキスト","writeHere":"ここに書く","spark":"ひらめき：2つのアイデアをつなぐ","loose":"つながっていないアイデア","centre":"全体を表示","joins":"{a}と{b}をつなぐものは？","bridge":"つなぐアイデア","connect":"つなぐ","another":"別の組み合わせ","close":"閉じる","cancel":"キャンセル","tapIdea":"{x}とつなぐアイデアをタップ","effects":["後押し","妨げ","両方"],"relations":["が妨げる→","と","が後押し→"],"size":"サイズ","sizes":["小","中","大","見出し"],"type":"種類","nodeTypes":["アイデア","コンセプト","行動","可能性","テキスト"],"directions":["下がる","同じ","上がる"],"timeframe":"期間","reviewWeek":"見直す週","noReview":"見直しなし","review":"{w}に見直す","seeProject":"プロジェクトを見る","toNext":"「次」へ送る","changeLink":"関係を変更","habits":"習慣","newHabit":"新しい習慣","habitKinds":["毎日","週に何回か","1日の量"],"perWeek":"週{n}回","habitUnit":"回","habitCount":"数えるもの","less":"減らす","more":"増やす","remove":"外す","about":"Origoyomiについて","aboutBack":"手帳に戻る","version":"バージョン {v}","licence":"MITライセンス","foldLabel":"四つに折った帯に示した今日の日付：年、月、週、日","aboutTitles":["なぜ","何か","だれが","しくみ","データ","名前"],"aboutTexts":["デジタルのカレンダーは、年・月・週をひとつずつ表示するものがほとんどです。紙ならすべてを一度に見られますが、書いたものは動かせません。Origoyomiはその両方を目指しています。","一年を計画するための個人用の手帳です。カレンダー、プロジェクト、アイデアのマップ、習慣があります。","デザイン、プログラミング、アートを手がけるデジタルアーティスト、アレハンドロ・トレビーニョ（AENDOM）が作っています。自分用の手帳として始まり、だれでも自由に使い、作り変えられるようにオープンソースにしています。","年は月へ、月は週へ、週は日へと開きます。近づいても、ほかの部分は見えたままです。","このブラウザーの中だけに保存されます。ブラウザーのデータを消すと手帳も消えるので、ときどきバックアップを保存してください。","折暦は「おりごよみ」と読みます。折りたたむ暦のことで、一枚の細長い紙を蛇腹に折ったものです。"],"date":"日付","dateLooks":["折り","文字","日","なし"],"order":"順序","orders":["年から","日から","月から"],"showWeek":"週を表示","appName":"アプリ名","marks":["下","背","上","墨の下","墨の背","墨の上"],"today":"今日","daysShort":["月","火","水","木","金","土","日"],"yearStamp":"{y}年","dayStamp":"{n}日 {d}","dayStampLast":"{n}日 {d}","monthDay":"{m}{n}日","appearance":"外観","data":"データ","dataWhere":"すべてこのブラウザーの中だけに保存されます。","backup":"バックアップ","lastBackup":"保存：{d}","noBackup":"未保存","startOver":"やり直す","sampleText":{"Juego de la isla":"島のゲーム","Prototipo jugable":"遊べる試作","Primera isla":"最初の島","Lanzamiento":"発売","App del clima":"天気アプリ","Bocetos":"下描き","Beta":"ベータ版","En la tienda":"ストア公開","Charla":"登壇","Estructura":"構成","Dar la charla":"本番","Ventas en consola":"家庭用機の売上","Costo del motor":"エンジンの料金","Ahorros":"貯金","3 meses":"3か月","6 meses":"6か月","½ año":"半年","Versión para consola":"家庭用機版","Contratar compositora":"作曲家に頼む","Versión para celular":"スマホ版","Viento que se ve":"目に見える風","Un solo número":"数字はひとつ","Diario de desarrollo":"開発日記","Aprender shaders":"シェーダーを学ぶ","Sin enemigos":"敵はいない","Escribir la idea":"企画を書く","Probar los controles":"操作を試す","Dibujar las pantallas":"画面を描く","Ajustar el salto":"ジャンプの調整","Elegir íconos":"アイコンを選ぶ","Arreglar la cámara":"カメラの修正","Construir la playa":"浜辺を作る","Pronóstico por hora":"1時間ごとの予報","Shader del agua":"水のシェーダー","Construir el bosque":"森を作る","Probar avisos de lluvia":"雨の通知を試す","Esconder el tesoro":"宝を隠す","Colores para la lluvia":"雨の色","Enviar versión de prueba":"テスト版を送る","Llamada con compositora":"作曲家と電話","Elegir la canción inicial":"タイトル曲を選ぶ","Nadar":"泳ぐ","Guardar partida":"セーブ機能","Probar sin conexión":"オフラインで試す","Pantalla de título":"タイトル画面","Luz de noche":"夜の明かり","Página de ajustes":"設定画面","Widget de inicio":"ホームのウィジェット","Animar el bote":"船を動かす","Segunda isla":"二つ目の島","Prueba de batería":"電池のテスト","Grabar el tráiler":"予告編を録る","Lista de ejemplos":"例のリスト","Últimos errores":"最後のバグ","Diapositivas":"スライド","Ensayar":"リハーサル","Compartir las diapositivas":"スライドを共有","El bote gira mejor con menos viento.":"風が弱い方が船は曲がりやすい。","Probar una playa más chica.":"浜辺を小さくしてみる。","Dormir bien":"よく眠る","Ejercicio":"運動","Tocar guitarra":"ギターの練習","Leer":"読書","Agua":"水","vasos":"杯","Sin pantalla de noche":"夜は画面を見ない"},"todayMark":"今日","todayMarks":["数字","行全体"],"weekend":"週末","weekends":["なし","土曜は淡く","土日とも"],"fullDay":"一日を開く","closeDay":"一日を閉じる","tasks":"タスク","notes":"メモ","drawHere":"ここに描く","dates":"日付","dateTop":"上部","dayDates":["見出し","帯","四角"],"rules":"仕切り線","ruleWidths":["細い","普通","太い"],"widths":["細い線","普通の線","太い線"],"saveDrawing":"絵を保存","clearInk":"すべて消す","clearAsk":"すべて消しますか？","cover":"表紙","opens":"開いたとき","projectCount":["プロジェクト{n}件","プロジェクト{n}件"],"goalCount":["目標{n}件","目標{n}件"],"pendingCount":["未完了{n}件","未完了{n}件"]}};
 
 // Languages that write month names in lower case inside a date
 const LOWER_MONTHS = ['es', 'fr', 'it'];
@@ -4015,6 +4638,7 @@ let settings = {
     weekend: 'none',
     dayDate: 'strip',
     lines: 'thin',
+    opens: 'cover',
   },
   settingsOpen = false,
   settingsPage = '',
@@ -4126,6 +4750,7 @@ const settingsHtml = () => {
     .join('');
   return `<label class="one"><b>${tr('title')}</b><input id="nm" maxlength="40" value="${escapeHtml(settings.name)}" placeholder="${tr('titleHint')}" autocomplete="off"></label>
 <label class="one"><b>${tr('language')}</b><select id="lng">${languages}</select></label>
+<label class="one"><b>${tr('opens')}</b><select id="opn">${OPENINGS.map(o => `<option value="${o}" ${settings.opens === o ? 'selected' : ''}>${tr(o === 'day' ? 'today' : o)}</option>`).join('')}</select></label>
 <div class="pages">${settingsLine('look', 'appearance', `${PALETTES[settings.pal][0]}, ${tr(isDark() ? 'lightOff' : 'lightOn').toLowerCase()}`)}${settingsLine('date', 'dates', tr('orders')[DATE_ORDERS.indexOf(settings.order)])}${settingsLine('data', 'data', settings.saved ? tr('lastBackup', { d: dayMonth(new Date(settings.saved + 'T12:00')) }) : tr('noBackup'))}<button class="set2" id="abl" data-a="about"><span>${tr('about')}</span><svg width="10" height="16" viewBox="0 0 10 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 2l6 6-6 6"/></svg></button></div>`;
 };
 
@@ -4362,9 +4987,13 @@ function fitCalendar() {
     '--sheet',
     inSquares(document.querySelector('main').clientHeight - (markPlace() === 'foot' ? 5 : 4) * SQUARE) + 'px',
   );
-  // The wide year: months of whole squares when little width is lost that way
-  const whole = inSquares(room / 12) * 12;
-  time.style.setProperty('--months', (whole > room * 0.92 ? whole : Math.floor(room / 120) * 120) + 'px');
+  // The year with its month and its week
+  const zoom = document.querySelector('.zoom');
+  if (zoom) {
+    const [names, width] = zoomWidth();
+    zoom.style.setProperty('--names', names + 'px');
+    zoom.style.setProperty('--wide', width + 'px');
+  }
 }
 
 function fitProjects() {
@@ -4410,7 +5039,7 @@ function fitHabits() {
 }
 
 const fitPaper = () => {
-  ({ time: fitCalendar, proj: fitProjects, hab: fitHabits })[state.tab]?.();
+  ({ cover: fitCover, time: fitCalendar, proj: fitProjects, hab: fitHabits })[state.tab]?.();
   if (!stroke) fitSheet();
 };
 
@@ -4515,7 +5144,7 @@ function narrowBars(P) {
   yearWidth = Math.max(6 * SQUARE, LANES_LEFT + Math.ceil((n * W) / SQUARE + 1) * SQUARE);
   return P.map(
     (p, i) =>
-      `<button class="vb ${projectDone(p) ? 'fin' : ''}" data-a="see" data-v="${p.id}" data-bar="${p.id}" style="${colorVar(p)};left:${LANES_LEFT + lane[i] * W}px;width:${W - 1}px;${barPlace(clipToYear(p))}" title="${escapeHtml(p.t)}" aria-label="${escapeHtml(p.t)}">${W < 18 ? '' : escapeHtml(p.t)}</button>`,
+      `<button class="vb ${projectDone(p) ? 'fin' : ''}" data-a="inYear" data-v="${p.id}" data-bar="${p.id}" style="${colorVar(p)};left:${LANES_LEFT + lane[i] * W}px;width:${W - 1}px;${barPlace(clipToYear(p))}" title="${escapeHtml(p.t)}" aria-label="${escapeHtml(p.t)}">${W < 18 ? '' : escapeHtml(p.t)}</button>`,
   ).join('');
 }
 
@@ -4607,42 +5236,9 @@ function renderCalendar() {
     ph = innerWidth <= 640;
   $('time').className = 'd' + D0;
   if (D0 === 0) {
-    const P = projectsThisYear(),
-      n = P.length,
-      Y0 = yearStart(),
-      // Squares for each project, with one of them as the space between two
-      band = Math.max(
-        2,
-        Math.min(5, Math.floor((document.querySelector('main').clientHeight / SQUARE - 10) / (n || 1))),
-      ),
-      gap = band > 3 ? SQUARE : 1;
-    $('year').innerHTML =
-      `<div class="yr1"><h1 class="yh b ${state.y === today.y ? 'has-now' : ''}">${yearNav()}</h1><span class="b">${escapeHtml(settings.name)}</span></div>` +
-      (ph
-        ? yearStrip(1)
-        : `<div class="yg" id="yg" data-sc="y" style="grid-template-rows:${5 * SQUARE - gap}px repeat(${Math.max(1, n)},${band * SQUARE - gap}px) minmax(0,1fr);row-gap:${gap}px">${tr(
-            'months',
-          )
-            .map(
-              (m, i) =>
-                `<button class="ym" style="grid-column:${i + 1}" data-a="month" data-v="${Y0 + i}" data-drop="m:${Y0 + i}" aria-label="${m}"><b class="${state.month === Y0 + i ? 'on' : 'b'} ${Y0 + i === todayPlace().month ? 'now' : ''}">${i + 1}</b><span class="b">${tr('monthsShort')[i]}</span></button>`,
-            )
-            .join(
-              '',
-            )}${projectNodes().length ? '' : `<button class="first" data-a="newp">${ICONS.plus}${tr('newProject')}</button>`}${P.map(
-            (p, i) => {
-              const [a, b] = clipToYear(p);
-              return `<div class="bn ${projectDone(p) ? 'fin' : ''}" style="${colorVar(p)};grid-column:${a + 1}/${b + 2};grid-row:${i + 2}" data-bn="${p.id}"><button data-a="see" data-v="${p.id}">${escapeHtml(p.t)}</button>${p.g
-                .filter(g => monthFraction(g.w) >= Y0 + a && monthFraction(g.w) < Y0 + b + 1)
-                .map(
-                  g =>
-                    `<button class="dm q${goalStatus(g)}" style="left:${((monthFraction(g.w) - Y0 - a) / (b - a + 1)) * 100}%" data-a="go" data-v="${g.w}" title="${escapeHtml(g.t)}, ${weekLabel(g.w)}" aria-label="${escapeHtml(g.t)}, ${tr('week', { n: weekNumber(g.w) })}, ${tr('goalStates')[goalStatus(g)]}"></button>`,
-                )
-                .join(
-                  '',
-                )}<i class="eg" data-eg="a" style="left:0" title="${tr('changeStart')}"></i><i class="eg" data-eg="b" style="right:0" title="${tr('changeEnd')}"></i></div>`;
-            },
-          ).join('')}</div>`);
+    $('year').innerHTML = ph
+      ? `<div class="yr1"><h1 class="yh b ${state.y === today.y ? 'has-now' : ''}">${yearNav()}</h1><span class="b">${escapeHtml(settings.name)}</span></div>${yearStrip(1)}`
+      : renderZoom();
   } else $('year').innerHTML = columnHeader(0, state.y, '', state.y === today.y) + yearStrip();
   const un = state.T.filter(t => t.m === state.month && t.w == null && !Object.keys(t.s).length).sort(
     byProject,
@@ -5030,7 +5626,7 @@ function renderHabits() {
 }
 
 // About: a full page over the planner, opened from the last line of the settings.
-const VERSION = '0.23.0';
+const VERSION = '0.24.0';
 
 // The folded strip shows today's date; the bands on it are only a drawing.
 // Each band is [left, width, top, project colour], in percent.
@@ -5348,6 +5944,276 @@ const saveDrawing = async () => {
   if (!saved && $('tip')) $('tip').textContent = tr('saveFailed');
 };
 
+// The year, three scales in one page: it opens into the chosen month, and the month into the chosen week.
+// A click on another month or week moves what is open; a click on the one already open, or on its name, goes there.
+
+// The week that is open: the chosen one if it touches the month, or this week, or the first of the month
+const openWeek = () => {
+  const weeks = weeksOfMonth(state.month),
+    now = todayPlace();
+  if (weeks.includes(state.week)) return state.week;
+  return state.month === now.month && weeks.includes(now.week) ? now.week : weeks[0];
+};
+
+const daysOfMonth = m => new Date(2027, m + 1, 0).getDate();
+
+const keyOfDate = d => weekOfDate(d) + '-' + weekday(d);
+
+const goalDate = g => dateOf(g.w, 4);
+
+const FAR = 100 / 31;
+
+// Light that falls from one part of a scale over the whole of the next one
+const beam = (from, to, end, now) =>
+  `<svg class="zbeam ${now ? 'is-now' : ''}" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M${from} 0H${to}L${end} 40H0z"/></svg>`;
+
+// A band starts with its name, after any mark that would fall on it.
+// Names of goals go beside their marks while there is room; the rest keep the name as a tooltip
+function bandGoals(p, a, b, width) {
+  const Y0 = yearStart(),
+    room = (width * (b - a + 1)) / 12,
+    G = p.g
+      .filter(g => monthFraction(g.w) >= Y0 + a && monthFraction(g.w) < Y0 + b + 1)
+      .map(g => ({ g, x: Math.max(10, ((monthFraction(g.w) - Y0 - a) / (b - a + 1)) * room) }));
+  const long = p.t.length * (/[^\u0000-\u2fff]/.test(p.t) ? 16 : 8);
+  let start = 10;
+  for (const { x } of G) if (x - 8 < start + long && x + 8 > start) start = x + 14;
+  let taken = start + long + 10;
+  return (
+    `<b style="margin-inline-start:${start}px">${escapeHtml(p.t)}</b>` +
+    G.map(({ g, x }, i) => {
+      const w = 18 + g.t.length * 8,
+        next = i + 1 < G.length ? G[i + 1].x - 10 : room - 6,
+        side =
+          goalStatus(g) === 2
+            ? ''
+            : x - 10 >= taken && x + w <= next
+              ? 'after'
+              : x - w >= taken
+                ? 'before'
+                : '';
+      taken = Math.max(taken, x + (side === 'after' ? w : 14));
+      const name = `${escapeHtml(g.t)}, ${weekLabel(g.w)}`;
+      return `<button class="dm q${goalStatus(g)}" style="left:${(x / room) * 100}%" data-a="zoomGoal" data-v="${g.w}" title="${name}" aria-label="${escapeHtml(g.t)}, ${tr('week', { n: weekNumber(g.w) })}, ${tr('goalStates')[goalStatus(g)]}">${side ? `<span class="${side}">${escapeHtml(g.t)}</span>` : ''}</button>`;
+    }).join('')
+  );
+}
+
+function zoomYear(width, squares) {
+  const P = projectsThisYear(),
+    Y0 = yearStart(),
+    now = todayPlace().month;
+  return `<div class="yg" id="yg" style="min-height:${(2 + Math.max(1, P.length) * squares) * SQUARE}px;grid-template-rows:${2 * SQUARE}px repeat(${Math.max(1, P.length)},${squares * SQUARE}px) minmax(0,1fr)">${tr(
+    'months',
+  )
+    .map(
+      (m, i) =>
+        `<button class="ym ${state.month === Y0 + i ? 'lit' : ''} ${Y0 + i === now ? 'is-now' : ''}" style="grid-column:${i + 1}" data-a="zoomMonth" data-v="${Y0 + i}" data-drop="m:${Y0 + i}" aria-label="${m}" aria-current="${state.month === Y0 + i}"><b class="${Y0 + i === now ? 'now' : ''}">${i + 1}</b><span>${tr('monthsShort')[i]}</span></button>`,
+    )
+    .join(
+      '',
+    )}${projectNodes().length ? '' : `<button class="first" data-a="newp">${ICONS.plus}${tr('newProject')}</button>`}${P.map(
+    (p, i) => {
+      const [a, b] = clipToYear(p);
+      return `<div class="bn ${squares < 2 ? 'low' : ''} ${projectDone(p) ? 'fin' : ''}" style="${colorVar(p)};grid-column:${a + 1}/${b + 2};grid-row:${i + 2}" data-bn="${p.id}" title="${escapeHtml(p.t)}">${bandGoals(p, a, b, width)}<i class="eg" data-eg="a" style="left:0" title="${tr('changeStart')}"></i><i class="eg" data-eg="b" style="right:0" title="${tr('changeEnd')}"></i></div>`;
+    },
+  ).join('')}</div>`;
+}
+
+function zoomMonth(open) {
+  const m = state.month,
+    today = todayPlace(),
+    days = Array.from({ length: daysOfMonth(m) }, (_, i) => new Date(2027, m, i + 1)),
+    G = goalsWhere(w => monthOfWeek(w) === m).map(o => ({ ...o, d: goalDate(o.g) })),
+    rows = {};
+  // Goals share a row unless they fall in the same week
+  G.forEach(o => (o.row = rows[o.g.w] = (rows[o.g.w] || 0) + 1));
+  return `<div class="zm" style="--goals:${Math.max(1, ...G.map(o => o.row))}">${days
+    .map((d, i) => {
+      const k = keyOfDate(d),
+        T = d < dateOf(0) ? [] : dayTasks(k),
+        lit = weekOfKey(k) === open;
+      return `<button class="zd d${weekday(d)} ${lit ? 'lit' : ''} ${weekOfKey(k) === today.week ? 'is-now' : ''}" style="left:${i * FAR}%" data-a="zoomDay" data-v="${k}" data-drop="d:${k}" aria-label="${dayTitle(d)}"><b class="${isT(d) ? 'now' : ''}">${i + 1}</b><span>${tr('dayInitials')[weekday(d)]}</span>${T.slice(
+        0,
+        T.length > 3 ? 2 : 3,
+      )
+        .map(t => `<i class="${t.s[k] ? 'dn' : ''}" style="${colorVar(projectById(t.r))}"></i>`)
+        .join('')}${T.length > 3 ? `<small>+${T.length - 2}</small>` : ''}</button>`;
+    })
+    .join('')}${G.map(o => {
+    const at = Math.max(0, Math.min(days.length - 1, Math.round((o.d - days[0]) / 864e5))),
+      // Near the end of the month the name goes before its mark
+      late = at > 25;
+    return `<button class="zg ${late ? 'late' : ''}" style="${colorVar(o.p)};${late ? `right:${100 - (at + 1) * FAR}%` : `left:${at * FAR}%`};top:${(5 + o.row - 1) * SQUARE}px" data-a="zoomGoal" data-v="${o.g.w}" title="${tr('goalOf', { x: escapeHtml(o.p.t) })}"><i class="q${goalStatus(o.g)}"></i><span>${escapeHtml(o.g.t)}</span></button>`;
+  }).join('')}</div>`;
+}
+
+const zoomWeek = w =>
+  `<div class="zw">${tr('days')
+    .map((name, d) => {
+      const q = w + '-' + d,
+        date = dateOf(w, d);
+      return `<div class="zc d${d}" data-blank="d:${q}" data-drop="d:${q}"><button data-a="mday" data-v="${q}" aria-label="${tr('open', { x: dayTitle(date) })}"><b class="${isT(date) ? 'now' : ''}">${date.getDate()}</b><span>${name}</span></button><div>${dayTasks(
+        q,
+      )
+        .map(t => taskLine(t, q))
+        .join('')}${adderHtml('d:' + q)}${
+        d === 4
+          ? goalsWhere(y => y === w)
+              .map(goalLine)
+              .join('')
+          : ''
+      }</div></div>`;
+    })
+    .join('')}</div>`;
+
+// Width of the three scales, without the column of their names
+const zoomWidth = () => {
+  const narrow = innerWidth <= 1000,
+    names = (narrow ? 6 : 8) * SQUARE,
+    room = roomInside($('time')) - names,
+    // Two squares for each day when little is lost
+    whole = inSquares(room / 31) * 31;
+  return [names, whole > room * 0.92 ? whole : inSquares(room)];
+};
+
+function renderZoom() {
+  const n = Math.max(1, projectsThisYear().length),
+    m = state.month,
+    w = openWeek(),
+    today = todayPlace(),
+    [names, width] = zoomWidth(),
+    // What is left for the projects under the names of the months, with six squares for the week
+    free = Math.floor(document.querySelector('main').clientHeight / SQUARE) - 1 - 2 - 2 - 7 - 2 - 7,
+    squares = n < 4 || n * 2 <= free ? 2 : 1,
+    first = new Date(2027, m, 1),
+    length = daysOfMonth(m),
+    a = Math.max(0, Math.round((dateOf(w) - first) / 864e5)),
+    b = Math.min(length, Math.round((dateOf(w, 6) - first) / 864e5) + 1),
+    at = m - yearStart(),
+    loose = state.T.filter(t => t.w === w && !Object.keys(t.s).some(q => weekOfKey(q) === w)).sort(byProject);
+  renderingColumn = 'year';
+  return `<div class="zoom" data-sc="y" style="--names:${names}px;--wide:${width}px"><div class="zt"><h1 class="yh ${state.y === today.y ? 'has-now' : ''}">${yearNav()}</h1></div>${zoomYear(width, squares)}<i></i>${beam((at / 12) * 100, ((at + 1) / 12) * 100, length * FAR, m === today.month)}<div class="zt"><button class="${m === today.month ? 'is-now' : ''}" data-a="month" data-v="${m}" aria-label="${tr('open', { x: monthName(m) })}">${monthName(m)}</button></div>${zoomMonth(w)}<i></i>${beam(a * FAR, b * FAR, 100, w === today.week)}<div class="zt" data-drop="w:${w}"><button class="${w === today.week ? 'is-now' : ''}" data-a="week" data-v="${w}" aria-label="${tr('open', { x: tr('week', { n: weekNumber(w) }) })}">${tr('week', { n: weekNumber(w) })}</button><div class="tray">${loose.map(t => taskLine(t)).join('')}</div></div>${zoomWeek(w)}</div>`;
+}
+
+// The cover: what there is, from the year to today. It always stands on today, wherever the calendar is.
+const OPENINGS = ['cover', 'day'];
+
+if (!OPENINGS.includes(settings.opens)) settings.opens = 'cover';
+
+// "1 goal, 3 pending": nothing is said of what there is none of
+const counted = (...pairs) =>
+  pairs
+    .filter(([, n]) => n)
+    .map(([key, n]) => tr(key)[n === 1 ? 0 : 1].replace('{n}', n))
+    .join(', ') || '&nbsp;';
+
+const coverHead = (depth, title, under) =>
+  `<button class="ch1" data-a="today" data-v="${depth}" aria-label="${tr('open', { x: title })}"><b>${title}</b><span>${under}</span></button>`;
+
+function coverYear(now) {
+  const Y0 = (now.y - 2027) * 12,
+    P = projectNodes().filter(p => p.b >= Y0 && p.a < Y0 + 12 && !projectDone(p)),
+    today = new Date(),
+    // The part of the year behind us, from 0 to 1
+    gone = Math.max(
+      0,
+      Math.min(
+        1,
+        (monthOf(today) - Y0 + (today.getDate() - 1) / daysOfMonth(Math.max(0, monthOf(today)))) / 12,
+      ),
+    );
+  return `${coverHead(0, now.y, counted(['projectCount', P.length]))}<div class="cps">${P.map(p => {
+    const a = Math.max(0, p.a - Y0) / 12,
+      b = Math.min(12, p.b - Y0 + 1) / 12,
+      month = i => tr('monthsShort')[i % 12],
+      g = p.g.find(x => goalStatus(x) < 2),
+      done = Math.max(a, Math.min(b, gone));
+    return `<button class="cp" style="${colorVar(p)}" data-a="inYear" data-v="${p.id}"><span><b>${escapeHtml(p.t)}</b><small>${p.a === p.b ? month(p.a) : tr('range', { a: month(p.a), b: month(p.b) })}</small></span><i><i style="left:${a * 100}%;width:${(b - a) * 100}%"></i><i style="left:${a * 100}%;width:${(done - a) * 100}%"></i></i><span>${g ? `<i class="q${goalStatus(g)}"></i><em>${escapeHtml(g.t)}</em><small>${dayMonth(goalDate(g))}</small>` : ''}</span></button>`;
+  }).join(
+    '',
+  )}${projectNodes().length ? '' : `<button class="first" data-a="newp">${ICONS.plus}${tr('newProject')}</button>`}</div>`;
+}
+
+function coverMonth(now) {
+  const m = now.month,
+    first = weekday(new Date(2027, m, 1)),
+    T = state.T.filter(t => t.m === m && t.w == null && !Object.keys(t.s).length).sort(byProject),
+    G = goalsWhere(w => monthOfWeek(w) === m),
+    today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const days = Array.from({ length: daysOfMonth(m) }, (_, i) => {
+      const d = new Date(2027, m, i + 1),
+        o = G.find(x => goalDate(x.g).getTime() === d.getTime()),
+        k = keyOfDate(d);
+      return `<button class="d${weekday(d)} ${d < today ? 'past' : ''} ${o ? 'goal' : ''}" style="${o ? colorVar(o.p) : ''};grid-column:${weekday(d) + 1};grid-row:${Math.floor((i + first) / 7) + 2}" data-a="openDay" data-v="${k}" aria-label="${dayTitle(d)}" ${o ? `title="${escapeHtml(o.g.t)}"` : ''}><b class="${isT(d) ? 'now' : ''}">${i + 1}</b></button>`;
+    }).join(''),
+    row = Math.floor((today.getDate() - 1 + first) / 7) + 2;
+  return `${coverHead(1, monthName(m), counted(['goalCount', G.filter(o => goalStatus(o.g) < 2).length], ['pendingCount', T.filter(t => t.st !== 2).length]))}<div class="cc">${[...tr('dayInitials')].map(l => `<span>${l}</span>`).join('')}${monthOf(today) === m ? `<i style="grid-row:${row}"></i>` : ''}${days}</div><div class="cl" data-drop="m:${m}">${G.map(
+    o =>
+      `<button class="ci cg" style="${colorVar(o.p)}" data-a="go" data-v="${o.g.w}" title="${tr('goalOf', { x: escapeHtml(o.p.t) })}"><i class="q${goalStatus(o.g)}"></i><b>${escapeHtml(o.g.t)}</b><small>${dayMonth(goalDate(o.g))}</small></button>`,
+  ).join('')}${T.map(t => `<div class="ci">${taskLine(t)}</div>`).join('')}</div>`;
+}
+
+function coverWeek(now) {
+  const w = now.week,
+    free = state.T.filter(t => t.w === w && !Object.keys(t.s).some(q => weekOfKey(q) === w)).sort(byProject),
+    days = [0, 1, 2, 3, 4, 5, 6].map(d => [d, w + '-' + d]),
+    pending = state.T.filter(
+      t => !t.ev && (free.includes(t) ? t.st !== 2 : days.some(([, q]) => t.s[q] === 0)),
+    ).length;
+  return `${coverHead(2, tr('week', { n: weekNumber(w) }), counted(['pendingCount', pending]))}<div class="cl">${days
+    .map(([d, q]) =>
+      dayTasks(q)
+        .map(
+          (t, i) =>
+            `<div class="ci cw">${i ? '<span></span>' : `<button class="${isT(dateOf(w, d)) ? 'now' : ''}" data-a="openDay" data-v="${q}" aria-label="${dayTitle(dateOf(w, d))}"><b>${dateOf(w, d).getDate()}</b> ${tr('dayInitials')[d]}</button>`}${taskLine(t, q)}</div>`,
+        )
+        .join(''),
+    )
+    .join(
+      '',
+    )}</div><div class="cl free1" data-drop="w:${w}">${free.length ? `<h2>${tr('noDay')}</h2>${free.map(t => `<div class="ci">${taskLine(t)}</div>`).join('')}` : ''}</div>`;
+}
+
+function coverDay(now) {
+  const q = now.week + '-' + now.day,
+    hour = h => `${Math.floor(h)}${h % 1 ? ':30' : ''}`;
+  renderingColumn = null;
+  return `<button class="cn" data-a="today" data-v="3" aria-label="${tr('open', { x: dayTitle(dateOf(now.week, now.day)) })}"><b>${tr('days')[now.day]}</b><strong>${dateOf(now.week, now.day).getDate()}</strong></button><div class="cl">${dayTasks(
+    q,
+  )
+    .map(t => `<div class="ci ct"><span>${t.hr?.[q] ? hour(t.hr[q][0]) : ''}</span>${taskLine(t, q)}</div>`)
+    .join('')}${adderHtml('d:' + q)}</div>`;
+}
+
+function renderCover() {
+  const now = todayPlace();
+  $('cover').innerHTML =
+    `<div class="cvr" data-sc="c"><div class="cv cvy" data-sc="cy">${coverYear(now)}</div><div class="cv" data-sc="cm">${coverMonth(now)}</div><div class="cv" data-sc="cw">${coverWeek(now)}</div><div class="cv cvd" data-sc="cd" data-blank="d:${now.week}-${now.day}" data-drop="d:${now.week}-${now.day}">${coverDay(now)}</div><button class="cvl" data-a="about" title="${tr('about')}">${COMPACT_LOGO}</button></div>`;
+  fitCover();
+}
+
+function fitCover() {
+  const cover = $('cover'),
+    room = roomInside(cover),
+    gap = 2 * SQUARE,
+    height = document.querySelector('main').clientHeight,
+    columns = innerWidth > 1000 ? 4 : innerWidth > 640 ? 2 : 1,
+    set = (name, value) => cover.style.setProperty(name, value);
+  cover.dataset.columns = columns;
+  // Every column a whole number of squares; the day, at the edge, takes what is left
+  const wide = inSquares((room - gap * (columns - 1)) / columns);
+  set('--cols', columns === 1 ? '1fr' : `repeat(${columns - 1},${wide}px) minmax(0,1fr)`);
+  // Below the columns, the logo, with less room around it on low screens
+  const foot = (height >= 780 ? 6 : 4) * SQUARE;
+  set('--high', columns === 4 ? inSquares(height - SQUARE - foot) + 'px' : 'auto');
+  // Projects spread over the height of their column, up to seven squares each
+  const n = cover.querySelectorAll('.cp').length || 1,
+    free = columns === 4 ? inSquares(height - SQUARE - foot - 5 * SQUARE) / SQUARE : 5 * n;
+  set('--step', Math.max(4, Math.min(7, Math.floor(free / n))) * SQUARE + 'px');
+}
+
 function setStatus(t, v) {
   delete t.bk;
   t.st = v;
@@ -5560,6 +6426,7 @@ function render() {
     b.setAttribute('aria-selected', b.dataset.tab === state.tab);
     $(b.dataset.tab).hidden = b.dataset.tab !== state.tab;
   });
+  document.body.dataset.area = state.tab;
   $('undo').hidden = !undoStack.length;
   const a = document.activeElement,
     f =
@@ -5576,6 +6443,7 @@ function render() {
     Y = {};
   document.querySelectorAll('[data-sc]').forEach(e => (Y[e.dataset.sc] = e.scrollTop));
   ({
+    cover: renderCover,
     time: renderCalendar,
     proj: renderProjects,
     map: renderMap,
@@ -5775,6 +6643,7 @@ const actions = {
   year: v => {
     state.y = Math.max(2027, state.y + +v);
     state.month = (state.month % 12) + yearStart();
+    state.week = openWeek();
     render();
   },
   habitMonth: v => {
@@ -5842,6 +6711,38 @@ const actions = {
     state.depth = Math.max(2, Math.min(3, state.depth));
     render();
     scrollToWeek();
+  },
+  // In the year: open another month or week in the page, or go to the one that is open
+  zoomMonth: v => {
+    if (state.month === +v) return actions.month(v);
+    state.month = +v;
+    state.week = openWeek();
+    render();
+  },
+  zoomDay: v => {
+    if (weekOfKey(v) === openWeek()) return actions.mday(v);
+    state.week = weekOfKey(v);
+    render();
+  },
+  zoomGoal: v => {
+    state.month = monthOfWeek(+v);
+    state.week = +v;
+    render();
+  },
+  // A project in its year, open on the month at hand or on its first one
+  inYear: v => {
+    const p = nodeById(v),
+      from = state.tab === 'cover' ? todayPlace().month : state.month,
+      month = Math.max(0, from >= p.a && from <= p.b ? from : p.a);
+    Object.assign(state, { tab: 'time', depth: 0, month, y: yearOfMonth(month) });
+    state.week = openWeek();
+    render();
+  },
+  openDay: v => {
+    state.tab = 'time';
+    state.month = Math.max(0, monthOf(dateOf(...v.split('-').map(Number))));
+    state.y = yearOfMonth(state.month);
+    actions.mday(v);
   },
   openYear: v => {
     state.y = Math.max(2027, +v);
@@ -6254,7 +7155,10 @@ document.addEventListener('change', e => {
     v = x.value,
     t = taskById(openTaskId);
   if (i === 'lng') setLanguage(v);
-  else if (x.dataset.ht) {
+  else if (i === 'opn') {
+    settings.opens = v;
+    applyLook();
+  } else if (x.dataset.ht) {
     if (v.trim()) change(() => (habitById(x.dataset.ht).t = v.trim()));
     else render();
   } else if (x.dataset.hu) change(() => (habitById(x.dataset.hu).u = v.trim()));
@@ -7030,6 +7934,7 @@ const readBackup = file => {
   if (DAY_DATES.includes(l.dayDate)) look.dayDate = l.dayDate;
   if (RULES.includes(l.lines)) look.lines = l.lines;
   if (WEEKENDS.includes(l.weekend)) look.weekend = l.weekend;
+  if (OPENINGS.includes(l.opens)) look.opens = l.opens;
   if (typeof l.week === 'boolean') look.week = l.week;
   return { state, ink: drawings, look };
 };
@@ -7110,13 +8015,17 @@ for (const [i, n] of Object.entries({
 }))
   $(i).innerHTML = ICONS[n];
 
-// It opens on today, with the day beside its week, month and year. Reloading the page keeps the place.
+// It opens on the cover or, by choice, on today with its week, month and year. Reloading the page keeps the place.
 const openOnToday = () => {
   try {
     if (sessionStorage.agendaOpen) return;
     sessionStorage.agendaOpen = 1;
   } catch {}
-  if (openedBefore) Object.assign(state, todayPlace(), { tab: 'time', depth: 3 });
+  if (openedBefore)
+    Object.assign(state, todayPlace(), {
+      tab: settings.opens === 'cover' ? 'cover' : 'time',
+      depth: 3,
+    });
 };
 
 openOnToday();

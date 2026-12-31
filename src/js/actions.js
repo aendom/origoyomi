@@ -51,6 +51,7 @@ const actions = {
   year: v => {
     state.y = Math.max(2027, state.y + +v);
     state.month = (state.month % 12) + yearStart();
+    state.week = openWeek();
     render();
   },
   habitMonth: v => {
@@ -118,6 +119,38 @@ const actions = {
     state.depth = Math.max(2, Math.min(3, state.depth));
     render();
     scrollToWeek();
+  },
+  // In the year: open another month or week in the page, or go to the one that is open
+  zoomMonth: v => {
+    if (state.month === +v) return actions.month(v);
+    state.month = +v;
+    state.week = openWeek();
+    render();
+  },
+  zoomDay: v => {
+    if (weekOfKey(v) === openWeek()) return actions.mday(v);
+    state.week = weekOfKey(v);
+    render();
+  },
+  zoomGoal: v => {
+    state.month = monthOfWeek(+v);
+    state.week = +v;
+    render();
+  },
+  // A project in its year, open on the month at hand or on its first one
+  inYear: v => {
+    const p = nodeById(v),
+      from = state.tab === 'cover' ? todayPlace().month : state.month,
+      month = Math.max(0, from >= p.a && from <= p.b ? from : p.a);
+    Object.assign(state, { tab: 'time', depth: 0, month, y: yearOfMonth(month) });
+    state.week = openWeek();
+    render();
+  },
+  openDay: v => {
+    state.tab = 'time';
+    state.month = Math.max(0, monthOf(dateOf(...v.split('-').map(Number))));
+    state.y = yearOfMonth(state.month);
+    actions.mday(v);
   },
   openYear: v => {
     state.y = Math.max(2027, +v);

@@ -2,6 +2,15 @@
 
 Versions follow [Semantic Versioning](https://semver.org). Before 1.0, features may change.
 
+## 0.24.0 - 2026-12-30
+
+- The cover, a new first page: the projects of this year, the goals and pending tasks of this month, this week, and today
+  in red. Every part goes to its scale. Tasks can be marked there, and written on today. The compact logo signs it.
+- The planner opens on the cover. A setting, "Opens on", brings back opening on today.
+- A new page for the year: it opens into the chosen month, and the month into the chosen week. A click brings another month
+  or week into the page; a click on the one that is open, or on its name, goes there. Phones keep the vertical year.
+- Clicking on a project in the calendar no longer leads to Projects.
+
 ## 0.23.0 - 2026-12-30
 
 - Two more papers, a grid and lines made of points.

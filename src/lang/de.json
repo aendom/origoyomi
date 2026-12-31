@@ -416,5 +416,19 @@
   ],
   "saveDrawing": "Zeichnung herunterladen",
   "clearInk": "Alles löschen",
-  "clearAsk": "Alles löschen?"
+  "clearAsk": "Alles löschen?",
+  "cover": "Titelseite",
+  "opens": "Beim Öffnen",
+  "projectCount": [
+    "{n} Projekt",
+    "{n} Projekte"
+  ],
+  "goalCount": [
+    "{n} Ziel",
+    "{n} Ziele"
+  ],
+  "pendingCount": [
+    "{n} offen",
+    "{n} offen"
+  ]
 }

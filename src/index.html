@@ -20,7 +20,8 @@
   <body>
     <header>
       <nav role="tablist">
-        <button role="tab" id="tab-time" data-tab="time" data-text="calendar">Calendario</button
+        <button role="tab" id="tab-cover" data-tab="cover" data-text="cover">Portada</button
+        ><button role="tab" id="tab-time" data-tab="time" data-text="calendar">Calendario</button
         ><button role="tab" id="tab-proj" data-tab="proj" data-text="projects">Proyectos</button
         ><button role="tab" id="tab-map" data-tab="map" data-text="map">Mapa</button
         ><button role="tab" id="tab-hab" data-tab="hab" data-text="habits">Hábitos</button>
@@ -34,6 +35,7 @@
     </header>
     <div id="app">
       <main>
+        <section id="cover" role="tabpanel" aria-labelledby="tab-cover" hidden></section>
         <section id="time" role="tabpanel" aria-labelledby="tab-time">
           <div class="col" id="year"></div>
           <div class="col" id="month"></div>

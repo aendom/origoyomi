@@ -416,5 +416,19 @@
   ],
   "saveDrawing": "絵を保存",
   "clearInk": "すべて消す",
-  "clearAsk": "すべて消しますか？"
+  "clearAsk": "すべて消しますか？",
+  "cover": "表紙",
+  "opens": "開いたとき",
+  "projectCount": [
+    "プロジェクト{n}件",
+    "プロジェクト{n}件"
+  ],
+  "goalCount": [
+    "目標{n}件",
+    "目標{n}件"
+  ],
+  "pendingCount": [
+    "未完了{n}件",
+    "未完了{n}件"
+  ]
 }

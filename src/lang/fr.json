@@ -416,5 +416,19 @@
   ],
   "saveDrawing": "Télécharger le dessin",
   "clearInk": "Tout effacer",
-  "clearAsk": "Tout effacer ?"
+  "clearAsk": "Tout effacer ?",
+  "cover": "Couverture",
+  "opens": "À l’ouverture",
+  "projectCount": [
+    "{n} projet",
+    "{n} projets"
+  ],
+  "goalCount": [
+    "{n} objectif",
+    "{n} objectifs"
+  ],
+  "pendingCount": [
+    "{n} à faire",
+    "{n} à faire"
+  ]
 }

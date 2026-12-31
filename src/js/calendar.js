@@ -37,7 +37,7 @@ function narrowBars(P) {
   yearWidth = Math.max(6 * SQUARE, LANES_LEFT + Math.ceil((n * W) / SQUARE + 1) * SQUARE);
   return P.map(
     (p, i) =>
-      `<button class="vb ${projectDone(p) ? 'fin' : ''}" data-a="see" data-v="${p.id}" data-bar="${p.id}" style="${colorVar(p)};left:${LANES_LEFT + lane[i] * W}px;width:${W - 1}px;${barPlace(clipToYear(p))}" title="${escapeHtml(p.t)}" aria-label="${escapeHtml(p.t)}">${W < 18 ? '' : escapeHtml(p.t)}</button>`,
+      `<button class="vb ${projectDone(p) ? 'fin' : ''}" data-a="inYear" data-v="${p.id}" data-bar="${p.id}" style="${colorVar(p)};left:${LANES_LEFT + lane[i] * W}px;width:${W - 1}px;${barPlace(clipToYear(p))}" title="${escapeHtml(p.t)}" aria-label="${escapeHtml(p.t)}">${W < 18 ? '' : escapeHtml(p.t)}</button>`,
   ).join('');
 }
 
@@ -129,42 +129,9 @@ function renderCalendar() {
     ph = innerWidth <= 640;
   $('time').className = 'd' + D0;
   if (D0 === 0) {
-    const P = projectsThisYear(),
-      n = P.length,
-      Y0 = yearStart(),
-      // Squares for each project, with one of them as the space between two
-      band = Math.max(
-        2,
-        Math.min(5, Math.floor((document.querySelector('main').clientHeight / SQUARE - 10) / (n || 1))),
-      ),
-      gap = band > 3 ? SQUARE : 1;
-    $('year').innerHTML =
-      `<div class="yr1"><h1 class="yh b ${state.y === today.y ? 'has-now' : ''}">${yearNav()}</h1><span class="b">${escapeHtml(settings.name)}</span></div>` +
-      (ph
-        ? yearStrip(1)
-        : `<div class="yg" id="yg" data-sc="y" style="grid-template-rows:${5 * SQUARE - gap}px repeat(${Math.max(1, n)},${band * SQUARE - gap}px) minmax(0,1fr);row-gap:${gap}px">${tr(
-            'months',
-          )
-            .map(
-              (m, i) =>
-                `<button class="ym" style="grid-column:${i + 1}" data-a="month" data-v="${Y0 + i}" data-drop="m:${Y0 + i}" aria-label="${m}"><b class="${state.month === Y0 + i ? 'on' : 'b'} ${Y0 + i === todayPlace().month ? 'now' : ''}">${i + 1}</b><span class="b">${tr('monthsShort')[i]}</span></button>`,
-            )
-            .join(
-              '',
-            )}${projectNodes().length ? '' : `<button class="first" data-a="newp">${ICONS.plus}${tr('newProject')}</button>`}${P.map(
-            (p, i) => {
-              const [a, b] = clipToYear(p);
-              return `<div class="bn ${projectDone(p) ? 'fin' : ''}" style="${colorVar(p)};grid-column:${a + 1}/${b + 2};grid-row:${i + 2}" data-bn="${p.id}"><button data-a="see" data-v="${p.id}">${escapeHtml(p.t)}</button>${p.g
-                .filter(g => monthFraction(g.w) >= Y0 + a && monthFraction(g.w) < Y0 + b + 1)
-                .map(
-                  g =>
-                    `<button class="dm q${goalStatus(g)}" style="left:${((monthFraction(g.w) - Y0 - a) / (b - a + 1)) * 100}%" data-a="go" data-v="${g.w}" title="${escapeHtml(g.t)}, ${weekLabel(g.w)}" aria-label="${escapeHtml(g.t)}, ${tr('week', { n: weekNumber(g.w) })}, ${tr('goalStates')[goalStatus(g)]}"></button>`,
-                )
-                .join(
-                  '',
-                )}<i class="eg" data-eg="a" style="left:0" title="${tr('changeStart')}"></i><i class="eg" data-eg="b" style="right:0" title="${tr('changeEnd')}"></i></div>`;
-            },
-          ).join('')}</div>`);
+    $('year').innerHTML = ph
+      ? `<div class="yr1"><h1 class="yh b ${state.y === today.y ? 'has-now' : ''}">${yearNav()}</h1><span class="b">${escapeHtml(settings.name)}</span></div>${yearStrip(1)}`
+      : renderZoom();
   } else $('year').innerHTML = columnHeader(0, state.y, '', state.y === today.y) + yearStrip();
   const un = state.T.filter(t => t.m === state.month && t.w == null && !Object.keys(t.s).length).sort(
     byProject,

@@ -47,9 +47,13 @@ function fitCalendar() {
     '--sheet',
     inSquares(document.querySelector('main').clientHeight - (markPlace() === 'foot' ? 5 : 4) * SQUARE) + 'px',
   );
-  // The wide year: months of whole squares when little width is lost that way
-  const whole = inSquares(room / 12) * 12;
-  time.style.setProperty('--months', (whole > room * 0.92 ? whole : Math.floor(room / 120) * 120) + 'px');
+  // The year with its month and its week
+  const zoom = document.querySelector('.zoom');
+  if (zoom) {
+    const [names, width] = zoomWidth();
+    zoom.style.setProperty('--names', names + 'px');
+    zoom.style.setProperty('--wide', width + 'px');
+  }
 }
 
 function fitProjects() {
@@ -95,7 +99,7 @@ function fitHabits() {
 }
 
 const fitPaper = () => {
-  ({ time: fitCalendar, proj: fitProjects, hab: fitHabits })[state.tab]?.();
+  ({ cover: fitCover, time: fitCalendar, proj: fitProjects, hab: fitHabits })[state.tab]?.();
   if (!stroke) fitSheet();
 };
 

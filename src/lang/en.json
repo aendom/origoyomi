@@ -416,5 +416,19 @@
   ],
   "saveDrawing": "Download the drawing",
   "clearInk": "Erase everything",
-  "clearAsk": "Erase everything?"
+  "clearAsk": "Erase everything?",
+  "cover": "Cover",
+  "opens": "Opens on",
+  "projectCount": [
+    "{n} project",
+    "{n} projects"
+  ],
+  "goalCount": [
+    "{n} goal",
+    "{n} goals"
+  ],
+  "pendingCount": [
+    "{n} to do",
+    "{n} to do"
+  ]
 }

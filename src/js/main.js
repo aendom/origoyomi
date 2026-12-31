@@ -9,13 +9,17 @@ for (const [i, n] of Object.entries({
 }))
   $(i).innerHTML = ICONS[n];
 
-// It opens on today, with the day beside its week, month and year. Reloading the page keeps the place.
+// It opens on the cover or, by choice, on today with its week, month and year. Reloading the page keeps the place.
 const openOnToday = () => {
   try {
     if (sessionStorage.agendaOpen) return;
     sessionStorage.agendaOpen = 1;
   } catch {}
-  if (openedBefore) Object.assign(state, todayPlace(), { tab: 'time', depth: 3 });
+  if (openedBefore)
+    Object.assign(state, todayPlace(), {
+      tab: settings.opens === 'cover' ? 'cover' : 'time',
+      depth: 3,
+    });
 };
 
 openOnToday();

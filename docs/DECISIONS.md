@@ -47,8 +47,14 @@ What has been decided and why. What comes next is in [ROADMAP.md](ROADMAP.md).
   foot, like a signature. The strip already makes the planner recognisable.
 - **Minimal by default, personal by choice.** The default needs no settings. A setting changes how something looks or
   reads, never how it works; it offers a few finished choices, and every one works in all palettes, languages and sizes.
-- **It opens on today,** with the four scales. People open a planner to act, so nothing stands in between: no cover and
-  no logo animation.
+- **It opens on a cover** (2026-12-30; before, it opened on today). The owner's question on opening is "what do I have?":
+  someone who remembers nothing should see it all at once, from the largest to the smallest. The cover is a page of
+  information, not a decoration, and opening on today stays as a setting.
+- **The cover answers "what", the year answers "when".** The year opens into a month and a week, so the two do not repeat
+  each other. Other covers and years that were drawn are kept in the design file, because the owner wants to try these first.
+- **The logo appears on the cover,** in the middle and only there, in the place of the name at the foot.
+- **In the year, the first click looks and the second one goes.** Projects have no click of their own there: the click
+  reaches the month under them.
 - **One app icon, red.** Letting people choose it was considered and refused: one icon is easier to recognise.
 - **Settings are short pages.** The first page keeps what is used once or must be easy to find: title, language, files
   and About. How things look goes in pages of its own, one level deep.

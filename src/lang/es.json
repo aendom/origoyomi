@@ -348,5 +348,19 @@
   ],
   "saveDrawing": "Descargar el dibujo",
   "clearInk": "Borrar todo",
-  "clearAsk": "¿Borrar todo?"
+  "clearAsk": "¿Borrar todo?",
+  "cover": "Portada",
+  "opens": "Al abrir",
+  "projectCount": [
+    "{n} proyecto",
+    "{n} proyectos"
+  ],
+  "goalCount": [
+    "{n} meta",
+    "{n} metas"
+  ],
+  "pendingCount": [
+    "{n} pendiente",
+    "{n} pendientes"
+  ]
 }

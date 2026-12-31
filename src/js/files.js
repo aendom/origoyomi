@@ -189,6 +189,7 @@ const readBackup = file => {
   if (DAY_DATES.includes(l.dayDate)) look.dayDate = l.dayDate;
   if (RULES.includes(l.lines)) look.lines = l.lines;
   if (WEEKENDS.includes(l.weekend)) look.weekend = l.weekend;
+  if (OPENINGS.includes(l.opens)) look.opens = l.opens;
   if (typeof l.week === 'boolean') look.week = l.week;
   return { state, ink: drawings, look };
 };
