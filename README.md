@@ -41,8 +41,8 @@ colour at every scale.
 
 ## Full day
 
-Each day has its tasks, a 24-hour strip, notes and a small month to move between days. *Full day* gives it the whole screen, with a page to draw on: pen
-pressure, three colours, three widths, and the drawing can be saved as a picture.
+Each day has its tasks, a strip of 24 hours and notes. *Full day* gives it the whole screen, with a small month to move
+between days and a page to draw on: pen pressure, three colours, three widths, and the drawing can be saved as a picture.
 
 ![A day opens, an island is drawn on its page, and the drawing stays in the day](docs/images/full-day.gif)
 
@@ -87,7 +87,7 @@ Mark each day and see the month as bands, or the year week by week.
 
 ## On a phone
 
-One scale at a time.
+One scale at a time, and the cover starts with today.
 
 ![Cover, year, month, week and day on a phone](docs/images/phone.png)
 
@@ -129,7 +129,7 @@ python tests/test_docs.py
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): how the code is put together
 - [docs/DATA.md](docs/DATA.md): what is stored and in what shape
 - [docs/DESIGN.md](docs/DESIGN.md): the visual rules
-- [docs/DECISIONS.md](docs/DECISIONS.md): what was decided, why, and what is still open
+- [docs/DECISIONS.md](docs/DECISIONS.md): what was decided and why
 - [CHANGELOG.md](CHANGELOG.md): versions
 
 ## Translations

@@ -9,8 +9,8 @@ project, a card in the kanban and a line in a day are the same task.
 
 ## Idea
 
-A line in Settings, "How it works", opens a full page like About. Four sheets, one for each area: Calendar, Projects,
-Map and Habits. Each sheet is mostly a drawing with very few words, in the manner of the folded instruction sheets
+A line in Settings, "How it works", opens a full page like About. Four sheets, one for each area: Calendar (with the
+cover), Projects, Map and Habits. Each sheet is mostly a drawing with very few words, in the manner of the folded instruction sheets
 that come with Japanese products: numbered steps, one gesture in each, and the planner's own symbols.
 
 1. **Calendar:** the year unfolds into month, week and day; the three day symbols and what one more tap does.
@@ -36,4 +36,4 @@ palette and do not go out of date when an icon changes.
 
 ## Decision
 
-Pending. It should be designed after the logo and the yearly review, when the four areas have settled.
+Pending. The owner asked for it, to be designed later, when the areas have settled.

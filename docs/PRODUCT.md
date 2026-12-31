@@ -13,11 +13,12 @@ paper and the flexibility from software.
 ## Who it is for
 
 One person planning their own year: projects, tasks, ideas and habits. It began as the owner's own planner; he is
-a digital artist who also draws on the page. He is
-making it open source so that anyone can use it and adapt it. It is not a tool for teams.
+a digital artist who also draws on the page. It is
+open source so that anyone can use it and adapt it. It is not a tool for teams.
 
 ## How it is used
 
+- **Cover:** see what there is, from the year to today.
 - **Year and month:** decide what to do and when. Projects are bands across the year.
 - **Week and day:** a log of what happened, more than a schedule.
 - **Projects:** goals and tasks; the kanban holds what is moving now.
@@ -38,7 +39,7 @@ making it open source so that anyone can use it and adapt it. It is not a tool f
 |---|---|
 | A lot of text in Projects | Hard to read; editing now hides behind the pencil |
 | Titles in a strong colour | Did not read well |
-| Task names in the year | Too much; the year shows projects only |
+| Task names in the year | Too much; its bands show projects only, and tasks begin in the month and the week below |
 | A separate section for possibilities | They belong on the map, beside what they affect |
 | Months drawn as weeks without their days | Hard to understand |
 | Showing a project's state by changing its colour | Colour identifies the project |

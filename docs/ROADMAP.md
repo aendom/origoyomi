@@ -1,41 +1,39 @@
 # Roadmap
 
-The order the owner has agreed to. No dates. An idea enters here when its proposal is approved, and leaves for the
-[changelog](../CHANGELOG.md) when it is done.
+What comes next, in the order the owner has agreed to. There are no dates. What is finished is in the
+[changelog](../CHANGELOG.md), and where things stand today is in [STATUS.md](STATUS.md).
 
-## Now
+## Next, in this order
 
-Ten points the owner asked for on 2026-12-30, in the order proposed to him. Those marked *design first* are drawn and
-approved before any code.
+1. **A look of your own.** Mix a palette, a paper, lines and the rest, and keep the result with a name. A second button makes
+   a random look from everything that can be changed. To be drawn before it is built.
+2. **A plan for the versions.** How to have Origoyomi as an app on Windows 10 and 11, Mac and Linux, besides the online page.
+   Two ways to study: installing the online page from the browser, so that it works without internet, and a desktop app that
+   keeps the data in a file of your own.
+3. **A plan for printing.** The planner on paper, in A4, A5, A6, B6, B6 Slim and Weeks (the long, narrow size of the Hobonichi
+   Weeks), both for a professional printer and for printing at home.
 
-**Done in 0.23:** the dotted papers, the quieter week, the title in bold, today in colour at every scale, the row of the
-full day with its date and its way out, and the name of the app in three places, plain or in ink.
+The last two are plans to write and discuss, not features to build yet.
 
-**3. A look of one's own**, *design first*. After the new paper and the new places of the name, because it mixes them.
+## After that
 
-- The user makes and keeps a look.
-- A random look, which mixes everything that can be changed.
-
-**4. The Big Picture**: built in 0.24 as a cover and a new year, [proposal](proposals/0010-cover-and-year.md). The owner is
-trying them. Twelve months like a wall calendar stays as a candidate for the year.
-
-**5. Plans to write**
-
-- Versions for Windows 10 and 11, Mac, Linux and online. Starting points: installing the online page from the browser, to
-  work offline, and a desktop app with Tauri that keeps the data in a file of the user's.
-- A printable planner in A4, A5, A6, Weeks, B6 and B6 Slim, for professional printers and for printing at home. After The
-  Big Picture, whose year it will print.
-
-## Next
-
-- A palette from the logo: [proposal](proposals/0007-logo-palette.md), after the logo is chosen.
-- Tutorial for the four areas: [proposal](proposals/0006-tutorial.md), asked for by the owner, to be designed later.
+- **Tutorial.** A page that explains the planner with drawings and very few words. [Proposal](proposals/0006-tutorial.md).
 
 ## Later
 
-- A full week, to weigh with the owner before drawing anything: he thinks in weeks. His reference is the Hobonichi Weeks,
-  with the seven days on one page and a page of squared paper beside them. It must improve the design without making it
-  more complicated.
-- Yearly review: [proposal](proposals/0002-yearly-review.md), on hold while what exists is polished.
-- The same planner on several devices: a file in the user's Google Drive, or a home server.
-- A calendar subscription, which needs that server.
+Ideas the owner wants to keep, without a decision on when or how.
+
+- **A full week.** The seven days on one page, with a page of squared paper beside them, as in the Hobonichi Weeks. It must
+  improve the design without making it more complicated.
+- **Yearly review.** One page that looks back at the year: projects, drawings, habits and what is left. Two designs are
+  ready, and it is on hold. [Proposal](proposals/0002-yearly-review.md).
+- **The same planner on several devices.** Through a file in the user's Google Drive, or a small server at home.
+- **Calendar subscription.** Google Calendar and others would follow the planner by themselves, instead of importing a file.
+  It needs that server.
+
+## To decide
+
+- **An eleventh palette, with the colours of the logo.** Navy and red on white by day; cream and amber on navy by night. The
+  planner has ten palettes and none has exactly those colours. [Proposal](proposals/0007-logo-palette.md).
+- **Twelve months like a wall calendar,** as another way to see the year. It was drawn and liked, and kept aside while the
+  year of 0.24 is tried.

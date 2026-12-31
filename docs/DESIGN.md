@@ -12,7 +12,10 @@ The reference is a Japanese paper planner: quiet, precise, one ink, plenty of pa
 - **Contrast:** at least 4.5:1 for text, in both light and dark.
 - **Text:** as little as possible. Reading mode shows names; the pencil opens editing. No help text.
 - **Settings:** a label and its value share one line.
-- **One screen:** the page itself never scrolls; only columns do.
+- **One screen:** on a computer the page itself does not scroll; columns do. The cover on a phone and a year with many
+  projects are the exceptions.
+- **Light joins two scales.** In the year, the open month and the open week are lit and open into the next row: in the colour
+  of today if today is there, in ink if not.
 
 ## Symbols
 

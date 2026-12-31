@@ -4,7 +4,8 @@
 
 ## Problem
 
-The owner likes the colours of the logo samples and wants to keep them in mind for an extra theme.
+The owner liked the colours of the logo samples and asked to keep them in mind for an extra theme. The planner has ten
+palettes to choose from, and none of them has exactly the colours of the logo.
 
 ## Idea
 
@@ -26,4 +27,4 @@ None. One entry in `PALETTES` in `look.js`, with six project colours checked for
 
 ## Decision
 
-Pending. To be designed after the logo is chosen.
+Pending. The logo is chosen, so it can be designed as soon as the owner confirms that he still wants it.

@@ -1,10 +1,10 @@
 # Decisions
 
-What has been decided and why. What comes next is in [ROADMAP.md](ROADMAP.md).
+What has been decided and why, so that it is not discussed again without something new. What comes next is in [ROADMAP.md](ROADMAP.md).
 
 - **Everything visible at once.** Other calendars show a year, a month or a week. This one keeps the wider
   views beside the narrower one. It is the main reason the app exists.
-- **The year shows projects only.** Task names appear from the month inwards.
+- **The bands of the year show projects only.** Tasks begin in the month, as dots, and have names from the week on.
 - **A colour never appears without its name nearby.** In the narrow year the name goes inside the bar, as in the full
   year. A separate legend and the name on every task were designed and refused: one sends the eyes away, the other
   repeats itself.
@@ -23,9 +23,8 @@ What has been decided and why. What comes next is in [ROADMAP.md](ROADMAP.md).
 - **The full day has one job for each column:** hours, writing, drawing. One sheet for text and drawing was refused because
   it was not clear where to do each thing, and a fold that hides tasks and notes because they must always be seen.
 - **The date of the full day stands in the first row**, written like the headings of the columns, folded or with
-  its number in a box, so that hours,
-  tasks and drawing start together. Three large folds and the seven days of the week beside it were
-  refused. Its look is chosen in the settings, not by clicking on it: a click on a date always takes you somewhere.
+  its number in a box, so that hours, tasks and drawing start together. Three large folds and the seven days of the week
+  beside it were refused. Its look is chosen in the settings, not by clicking on it: a click on a date always takes you somewhere.
 - **Settings answer one question for each page:** how the planner looks (Appearance) and how days look (Dates).
 - **One general kanban.** Each card carries its project's colour.
 - **Tasks can wait inside a project.** They reach the kanban only when sent there.
@@ -51,17 +50,19 @@ What has been decided and why. What comes next is in [ROADMAP.md](ROADMAP.md).
   someone who remembers nothing should see it all at once, from the largest to the smallest. The cover is a page of
   information, not a decoration, and opening on today stays as a setting.
 - **The cover answers "what", the year answers "when".** The year opens into a month and a week, so the two do not repeat
-  each other. Other covers and years that were drawn are kept in the design file, because the owner wants to try these first.
+  each other. Other covers and years that were drawn are kept in the design file. The owner is
+  trying these first and may change them.
 - **AM and PM only where each half of the day starts.** On every number they were noise. The sun and the moon are offered too,
   but someone new would have to guess them, so 24 hours stays as the first choice.
+- **AM and PM are capitals,** as the owner prefers.
 - **The small month stands below the hours,** where the full day was empty. Its week is lit softly, so that the day stays the
   strongest mark: a week in full red was drawn and refused.
 - **The logo appears on the cover,** in the middle and only there, in the place of the name at the foot.
 - **In the year, the first click looks and the second one goes.** Projects have no click of their own there: the click
   reaches the month under them.
 - **One app icon, red.** Letting people choose it was considered and refused: one icon is easier to recognise.
-- **Settings are short pages.** The first page keeps what is used once or must be easy to find: title, language, files
-  and About. How things look goes in pages of its own, one level deep.
+- **Settings are short pages.** The first page keeps what is used once or must be easy to find: title, language,
+  what it opens on, and About. The rest goes in pages of its own, one level deep.
 - **About lives in the settings,** not in a tab, because it is read once.
 - **Language is offered in six versions,** Japanese included because the idea comes from Japanese planners.
 - **The browser holds the data for now,** with a backup file to move it. Google Calendar cannot be the store: it

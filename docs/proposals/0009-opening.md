@@ -1,6 +1,7 @@
 # 0009 What the planner shows when it opens
 
-**State:** done
+**State:** done, and changed two days later by [0010](0010-cover-and-year.md): the planner now opens on a cover, and opening on
+today is a setting.
 
 ## Problem
 

@@ -24,13 +24,13 @@ Drawings are the exception: strokes go to `ink` and IndexedDB, and have their ow
 | `ink.js` | Drawings: stroke shapes and IndexedDB |
 | `paper.js` | The square that rows, columns and paper share, and fitting the columns to it |
 | `pieces.js` | Small HTML pieces shared by views, goal and project status |
-| `calendar.js` | Year, month, week, day and the 24-hour strip |
+| `calendar.js` | Month, week, day and the strip of hours; the narrow year beside them and on phones |
 | `projects.js` | Project list, kanban, task dialog |
 | `habits.js` | Habits: month, year and editing |
 | `about.js` | About page and its folded strip |
-| `today.js` | Today's date, the name, and the settings for both |
+| `today.js` | Today's date, the name, how hours are written, and the settings for all three |
 | `logo.js` | The compact logo, in the colours of the palette |
-| `day.js` | The full day: its date, the way out, tasks, notes, the sheet and its tools |
+| `day.js` | The full day: its date, the way out, tasks, notes, the small month, the sheet and its tools |
 | `zoom.js` | The year on wide screens: year, open month and open week |
 | `cover.js` | The cover: year, month, week and today |
 | `tasks.js` | Moving and scheduling tasks: `setStatus`, `schedule`, `moveTo` |
@@ -61,6 +61,8 @@ Drawings are the exception: strokes go to `ink` and IndexedDB, and have their ow
   reach 4.5:1 on the background.
 - **A language:** copy `src/lang/en.json`, translate the values, and add its code to `LANGS` in `build.py`.
   Words in `{braces}` are filled in by the code and may move. Keep every list at the same length.
+- **A setting:** a default in `settings` in `look.js`, its choices in the page it belongs to, and its name in both lists of
+  `files.js`, or backups will lose it. Describe it in `DATA.md`.
 - **A button:** add `data-a="thing"` to the HTML and `thing` to `actions`.
 - **A field on tasks:** make it optional, so old data still loads, and describe it in `DATA.md`.
 
