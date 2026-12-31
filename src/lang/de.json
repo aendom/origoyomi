@@ -436,5 +436,10 @@
     "24 Stunden",
     "AM und PM",
     "Sonne und Mond"
+  ],
+  "smallMonths": "Monate im ganzen Tag",
+  "oneOrTwo": [
+    "Einer",
+    "Zwei"
   ]
 }

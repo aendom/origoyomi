@@ -77,26 +77,41 @@ const drawingTools = () => {
     )}<u></u>${pick('tool', 3, penTool === 3, tr('pens')[3], ICONS.rub)}<button class="ib" data-a="inkback" aria-label="${tr('undoStroke')}" title="${tr('undoStroke')}">${ICONS.undo}</button><u></u><button class="ib" data-a="inksave" aria-label="${tr('saveDrawing')}" title="${tr('saveDrawing')}">${ICONS.save}</button>${clearButton()}<small id="tip" aria-live="polite">${tip}</small></div>`;
 };
 
-// The month of the day, below its hours, with the week in the colour of today or, any other week, in ink
-const smallMonth = () => {
+// One month below the hours, or two: the one before until the 15th, the one after from the 16th.
+// The pair stays where it is while days are clicked in it, so that nothing moves under the pointer.
+const SMALL_MONTHS = ['1', '2'];
+
+if (!SMALL_MONTHS.includes(settings.months)) settings.months = '2';
+
+let heldMonths = null;
+
+const monthsBelow = () => {
   const day = dateOf(state.week, state.day),
-    m = Math.max(0, monthOf(day)),
-    first = weekday(new Date(2027, m, 1)),
-    row = d => Math.floor((d - 1 + first) / 7) + 3,
-    // The first days of the planner are the last ones of 2026: its first month has no row for them
-    inside = monthOf(day) === m;
-  return `<div class="mc"><button data-a="month" data-v="${m}" aria-label="${tr('open', { x: monthName(m) })}">${monthName(m)}</button>${[...tr('dayInitials')].map(l => `<span>${l}</span>`).join('')}${inside ? `<i class="${state.week === todayPlace().week ? 'is-now' : ''}" style="grid-row:${row(day.getDate())}"></i>` : ''}${Array.from(
-    { length: daysOfMonth(m) },
-    (_, i) => {
-      const d = new Date(2027, m, i + 1),
-        k = keyOfDate(d);
-      return `<button class="d${weekday(d)} ${k === dayKey() ? 'on' : ''} ${isT(d) ? 'now' : ''}" style="grid-area:${row(i + 1)}/${weekday(d) + 1}" data-a="fullDayOf" data-v="${k}" data-drop="d:${k}" aria-label="${dayTitle(d)}">${i + 1}</button>`;
-    },
-  ).join('')}</div>`;
+    m = monthOf(day);
+  if (settings.months === '1') return [m];
+  if (heldMonths?.includes(m) && heldMonths.length === 2) return heldMonths;
+  return day.getDate() > 15 ? [m, m + 1] : [m - 1, m];
 };
 
+// The month of the day is in ink, and its neighbour muted. The week is in the colour of today or, any other, in ink.
+// The planner starts in the last days of 2026: the days before them are there to be seen only.
+const smallMonth = m => {
+  const here = m === monthOf(dateOf(state.week, state.day)),
+    days = Array.from({ length: daysOfMonth(m) }, (_, i) => new Date(2027, m, i + 1)),
+    row = d => Math.floor((d.getDate() - 1 + weekday(days[0])) / 7) + 3,
+    week = days.filter(d => weekOfDate(d) === state.week);
+  return `<div class="mc ${here ? 'here' : ''}">${m < 0 ? `<b>${monthName(m)}</b>` : `<button class="mct" data-a="month" data-v="${m}" aria-label="${tr('open', { x: monthName(m) })}">${monthName(m)}</button>`}${[...tr('dayInitials')].map(l => `<span>${l}</span>`).join('')}${week.length ? `<i class="${state.week === todayPlace().week ? 'is-now' : ''}" style="grid-area:${row(week[0])}/${weekday(week[0]) + 1}/auto/span ${week.length}"></i>` : ''}${days
+    .map(d => {
+      const k = keyOfDate(d);
+      return `<button class="md1 d${weekday(d)} ${k === dayKey() ? 'on' : ''} ${isT(d) ? 'now' : ''}" style="grid-area:${row(d)}/${weekday(d) + 1}" ${d < dateOf(0) ? 'disabled' : `data-a="fullDayOf" data-v="${k}" data-drop="d:${k}"`} aria-label="${dayTitle(d)}">${d.getDate()}</button>`;
+    })
+    .join('')}</div>`;
+};
+
+const smallMonths = () => `<div class="mcs">${monthsBelow().map(smallMonth).join('')}</div>`;
+
 const fullDay = k =>
-  `${dayBar(dateOf(state.week, state.day))}<div class="full" data-sc="p"><div class="fa" data-sc="f${k}">${hourStrip(k)}${smallMonth()}</div><div class="fb" data-sc="n${k}"><h2 class="t1">${tr('tasks')}</h2><div class="un" data-drop="d:${k}">${untimedTasks(k)}${freePlace('d:' + k)}</div><h2 class="t2">${tr('notes')}</h2>${logBox(k)}</div><div class="fc">${drawingTools()}<div class="fs2"><svg id="sheet" preserveAspectRatio="xMinYMin meet" role="img" aria-label="${tr('drawArea')}"><g id="ig">${strokesSvg(k)}</g><path id="lv" d="M0 0" fill="${INK_COLORS[penTool] || 'transparent'}"/></svg><p id="hint" ${ink[k]?.length ? 'hidden' : ''}>${ICONS.pen}${tr('drawHere')}</p></div></div></div>`;
+  `${dayBar(dateOf(state.week, state.day))}<div class="full" data-sc="p"><div class="fa" data-sc="f${k}">${hourStrip(k)}${smallMonths()}</div><div class="fb" data-sc="n${k}"><h2 class="t1">${tr('tasks')}</h2><div class="un" data-drop="d:${k}">${untimedTasks(k)}${freePlace('d:' + k)}</div><h2 class="t2">${tr('notes')}</h2>${logBox(k)}</div><div class="fc">${drawingTools()}<div class="fs2"><svg id="sheet" preserveAspectRatio="xMinYMin meet" role="img" aria-label="${tr('drawArea')}"><g id="ig">${strokesSvg(k)}</g><path id="lv" d="M0 0" fill="${INK_COLORS[penTool] || 'transparent'}"/></svg><p id="hint" ${ink[k]?.length ? 'hidden' : ''}>${ICONS.pen}${tr('drawHere')}</p></div></div></div>`;
 
 // What the sheet shows: the page, as tall as its frame, grown to hold every stroke
 const sheetBounds = k => {

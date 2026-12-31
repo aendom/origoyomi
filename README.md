@@ -41,7 +41,7 @@ colour at every scale.
 
 ## Full day
 
-Each day has its tasks, a strip of 24 hours and notes. *Full day* gives it the whole screen, with a small month to move
+Each day has its tasks, a strip of 24 hours and notes. *Full day* gives it the whole screen, with two small months to move
 between days and a page to draw on: pen pressure, three colours, three widths, and the drawing can be saved as a picture.
 
 ![A day opens, an island is drawn on its page, and the drawing stays in the day](docs/images/full-day.gif)

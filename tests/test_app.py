@@ -620,6 +620,11 @@ def test_small_month_of_the_full_day(browser):
     p.click('#now [data-v="3"]')
     p.click("#day .go-full")
     here = lambda: [state(p)[k] for k in ("depth", "month", "week", "day")]
+    p.click("#gear")
+    p.click("#set-date")
+    p.click("#l-months-1")
+    p.keyboard.press("Escape")
+    assert not p.locator("#set").is_visible() and state(p)["depth"] == 4, "Escape closes the settings, not the day"
     assert p.locator(".mc .on.now").inner_text() == "23" and p.locator(".mc i.is-now").count() == 1
     p.click('.mc [data-v="9-0"]')
     assert here() == [4, 2, 9, 0] and p.locator(".mc .on").inner_text() == "1"
@@ -635,6 +640,42 @@ def test_small_month_of_the_full_day(browser):
         p.locator(".mc button").last.click()
         assert here() == [4, 2, 13, 2], (width, height)
         p.click(".shut")
+
+
+def test_two_small_months(browser):
+    p = open_page(browser)
+    names = lambda: [t.strip() for t in p.locator(".mc > :first-child").all_inner_texts()]
+    ink = lambda: p.locator(".mc.here > :first-child").inner_text()
+    marked = lambda: p.locator(".mc i.is-now").count()
+
+    def on(date):
+        p.clock.set_fixed_time(date + "T12:00:00")
+        p.reload()
+        p.click('#now [data-v="3"]')
+        p.click("#day .go-full")
+        return names(), ink(), marked()
+
+    # The month before until the 15th, the month after from the 16th; nothing moves when the month ends
+    assert on("2027-04-02") == (["March", "April"], "April", 2), "a week in two months is marked in both"
+    assert on("2027-04-15") == (["March", "April"], "April", 1)
+    assert on("2027-04-22") == (["April", "May"], "April", 1)
+    assert on("2027-04-30") == (["April", "May"], "April", 2)
+    assert on("2027-05-02") == (["April", "May"], "May", 2)
+    # A click in them does not move them; they settle when the full day is opened again
+    p.locator(".mc.here .md1").nth(19).click()
+    assert names() == ["April", "May"] and p.locator(".mc .on").inner_text() == "20" and state(p)["depth"] == 4
+    p.locator(".mc >> nth=0").locator(".md1").nth(8).click()
+    assert names() == ["April", "May"] and ink() == "April" and state(p)["month"] == 3
+    p.click(".shut")
+    p.click("#day .go-full")
+    assert names() == ["March", "April"]
+    # The planner starts on 28 December 2026: that month is seen, but only its last four days open
+    assert on("2026-12-31") == (["December", "January"], "December", 2)
+    assert p.locator(".mc >> nth=0").locator(".md1:enabled").all_inner_texts() == ["28", "29", "30", "31"]
+    assert on("2027-01-01") == (["December", "January"], "January", 2)
+    p.locator(".mc >> nth=0").locator(".md1:enabled").first.click()
+    assert [state(p)[k] for k in ("depth", "week", "day")] == [4, 0, 0] and names() == ["December", "January"]
+    assert on("2027-12-31")[0] == ["December", "January"]
 
 
 def test_cover_of_an_empty_planner(browser):

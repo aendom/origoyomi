@@ -129,6 +129,7 @@ const dateSettingsHtml = () => {
 <h3>${tr('order')}</h3><div class="rows">${DATE_ORDERS.map((o, i) => `<button id="l-order-${o}" data-a="look" data-k="order" data-v="${o}" aria-pressed="${settings.order === o}"><span>${tr('orders')[i]}</span><small>${plain(o)}</small></button>`).join('')}<button id="l-week" data-a="look" data-k="week" data-v="${settings.week ? '' : 1}" role="switch" aria-checked="${!!settings.week}"><span>${tr('showWeek')}</span><i></i></button></div>
 <h3>${tr('dateTop')}</h3>${choices('date', DATE_LOOKS, tr('dateLooks'), v => look[v])}
 <h3>${tr('fullDay')}</h3>${choices('dayDate', DAY_DATES, tr('dayDates'), v => (v === 'strip' ? look.strip : `<span class="ttp ${v}"><i></i><i></i></span>`))}
+<h3>${tr('smallMonths')}</h3>${choices('months', SMALL_MONTHS, tr('oneOrTwo'), v => `<span class="mcp">${'<i></i>'.repeat(+v)}</span>`)}
 <h3>${tr('hours')}</h3>${choices('hours', HOURS, tr('hourStyles'), v => `<span class="hop">${v === '24' ? '<b>15</b>' : v === 'ampm' ? '<b>3</b><small>PM</small>' : SUN + MOON}</span>`)}
 <h3>${tr('todayMark')}</h3>${choices('today', TODAY_MARKS, tr('todayMarks'), v => `<span class="tdp ${v}"><b>${d.getDate()}</b></span>`)}
 <h3>${tr('weekend')}</h3>${choices('weekend', WEEKENDS, tr('weekends'), v => `<span class="wkp w-${v}">${'<i></i>'.repeat(7)}</span>`)}`;

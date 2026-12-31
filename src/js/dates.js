@@ -28,7 +28,7 @@ const weeksOfMonth = m => {
 
 const yearOfMonth = m => 2027 + Math.floor(m / 12);
 
-const monthName = m => tr('months')[m % 12];
+const monthName = m => tr('months')[(m + 12) % 12];
 
 const yearStart = () => (state.y - 2027) * 12;
 

@@ -7,6 +7,7 @@ function render() {
     $(b.dataset.tab).hidden = b.dataset.tab !== state.tab;
   });
   document.body.dataset.area = state.tab;
+  if (state.tab !== 'time' || state.depth !== 4) heldMonths = null;
   $('undo').hidden = !undoStack.length;
   const a = document.activeElement,
     f =

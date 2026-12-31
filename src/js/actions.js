@@ -160,6 +160,7 @@ const actions = {
   // Another day of the small month: the full day stays open, and the month under the pointer
   fullDayOf: v => {
     const top = document.querySelector('.fa').scrollTop;
+    heldMonths = monthsBelow();
     [state.week, state.day] = v.split('-').map(Number);
     state.month = Math.max(0, monthOf(dateOf(state.week, state.day)));
     state.y = yearOfMonth(state.month);

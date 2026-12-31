@@ -91,6 +91,7 @@ let settings = {
     lines: 'thin',
     opens: 'cover',
     hours: '24',
+    months: '2',
   },
   settingsOpen = false,
   settingsPage = '',

@@ -55,6 +55,9 @@ What has been decided and why, so that it is not discussed again without somethi
 - **AM and PM only where each half of the day starts.** On every number they were noise. The sun and the moon are offered too,
   but someone new would have to guess them, so 24 hours stays as the first choice.
 - **AM and PM are capitals,** as the owner prefers.
+- **Two small months, not three.** The owner's rule: near the end of a month the next one matters, and near its start the one
+  before. They go in order, so nothing moves when a month ends; the change falls on the 16th. Three months, as in Franklin
+  planners, took room from the notes. One month stays as a setting.
 - **The small month stands below the hours,** where the full day was empty. Its week is lit softly, so that the day stays the
   strongest mark: a week in full red was drawn and refused.
 - **The logo appears on the cover,** in the middle and only there, in the place of the name at the foot.

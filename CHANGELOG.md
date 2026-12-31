@@ -4,8 +4,11 @@ Versions follow [Semantic Versioning](https://semver.org). Before 1.0, features 
 
 ## 0.26.0 - 2026-12-31
 
+- Two small months in the full day: the one before until the 15th, the one after from the 16th. They stay in place while days
+  are clicked in them. A setting in Dates goes back to one.
 - In the year, a line between Sunday and Monday and the name of each week above its days. A click on the name opens the week
   below, and one more goes to it.
+- Escape closes the settings when they are open. Before, it closed the full day behind them.
 
 ## 0.25.0 - 2026-12-30
 

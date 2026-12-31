@@ -368,5 +368,10 @@
     "24 horas",
     "AM y PM",
     "Sol y luna"
+  ],
+  "smallMonths": "Meses en el día completo",
+  "oneOrTwo": [
+    "Uno",
+    "Dos"
   ]
 }

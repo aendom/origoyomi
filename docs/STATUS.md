@@ -5,7 +5,7 @@
 ## Works today
 
 - **Cover:** the projects of the year, the month, the week and today on one page.
-- **Calendar** from 2027 on: year, month, week and day, and a full day with hours, tasks, notes, drawing and a small month.
+- **Calendar** from 2027 on: year, month, week and day, and a full day with hours, tasks, notes, drawing and small months.
 - **Projects** with goals and a kanban, a **map** of ideas, and **habits**.
 - Ten palettes, six papers and six languages.
 - A backup file, and export to other calendars.

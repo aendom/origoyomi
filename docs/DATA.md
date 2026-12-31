@@ -5,7 +5,7 @@
 | Place | Key | Holds |
 |---|---|---|
 | localStorage | `agenda27` | The whole `state` as JSON |
-| localStorage | `agendaLook` | Title, language, palette, paper, light or dark; `date`, `order`, `week` and `mark` (`foot`, `spine`, `bar`, `footink`, `ink` for the spine in ink, `barink`) for the date and the name; `today` (`box`, `row`) and `weekend` (`none`, `step`, `full`); `dayDate` (`title`, `strip`, `box`) and `lines` (`thin`, `medium`, `thick`); `opens` (`cover`, `day`), what the planner opens on; `hours` (`24`, `ampm`, `sun`), how hours are written, though they are always kept from 0 to 24; `saved`, the day of the last backup |
+| localStorage | `agendaLook` | Title, language, palette, paper, light or dark; `date`, `order`, `week` and `mark` (`foot`, `spine`, `bar`, `footink`, `ink` for the spine in ink, `barink`) for the date and the name; `today` (`box`, `row`) and `weekend` (`none`, `step`, `full`); `dayDate` (`title`, `strip`, `box`) and `lines` (`thin`, `medium`, `thick`); `opens` (`cover`, `day`), what the planner opens on; `hours` (`24`, `ampm`, `sun`), how hours are written, though they are always kept from 0 to 24; `months` (`1`, `2`), small months of the full day; `saved`, the day of the last backup |
 | IndexedDB | database `agenda-ink`, store `ink` | Drawings, one entry per day |
 
 Tabs of the same browser follow each other through the `storage` event; drawings do not until the page is reloaded.

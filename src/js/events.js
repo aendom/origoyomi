@@ -243,7 +243,10 @@ document.addEventListener('keydown', e => {
       renderMap();
     } else if (clearAsked) askClear(false);
     else if (typing) x.blur();
-    else if (state.tab === 'time' && state.depth === 4 && !document.querySelector('dialog[open]'))
+    else if (settingsOpen && !document.querySelector('dialog[open]')) {
+      $('gear').click();
+      $('gear').focus();
+    } else if (state.tab === 'time' && state.depth === 4 && !document.querySelector('dialog[open]'))
       actions.up(3);
   }
   if (e.key === 'Delete' && !typing && state.tab === 'map' && state.sel) removeSelected();
