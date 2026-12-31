@@ -660,6 +660,17 @@ def test_year_opens_into_month_and_week(browser):
     assert names() == ["August", "Week 30"] and dates()[-1] == 1 and p.locator(".zd").count() == 31
     p.click(".zd >> nth=11")
     assert names() == ["August", "Week 32"] and 12 in dates() and place()[1] == 0
+    # The weeks of a month that starts and ends in the middle of one
+    p.click(".ym >> nth=4")
+    assert p.locator(".zs").all_inner_texts() == ["W17", "W18", "W19", "W20", "W21", "W22"]
+    edges = p.evaluate("""() => [[...document.querySelectorAll('.zs')], [...document.querySelectorAll('.zd:first-child, .zd.d0')]]
+        .map(l => l.map(e => Math.round(e.getBoundingClientRect().left)))""")
+    assert edges[0] == edges[1], edges
+    p.click(".zs >> nth=3")
+    assert names() == ["May", "Week 20"] and place()[1] == 0
+    p.click(".zs >> nth=3")
+    assert place() == ["time", 2, 4, 20], place()
+    p.click('#now [data-v="0"]')
     # A click on a band reaches the month under it; a click on a goal opens its week
     band = p.locator(".bn").first.bounding_box()
     p.mouse.click(band["x"] + band["width"] * 0.61, band["y"] + 20)

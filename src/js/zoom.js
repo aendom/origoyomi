@@ -94,6 +94,12 @@ function zoomMonth(open) {
         .map(t => `<i class="${t.s[k] ? 'dn' : ''}" style="${colorVar(projectById(t.r))}"></i>`)
         .join('')}${T.length > 3 ? `<small>+${T.length - 2}</small>` : ''}</button>`;
     })
+    .join('')}${weeksOfMonth(m)
+    .map(w => {
+      // Where the week starts inside the month: its Monday, or the first day of the month
+      const at = Math.max(0, Math.round((dateOf(w) - days[0]) / 864e5));
+      return `<button class="zs ${w === open ? 'lit' : ''} ${w === today.week ? 'is-now' : ''} ${at === days.length - 1 ? 'end' : ''}" style="left:${at * FAR}%" data-a="zoomWeek" data-v="${w}" aria-label="${tr('week', { n: weekNumber(w) })}">${weekLabel(w)}</button>`;
+    })
     .join('')}${G.map(o => {
     const at = Math.max(0, Math.min(days.length - 1, Math.round((o.d - days[0]) / 864e5))),
       // Near the end of the month the name goes before its mark

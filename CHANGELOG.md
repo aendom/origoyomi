@@ -2,6 +2,11 @@
 
 Versions follow [Semantic Versioning](https://semver.org). Before 1.0, features may change.
 
+## 0.26.0 - 2026-12-31
+
+- In the year, a line between Sunday and Monday and the name of each week above its days. A click on the name opens the week
+  below, and one more goes to it.
+
 ## 0.25.0 - 2026-12-30
 
 - Hours in 24, in 12 with AM and PM, or in 12 with a sun at noon and a moon at midnight. Chosen in Dates, it reaches the

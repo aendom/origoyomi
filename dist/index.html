@@ -3351,6 +3351,26 @@ main {
 .zd.lit {
   background: color-mix(in srgb, var(--z) 9%, transparent);
 }
+/* Weeks: a line before each Monday, and the name beside it */
+.zd.d0:not(:first-child) {
+  box-shadow: inset 1px 0 var(--line);
+}
+.zs {
+  position: absolute;
+  top: 0;
+  padding-inline-start: 8px;
+  font-size: 14px;
+  line-height: 20px;
+  white-space: nowrap;
+  color: var(--mut);
+}
+.zs.lit {
+  color: var(--z);
+  font-weight: 700;
+}
+.zs:hover {
+  text-decoration: underline;
+}
 .zd b {
   width: 24px;
   max-width: 100%;
@@ -3488,6 +3508,15 @@ main {
   }
   .zd b {
     font-size: 14px;
+  }
+  .zs {
+    padding-inline-start: 3px;
+    font-size: 11px;
+  }
+  /* A last week of one day has only the width of that day */
+  .zs.end {
+    padding: 0;
+    font-size: 10px;
   }
   .zw {
     grid-template-columns: 1fr;
@@ -5704,7 +5733,7 @@ function renderHabits() {
 }
 
 // About: a full page over the planner, opened from the last line of the settings.
-const VERSION = '0.25.0';
+const VERSION = '0.26.0';
 
 // The folded strip shows today's date; the bands on it are only a drawing.
 // Each band is [left, width, top, project colour], in percent.
@@ -6162,6 +6191,12 @@ function zoomMonth(open) {
       )
         .map(t => `<i class="${t.s[k] ? 'dn' : ''}" style="${colorVar(projectById(t.r))}"></i>`)
         .join('')}${T.length > 3 ? `<small>+${T.length - 2}</small>` : ''}</button>`;
+    })
+    .join('')}${weeksOfMonth(m)
+    .map(w => {
+      // Where the week starts inside the month: its Monday, or the first day of the month
+      const at = Math.max(0, Math.round((dateOf(w) - days[0]) / 864e5));
+      return `<button class="zs ${w === open ? 'lit' : ''} ${w === today.week ? 'is-now' : ''} ${at === days.length - 1 ? 'end' : ''}" style="left:${at * FAR}%" data-a="zoomWeek" data-v="${w}" aria-label="${tr('week', { n: weekNumber(w) })}">${weekLabel(w)}</button>`;
     })
     .join('')}${G.map(o => {
     const at = Math.max(0, Math.min(days.length - 1, Math.round((o.d - days[0]) / 864e5))),
@@ -6848,6 +6883,11 @@ const actions = {
     if (state.month === +v) return actions.month(v);
     state.month = +v;
     state.week = openWeek();
+    render();
+  },
+  zoomWeek: v => {
+    if (openWeek() === +v) return actions.week(v);
+    state.week = +v;
     render();
   },
   zoomDay: v => {

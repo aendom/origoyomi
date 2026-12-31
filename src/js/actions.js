@@ -127,6 +127,11 @@ const actions = {
     state.week = openWeek();
     render();
   },
+  zoomWeek: v => {
+    if (openWeek() === +v) return actions.week(v);
+    state.week = +v;
+    render();
+  },
   zoomDay: v => {
     if (weekOfKey(v) === openWeek()) return actions.mday(v);
     state.week = weekOfKey(v);
