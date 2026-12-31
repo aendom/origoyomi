@@ -22,6 +22,8 @@ full day with its date and its way out, and the name of the app in three places,
   in Projects. Ideas to draw: icons, more information, the weeks and the days.
 - Eight ideas were drawn on 2026-12-30. Two stay as strong candidates: a summary under the year (this week, the next goals,
   this month), and twelve months like a wall calendar, which that same person liked best. Combinations are being drawn.
+- The owner noticed that his question is not about the year but about what he has: projects this year, goals and pending
+  tasks this month, and this week. That may be a cover, a first page apart from the calendar. Being drawn, not decided.
 - Whatever is chosen, clicking on a project should not take anyone out of the calendar.
 
 **5. Plans to write**
