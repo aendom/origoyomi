@@ -79,13 +79,21 @@ function coverWeek(now) {
 }
 
 function coverDay(now) {
-  const q = now.week + '-' + now.day,
-    hour = h => `${Math.floor(h)}${h % 1 ? ':30' : ''}`;
+  const q = now.week + '-' + now.day;
   renderingColumn = null;
   return `<button class="cn" data-a="today" data-v="3" aria-label="${tr('open', { x: dayTitle(dateOf(now.week, now.day)) })}"><b>${tr('days')[now.day]}</b><strong>${dateOf(now.week, now.day).getDate()}</strong></button><div class="cl">${dayTasks(
     q,
   )
-    .map(t => `<div class="ci ct"><span>${t.hr?.[q] ? hour(t.hr[q][0]) : ''}</span>${taskLine(t, q)}</div>`)
+    .map(
+      t =>
+        `<div class="ci ct ${settings.hours === '24' ? '' : 'half'}"><span>${
+          t.hr?.[q]
+            ? hourParts(t.hr[q][0])
+                .map((x, i) => (i && x ? `<small>${x}</small>` : x))
+                .join('')
+            : ''
+        }</span>${taskLine(t, q)}</div>`,
+    )
     .join('')}${adderHtml('d:' + q)}</div>`;
 }
 

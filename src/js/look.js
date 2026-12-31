@@ -90,6 +90,7 @@ let settings = {
     dayDate: 'strip',
     lines: 'thin',
     opens: 'cover',
+    hours: '24',
   },
   settingsOpen = false,
   settingsPage = '',

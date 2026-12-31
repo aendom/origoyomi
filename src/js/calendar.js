@@ -94,7 +94,7 @@ function hourStrip(k) {
     },
     (_, i) => {
       const n = (i + 5) % 24;
-      return `<div class="tc" style="top:${i * u}px">${n % 3 ? '<i></i>' : `<span class="b">${n}</span>`}</div>`;
+      return `<div class="tc" style="top:${i * u}px">${n % 3 ? '<i></i>' : hourInStrip(n)}</div>`;
     },
   ).join('')}${E.map((e, i) => {
     const L = Math.max(e.y, last + SQUARE);

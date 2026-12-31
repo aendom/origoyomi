@@ -430,5 +430,11 @@
   "pendingCount": [
     "{n} to do",
     "{n} to do"
+  ],
+  "hours": "Hours",
+  "hourStyles": [
+    "24 hours",
+    "AM and PM",
+    "Sun and moon"
   ]
 }

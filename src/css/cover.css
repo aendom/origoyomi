@@ -237,6 +237,16 @@
   width: 40px;
   font-weight: 700;
 }
+.cvd .half > span {
+  width: 60px;
+  white-space: nowrap;
+}
+.cvd .ct small {
+  padding-inline-start: 3px;
+  font-size: 11px;
+  font-weight: 400;
+  color: inherit;
+}
 .cvd .tk .cr,
 .cvd .tk.dn .tx {
   color: var(--bg);

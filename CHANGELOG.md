@@ -2,6 +2,15 @@
 
 Versions follow [Semantic Versioning](https://semver.org). Before 1.0, features may change.
 
+## 0.25.0 - 2026-12-30
+
+- Hours in 24, in 12 with AM and PM, or in 12 with a sun at noon and a moon at midnight. Chosen in Dates, it reaches the
+  day, the full day, the cover and the hour of a task.
+- The full day has a small month below its hours, with its week in the colour of today. A click goes to another day without
+  leaving the full day, and a task can be dropped on any day.
+- What the planner opens on is now part of the backup.
+- The phone screens of the README stand on a transparent background.
+
 ## 0.24.1 - 2026-12-30
 
 - The tails of the letters in the names of the projects are no longer cut on the cover.

@@ -14,22 +14,34 @@ Six languages: Spanish, English, French, German, Italian and Japanese. Open sour
 
 The name comes from *origoyomi* (折暦), a Japanese calendar folded like an accordion.
 
-![The year opens into a month, a week and a day, and folds back](docs/images/unfold.gif)
+![From the cover to the year, and then to a month, a week and a day](docs/images/unfold.gif)
 
 **[Open it in your browser](https://aendom.github.io/origoyomi/)**. There is nothing to install and no account.
 
 **Work in progress.** It works, but it is not final. See [where it stands](docs/STATUS.md).
 
+## Cover
+
+The first page answers one question: what do I have? The projects of the year, the goals and pending tasks of the month,
+the week, and today. Every part leads to its place in the calendar.
+
+![Year, month and week in three columns, and today in red](docs/images/cover.png)
+
 ## Calendar
 
-Pick a month and it opens beside the year; pick a week, then a day. Nothing you came from leaves the screen. Each project
-is a band of colour with its name, and its tasks keep that colour at every scale.
+The year opens into a month, and the month into a week, on one page. Click on another month to look into it, and once more to
+go there.
+
+![The bands of the projects over the year, the days of March and the seven days of week 12](docs/images/year.png)
+
+From there a month, a week and a day open side by side, and nothing you came from leaves the screen. Each project keeps its
+colour at every scale.
 
 ![A day open beside its week, its month and the year](docs/images/day.png)
 
 ## Full day
 
-Each day has its tasks, a 24-hour strip and notes. *Full day* gives it the whole screen, with a page to draw on: pen
+Each day has its tasks, a 24-hour strip, notes and a small month to move between days. *Full day* gives it the whole screen, with a page to draw on: pen
 pressure, three colours, three widths, and the drawing can be saved as a picture.
 
 ![A day opens, an island is drawn on its page, and the drawing stays in the day](docs/images/full-day.gif)
@@ -65,9 +77,11 @@ Mark each day and see the month as bands, or the year week by week.
 | **Dividing lines** | Thin, medium or thick |
 | **Name of the app** | At the foot, on the spine or in the bar, plain or in ink |
 | **Title** | Your own |
+| **Opens on** | The cover or today |
 | **Dates** | Year, day or month first, with or without the week |
 | **Date at the top** | Folded strip, text, day or hidden |
 | **Date of the full day** | Title, folded strip or box |
+| **Hours** | 24, 12 with AM and PM, or 12 with a sun and a moon |
 | **Today** | The number or the whole row |
 | **Weekend** | No shade, soft Saturday or both days |
 
@@ -75,7 +89,7 @@ Mark each day and see the month as bands, or the year week by week.
 
 One scale at a time.
 
-![Year, month, week and day on a phone](docs/images/phone.png)
+![Cover, year, month, week and day on a phone](docs/images/phone.png)
 
 ## Run it
 

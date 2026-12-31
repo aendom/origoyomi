@@ -41,13 +41,14 @@ const saveBackup = async () => {
   const strokes = {};
   for (const k in ink)
     if (ink[k].length) strokes[k] = ink[k].map(({ i, p, w }) => ({ i, p, ...(w && { w }) }));
-  const { name, pal, paper, dark, date, order, week, mark, today, weekend, dayDate, lines } = settings;
+  const { name, pal, paper, dark, date, order, week, mark, today, weekend, dayDate, lines, opens, hours } =
+    settings;
   const data = { app: 'origoyomi', format: 1, saved: new Date().toISOString() };
   const saved = await saveFile(
     `origoyomi-${isoDate(new Date())}.json`,
     JSON.stringify({
       ...data,
-      look: { name, pal, paper, dark, date, order, week, mark, today, weekend, dayDate, lines },
+      look: { name, pal, paper, dark, date, order, week, mark, today, weekend, dayDate, lines, opens, hours },
       state,
       ink: strokes,
     }),
@@ -189,6 +190,7 @@ const readBackup = file => {
   if (DAY_DATES.includes(l.dayDate)) look.dayDate = l.dayDate;
   if (RULES.includes(l.lines)) look.lines = l.lines;
   if (WEEKENDS.includes(l.weekend)) look.weekend = l.weekend;
+  if (HOURS.includes(l.hours)) look.hours = l.hours;
   if (OPENINGS.includes(l.opens)) look.opens = l.opens;
   if (typeof l.week === 'boolean') look.week = l.week;
   return { state, ink: drawings, look };

@@ -52,6 +52,10 @@ What has been decided and why. What comes next is in [ROADMAP.md](ROADMAP.md).
   information, not a decoration, and opening on today stays as a setting.
 - **The cover answers "what", the year answers "when".** The year opens into a month and a week, so the two do not repeat
   each other. Other covers and years that were drawn are kept in the design file, because the owner wants to try these first.
+- **AM and PM only where each half of the day starts.** On every number they were noise. The sun and the moon are offered too,
+  but someone new would have to guess them, so 24 hours stays as the first choice.
+- **The small month stands below the hours,** where the full day was empty. Its week is lit softly, so that the day stays the
+  strongest mark: a week in full red was drawn and refused.
 - **The logo appears on the cover,** in the middle and only there, in the place of the name at the foot.
 - **In the year, the first click looks and the second one goes.** Projects have no click of their own there: the click
   reaches the month under them.

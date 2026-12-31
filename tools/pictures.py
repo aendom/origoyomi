@@ -14,7 +14,6 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parent.parent
 PAGE = (ROOT / "dist" / "index.html").as_uri()
 OUT = ROOT / "docs" / "images"
-FONT = "https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap"
 FPS = 20
 
 CURSOR = """() => {
@@ -50,6 +49,8 @@ def save(image, name, width=None):
 def screens(browser, tmp, prepare):
     page = open_page(browser, prepare=prepare)
     shots = {
+        "cover": ["#tab-cover"],
+        "year": ["#tab-time", "#now button >> nth=0"],
         "map": ["#tab-map"],
         "habits": ["#tab-hab"],
     }
@@ -123,8 +124,10 @@ class Film:
 
 
 def unfolding(browser, tmp, prepare):
-    """The year opens into a month, a week and a day, and folds back."""
+    """From the cover to the year, another month and back, and then month, week and day."""
     page = open_page(browser, prepare=prepare)
+    page.click("#tab-cover")
+    page.wait_for_timeout(300)
     page.evaluate(CURSOR)
     frames = tmp / "frames"
     frames.mkdir()
@@ -167,33 +170,18 @@ def unfolding(browser, tmp, prepare):
 
     place(*at)
     frame(24)
-    click("#year .ym:nth-of-type(3) b", 1.2)
+    click(".ch1", 1.4)
+    click("#year .ym:nth-of-type(8) b", 1.2)
+    click("#year .ym:nth-of-type(3) b", 1)
+    click(".zt > button", 1.2)
     click('.wb[data-v="12"] b', 1.2)
     click('.dn7[data-v="1"]', 2.6)
-    click("#now button", 0.6)
+    click("#tab-cover", 1)
     scale = f"fps={FPS},scale=1000:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=64:stats_mode=full[p];[b][p]paletteuse=dither=none:diff_mode=rectangle"
     subprocess.run(
         ["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", frames / "%04d.png", "-vf", scale, OUT / "unfold.gif"],
         check=True,
     )
-
-
-def sheet(browser, tmp, name, width, body, prepare):
-    """Lay pictures out on one sheet."""
-    file = tmp / "sheet.html"
-    file.write_text(
-        f"""<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="{FONT}"><style>
-        body{{margin:0;padding:40px;background:#fdfefd;color:#1f3a66;font:500 22px 'Zen Kaku Gothic New';width:{width - 80}px}}
-        img{{display:block;width:100%}}</style>{body}""",
-        encoding="utf-8",
-    )
-    page = browser.new_page(viewport={"width": width, "height": 600})
-    if prepare:
-        prepare(page)
-    page.goto(file.as_uri())
-    page.wait_for_timeout(400)
-    page.screenshot(path=tmp / "s.png", full_page=True)
-    save(Image.open(tmp / "s.png"), name)
 
 
 def kanban(browser, tmp, prepare):
@@ -313,16 +301,27 @@ def full_day(browser, tmp, prepare):
 
 
 def phone(browser, tmp, prepare):
+    """Five screens side by side. What is not a screen is transparent, so that each one stands on the page of its own."""
     page = open_page(browser, 390, 780, prepare=prepare, device_scale_factor=2)
-    tiles = ""
-    steps = [None, "#now button >> nth=1", "#now button >> nth=2", "#now button >> nth=3"]
+    steps = ["#tab-cover"] + [f"#now button >> nth={i}" for i in range(4)]
+    width, height, gap, edge = 400, 800, 50, (169, 183, 200)
+    sheet = Image.new("RGB", (len(steps) * (width + gap) - gap, height))
+    screens = Image.new("L", sheet.size, 0)
     for i, step in enumerate(steps):
-        if step:
-            page.click(step)
-            page.wait_for_timeout(600)
-        page.screenshot(path=tmp / f"phone{i}.png")
-        tiles += f'<img src="phone{i}.png" style="border:1px solid #a9b7c8;box-sizing:border-box">'
-    sheet(browser, tmp, "phone.png", 1600, f'<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:32px">{tiles}</div>', prepare)
+        page.click(step)
+        page.wait_for_timeout(600)
+        page.screenshot(path=tmp / "phone.png")
+        framed = Image.new("RGB", (width, height), edge)
+        framed.paste(Image.open(tmp / "phone.png").convert("RGB").resize((width - 4, height - 4), Image.LANCZOS), (2, 2))
+        sheet.paste(framed, (i * (width + gap), 0))
+        screens.paste(255, (i * (width + gap), 0, i * (width + gap) + width, height))
+    # One colour of the 256 is kept for the transparent part
+    picture = sheet.quantize(255, dither=Image.Dither.NONE)
+    picture.putpalette((picture.getpalette() + [255] * 768)[:768])
+    picture.paste(255, mask=screens.point(lambda v: 255 - v))
+    picture.save(OUT / "phone.png", optimize=True, transparency=255)
+    saved = Image.open(OUT / "phone.png").convert("RGBA")
+    assert saved.getpixel((width + gap // 2, 9))[3] == 0 and saved.getpixel((9, 9))[3] == 255
 
 
 def main(prepare=None):

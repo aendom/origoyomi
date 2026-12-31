@@ -591,6 +591,52 @@ def test_cover(browser):
     assert [state(p)[k] for k in ("tab", "depth", "day")] == ["time", 3, 1]
 
 
+def test_hours_in_12_or_24(browser):
+    p = in_march(browser)
+    p.click('#now [data-v="3"]')
+    strip = lambda: [t.replace("\n", " ").strip() for t in p.locator("#day .tc").all_inner_texts() if t.strip()]
+    assert strip() == ["6", "9", "12", "15", "18", "21", "0", "3"]
+    p.click("#gear")
+    p.click("#set-date")
+    p.click("#l-hours-ampm")
+    assert [t.split() for t in strip()] == [["6", "AM"], ["9"], ["12", "PM"], ["3"], ["6"], ["9"], ["12", "AM"], ["3"]], strip()
+    # The letters stay between the number and the line
+    assert p.evaluate("""() => Math.max(...[...document.querySelectorAll('.tc small')].map(e => e.getBoundingClientRect().right))
+        - document.querySelector('.h24').getBoundingClientRect().left""") <= 40
+    p.click('#day .el .tx:has-text("Call")')
+    assert p.eval_on_selector("#e-h", "e => e.selectedOptions[0].text") == "10:00 AM"
+    p.select_option("#e-h", "13.5")
+    assert task(p, "Call with composer")["hr"]["12-1"][0] == 13.5
+    p.click("#dlg [data-a=close]")
+    p.click("#tab-cover")
+    assert "1:30PM" in [t.replace("\n", "").replace(" ", "") for t in p.locator(".ct > span").all_inner_texts()]
+    p.click("#l-hours-sun")
+    p.click("#tab-time")
+    assert strip() == ["6", "9", "3", "6", "9", "3"] and p.locator("#day .tc svg").count() == 2
+
+
+def test_small_month_of_the_full_day(browser):
+    p = in_march(browser)
+    p.click('#now [data-v="3"]')
+    p.click("#day .go-full")
+    here = lambda: [state(p)[k] for k in ("depth", "month", "week", "day")]
+    assert p.locator(".mc .on.now").inner_text() == "23" and p.locator(".mc i.is-now").count() == 1
+    p.click('.mc [data-v="9-0"]')
+    assert here() == [4, 2, 9, 0] and p.locator(".mc .on").inner_text() == "1"
+    assert p.locator(".mc i").count() == 1 and p.locator(".mc i.is-now").count() == 0, "another week is not in the colour of today"
+    p.click(".mc button >> nth=0")
+    assert here()[:2] == [1, 2]
+    # It can be reached in every window
+    for width, height in ((1360, 860), (1360, 700), (800, 1000), (390, 800)):
+        p.set_viewport_size({"width": width, "height": height})
+        p.click('#now [data-v="3"]')
+        p.click("#day .go-full")
+        p.locator(".mc button").last.scroll_into_view_if_needed()
+        p.locator(".mc button").last.click()
+        assert here() == [4, 2, 13, 2], (width, height)
+        p.click(".shut")
+
+
 def test_cover_of_an_empty_planner(browser):
     p = in_march(browser)
     p.click("#gear")

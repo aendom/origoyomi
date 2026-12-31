@@ -359,6 +359,13 @@ button.vb {
   color: var(--mut);
   pointer-events: none;
 }
+/* AM and PM stand between the number and the line */
+.tc small {
+  position: absolute;
+  left: 21px;
+  font-size: 10px;
+  line-height: 20px;
+}
 .tc i {
   width: 3px;
   height: 3px;

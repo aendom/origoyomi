@@ -32,4 +32,5 @@ and the twelve months were the closest. On phones the cover starts with today an
 
 ## Decision
 
-The owner chose cover 1, year 3 and the logo in the middle on 2026-12-30, to try them. The name "Cover" is not settled.
+The owner chose cover 1, year 3 and the logo in the middle on 2026-12-30, to try them. The name
+stays "Cover": it is the easiest to understand.

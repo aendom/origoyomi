@@ -430,5 +430,11 @@
   "pendingCount": [
     "{n} offen",
     "{n} offen"
+  ],
+  "hours": "Stunden",
+  "hourStyles": [
+    "24 Stunden",
+    "AM und PM",
+    "Sonne und Mond"
   ]
 }

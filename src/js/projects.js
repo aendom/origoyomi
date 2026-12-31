@@ -99,7 +99,7 @@ function renderDialog() {
       .pop(),
     hr = k && t.hr?.[k],
     op = (v, l, s) => `<option value="${v}" ${s ? 'selected' : ''}>${escapeHtml(l)}</option>`,
-    hh = h => `${Math.floor(h) % 24}:${h % 1 ? '30' : '00'}`;
+    hh = h => hourParts(h, true).join(' ').trim();
   $('dlg').innerHTML =
     `<div class="fm"><label class="w"><input id="e-t" value="${escapeHtml(t.t)}" aria-label="${tr('what')}"></label><label>${tr('project')}<select id="e-r">${op('', tr('nothing'), !projectById(t.r))}${projectNodes()
       .map(p => op(p.id, p.t, t.r === p.id))
