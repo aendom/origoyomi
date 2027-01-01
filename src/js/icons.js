@@ -24,6 +24,7 @@ const ICONS = {
   pen: svgIcon('<path d="M4 16.500l.9-3.700L13.500 4.200l2.800 2.800-8.600 8.600z"/>'),
   rub: svgIcon('<path d="M7.500 16.500L3 12l8-8 5.500 5.500-7 7zM7 8l5.500 5.500M9 16.500h7.500"/>'),
   bin: svgIcon('<path d="M4 6h12M8 6V4h4v2M5.500 6l.7 10.500h7.600L14.500 6"/>'),
+  copy: svgIcon('<path d="M7 7h9.500v9.500H7zM13 7V3.500H3.500V13H7"/>'),
   link: svgIcon(
     '<circle cx="4.500" cy="10" r="2"/><circle cx="15.500" cy="10" r="2"/><path d="M6.500 10h7"/>',
   ),

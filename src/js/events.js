@@ -236,7 +236,8 @@ document.addEventListener('keydown', e => {
     typing = /INPUT|SELECT|TEXTAREA/.test(x.tagName);
   if ((e.ctrlKey || e.metaKey) && e.key === 'z' && !typing) {
     e.preventDefault();
-    state.tab === 'time' && state.depth === 4 && inkUndo.length ? undoInk() : undo();
+    const drawing = state.tab === 'time' && state.depth === 4 && inkUndo.length;
+    drawing && (lastTouched === 'ink' || !undoStack.length) ? undoInk() : undo();
   }
   if (e.key === 'Escape') {
     if (x.id === 'adder') {

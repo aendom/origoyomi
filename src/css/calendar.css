@@ -354,18 +354,31 @@ button.vb {
   order: 1;
   flex: 1 1 100%;
 }
-#pencil {
+#tools {
   position: fixed;
   z-index: 5;
-  width: 26px;
+  height: 20px;
+  display: flex;
+}
+#tools[hidden],
+#tools [hidden] {
+  display: none;
+}
+#tools.over-name {
+  background: var(--under);
+  box-shadow: -5px 0 4px var(--under);
+}
+#tools button {
+  width: 24px;
   height: 20px;
   display: grid;
   place-items: center;
 }
-#pencil[hidden] {
-  display: none;
+#tools button:hover {
+  color: inherit;
+  box-shadow: inset 0 -2px;
 }
-#pencil svg {
+#tools svg {
   display: block;
   width: 18px;
   height: 18px;

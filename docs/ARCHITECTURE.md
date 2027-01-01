@@ -43,7 +43,7 @@ Drawings are the exception: strokes go to `ink` and IndexedDB, and have their ow
 | `pen.js` | Pen, touch and mouse drawing |
 | `map-pointer.js` | Pan, zoom and move on the map |
 | `files.js` | Backups, `readBackup`, calendar export |
-| `names.js` | The pencil that changes a name where it is written, the same for every kind of thing |
+| `names.js` | The icons beside a name: change it, copy, delete. The same for every kind of thing |
 | `main.js` | Start |
 
 ## Conventions in the HTML

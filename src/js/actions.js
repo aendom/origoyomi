@@ -263,7 +263,7 @@ const actions = {
   dt: () => {
     const i = openTaskId;
     $('dlg').close();
-    change(() => (state.T = state.T.filter(t => t.id !== i)));
+    change(() => removeTask(i));
   },
   cyc: () => {
     const o = [...projectNodes().map(p => p.id), ''];

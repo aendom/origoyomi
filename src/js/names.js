@@ -1,51 +1,92 @@
-// --- the pencil: change a name where it is written
-// One pencil for the whole planner. It shows beside the name under the pointer, and F2 does the same from the keyboard.
-// To give it to something new: put nameOf('kind', id) on the element that holds only the name, inside a row that
-// matches NAMED_ROW, and say in RENAME how to keep it. The pencil never takes the place of the click on the name.
-const NAMED_ROW = '.tk, .pk, .cd, .el, .ev';
+// --- what can be done with a thing where it is written: change its name, copy it, delete it
+// One set of icons for the whole planner, beside the name under the pointer. F2 is the pencil of the keyboard.
+// To give them to something new: put nameOf('kind', id) on the element that holds only the name, inside a row that
+// matches NAMED_ROW, and say in KINDS how to do each thing. What a kind does not have is not shown.
+// They never take the place of the click on the name, which opens the thing.
+const NAMED_ROW = '.tk, .pk, .cd';
 
 const nameOf = (kind, id) => `data-name="${kind}:${id}"`;
 
-const RENAME = {
-  task: (id, name) => (taskById(id).t = name),
+// A copy is new work: not done, on the day it was copied from and, if it had an hour, right after it
+function copyTask(id, day) {
+  const t = taskById(id),
+    k = day || lastDay(t),
+    c = { ...structuredClone(t), id: newId(), st: t.st === 2 ? 0 : t.st, s: {} };
+  delete c.hr;
+  if (k) {
+    const [h, long] = t.hr?.[k] || [],
+      // The day runs from 5 to 5
+      fits = ((h + 19) % 24) + 2 * long <= 24;
+    c.s[k] = 0;
+    c.w = weekOfKey(k);
+    c.m = monthOfWeek(c.w);
+    if (h != null) c.hr = { [k]: [fits ? (h + long) % 24 : h, long] };
+  }
+  state.T.splice(state.T.indexOf(t) + 1, 0, c);
+}
+
+const removeTask = id => (state.T = state.T.filter(t => t.id !== id));
+
+const KINDS = {
+  task: { rename: (id, name) => (taskById(id).t = name), copy: copyTask, remove: removeTask },
 };
 
-const pencil = document.createElement('button');
-pencil.id = 'pencil';
-pencil.className = 'ib';
-pencil.type = 'button';
-pencil.tabIndex = -1;
-pencil.hidden = true;
-pencil.innerHTML = ICONS.edit;
+const TOOL_WIDTH = 24;
 
-let pencilName = null,
-  pencilTimer;
+const tools = document.createElement('div');
+tools.id = 'tools';
+tools.hidden = true;
+tools.innerHTML = [
+  ['pencil', 'rename', ICONS.edit],
+  ['copy', 'copy', ICONS.copy],
+  ['bin', 'remove', ICONS.bin],
+]
+  .map(
+    ([id, does, icon]) =>
+      `<button id="${id}" class="ib" type="button" tabindex="-1" data-do="${does}">${icon}</button>`,
+  )
+  .join('');
 
-const hidePencil = () => {
-  clearTimeout(pencilTimer);
-  pencil.hidden = true;
-  pencilName = null;
+let toolsName = null,
+  toolsTimer;
+
+const hideTools = () => {
+  clearTimeout(toolsTimer);
+  tools.hidden = true;
+  toolsName = null;
 };
 
-// Beside the last letter, wherever the name wraps, without moving anything
-function showPencil(name) {
-  clearTimeout(pencilTimer);
-  if (name === pencilName) return;
+// Beside the last letter, wherever the name wraps, without moving anything. When there is no room left in the row, over
+// the end of the name.
+function showTools(name) {
+  clearTimeout(toolsTimer);
+  if (name === toolsName) return;
   const text = document.createRange();
   text.selectNodeContents(name);
   const end = [...text.getClientRects()].pop();
-  if (!end?.width) return hidePencil();
-  pencilName = name;
-  pencil.title = tr('rename');
-  pencil.setAttribute('aria-label', `${tr('rename')}: ${name.textContent}`);
-  pencil.style.color = getComputedStyle(name).color;
-  pencil.style.left = Math.min(end.right, innerWidth - 26) + 'px';
-  pencil.style.top = end.top + end.height / 2 - 10 + 'px';
-  pencil.hidden = false;
+  if (!end?.width) return hideTools();
+  const kind = KINDS[name.dataset.name.split(':')[0]],
+    row = name.closest(NAMED_ROW),
+    labels = { rename: tr('rename'), copy: tr('duplicate'), remove: tr('delete') },
+    shown = [...tools.children].filter(b => !(b.hidden = !kind[b.dataset.do])),
+    others = [...row.children].map(e => e.getBoundingClientRect().left).filter(x => x > end.right),
+    limit = Math.min(innerWidth, row.getBoundingClientRect().right + 6, ...others),
+    left = Math.min(end.right + 2, limit - shown.length * TOOL_WIDTH);
+  toolsName = name;
+  for (const b of shown) {
+    b.title = labels[b.dataset.do];
+    b.setAttribute('aria-label', `${b.title}: ${name.textContent}`);
+  }
+  tools.style.color = getComputedStyle(name).color;
+  tools.style.left = left + 'px';
+  tools.style.top = end.top + end.height / 2 - SQUARE / 2 + 'px';
+  tools.className = left < end.right ? 'over-name' : '';
+  tools.style.setProperty('--under', name.closest('.cvd') ? 'var(--p1)' : 'var(--bg)');
+  tools.hidden = false;
 }
 
 function rename(name) {
-  hidePencil();
+  hideTools();
   const row = name.closest(NAMED_ROW),
     button = name.closest('button'),
     field = document.createElement('textarea');
@@ -79,27 +120,33 @@ function commitName(field) {
     [kind, id] = field.dataset.rename.split(':');
   if (!name || name === field.defaultValue) return;
   snapshot();
-  RENAME[kind](id, name);
+  KINDS[kind].rename(id, name);
 }
 
 document.addEventListener('pointerover', e => {
   if (e.pointerType === 'touch' || dragged || !e.target.closest) return;
-  if (e.target.closest('#pencil')) return clearTimeout(pencilTimer);
+  if (e.target.closest('#tools')) return clearTimeout(toolsTimer);
   const name = $('rename') ? null : e.target.closest(NAMED_ROW)?.querySelector('[data-name]');
-  if (name) showPencil(name);
-  // Time to cross from the name to the pencil
-  else if (pencilName) {
-    clearTimeout(pencilTimer);
-    pencilTimer = setTimeout(hidePencil, 200);
+  if (name) showTools(name);
+  // Time to cross from the name to the icons
+  else if (toolsName) {
+    clearTimeout(toolsTimer);
+    toolsTimer = setTimeout(hideTools, 200);
   }
 });
 
-for (const event of ['scroll', 'dragstart', 'resize']) addEventListener(event, hidePencil, true);
+for (const event of ['scroll', 'dragstart', 'resize']) addEventListener(event, hideTools, true);
 
-pencil.addEventListener('click', e => {
+tools.addEventListener('click', e => {
   e.stopPropagation();
-  if (pencilName?.isConnected) rename(pencilName);
-  else hidePencil();
+  const does = e.target.closest('[data-do]')?.dataset.do,
+    name = toolsName;
+  if (!does) return;
+  if (!name?.isConnected) return hideTools();
+  if (does === 'rename') return rename(name);
+  const [kind, id] = name.dataset.name.split(':'),
+    day = name.closest(NAMED_ROW).querySelector('[data-k]')?.dataset.k;
+  change(() => KINDS[kind][does](id, day));
 });
 
 document.addEventListener('input', e => e.target.id === 'rename' && fitName(e.target));
@@ -118,4 +165,4 @@ document.addEventListener('keydown', e => {
   }
 });
 
-document.body.append(pencil);
+document.body.append(tools);

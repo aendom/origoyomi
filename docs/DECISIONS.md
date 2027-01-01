@@ -55,6 +55,8 @@ What has been decided and why, so that it is not discussed again without somethi
 - **AM and PM only where each half of the day starts.** On every number they were noise. The sun and the moon are offered too,
   but someone new would have to guess them, so 24 hours stays as the first choice.
 - **AM and PM are capitals,** as the owner prefers.
+- **Pencil, copy and bin, and nothing else.** Moving to the next day was drawn and left out, because the symbol of what is left
+  pending already does it. Deleting uses the bin of the rest of the planner and not an X, which in the day means achieved.
 - **The pencil changes the name, and the name opens the task.** Writing straight on the name was drawn too, with the details
   behind an icon, but it would have changed what a click does everywhere else.
 - **Two small months, not three.** The owner's rule: near the end of a month the next one matters, and near its start the one

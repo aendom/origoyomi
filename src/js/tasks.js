@@ -1,10 +1,14 @@
+// The last day a task was put on
+const lastDay = t =>
+  Object.keys(t.s)
+    .sort((a, b) => weekOfKey(a) - weekOfKey(b) || a.split('-')[1] - b.split('-')[1])
+    .pop();
+
 function setStatus(t, v) {
   delete t.bk;
   t.st = v;
   if (v === 2) {
-    const k = Object.keys(t.s)
-      .sort((a, b) => weekOfKey(a) - weekOfKey(b) || a.split('-')[1] - b.split('-')[1])
-      .pop();
+    const k = lastDay(t);
     if (k) t.s[k] = 2;
   } else for (const k in t.s) if (t.s[k] === 2) t.s[k] = v;
 }
@@ -33,9 +37,7 @@ function moveTo(t, key) {
 }
 
 const whenText = t => {
-  const k = Object.keys(t.s)
-    .sort((a, b) => weekOfKey(a) - weekOfKey(b) || a.split('-')[1] - b.split('-')[1])
-    .pop();
+  const k = lastDay(t);
   if (k) {
     const [w, d] = k.split('-').map(Number),
       date = dateOf(w, d);

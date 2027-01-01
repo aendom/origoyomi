@@ -24,12 +24,15 @@ One rule for the whole planner, so that what is learned in one place works in th
 - **A click on a thing opens it.** On a task, its details; on a month, a week or a day, its page.
 - **The pencil changes it where it is,** without a window. On a task it changes the name; on a project or a habit, what that
   row holds. It is always the same drawing, and shows on passing over the row.
+- **The bin deletes, without asking.** Undo brings it back. An X never deletes a task: in the day it means achieved.
+- **Two squares make a copy:** new work, on the same day and, if it had an hour, right after the first one.
+- **Three icons at most** beside a name, always in this order: pencil, copy, bin.
 - **The line under the text says that it can be written.**
 - **Enter or a click outside keeps it. Escape leaves it as it was.** An empty name is not kept. Undo brings the last one back.
 - **F2** is the pencil of the keyboard.
-- **Touch screens have no pencil on tasks:** a tap opens the details, which start with the name.
+- **Touch screens do not show these icons on tasks:** a tap opens the details, with the name at the top and the bin below.
 
-The pencil of names is one piece, in `names.js`. Its first lines say how to give it to something new.
+These icons are one piece, in `names.js`. Its first lines say how to give it to something new.
 
 ## Symbols
 

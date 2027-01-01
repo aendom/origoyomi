@@ -374,5 +374,6 @@
     "Uno",
     "Dos"
   ],
-  "rename": "Cambiar nombre"
+  "rename": "Cambiar nombre",
+  "duplicate": "Duplicar"
 }

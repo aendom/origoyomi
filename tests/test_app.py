@@ -714,6 +714,66 @@ def test_pencil_changes_a_name_in_place(browser):
     assert task(p, "Build the forest")["hr"] == hours
 
 
+def test_copy_and_delete_in_place(browser):
+    p = in_march(browser)
+    named = lambda text: [t for t in state(p)["T"] if t["t"] == text]
+
+    def do(row, icon):
+        p.mouse.move(5, 300)
+        p.locator(row).first.hover(position={"x": 40, "y": 10})
+        p.click("#" + icon)
+        assert not p.locator("dialog[open]").count()
+
+    # A copy is new work of the same day, right after the first one, without its other days
+    p.click('#now [data-v="3"]')
+    p.click("#day .go-full")
+    p.wait_for_timeout(400)
+    first = task(p, "Build the forest")
+    assert len(first["s"]) > 1 and first["hr"]["12-1"] == [13, 3]
+    do('.fa .tk:has-text("Build the forest")', "copy")
+    one, two = named("Build the forest")
+    assert one == first and two["id"] != one["id"] and two["r"] == one["r"] and two.get("g") == one.get("g")
+    assert two["s"] == {"12-1": 0} and two["hr"] == {"12-1": [16, 3]}
+    # Delete does not ask: undo brings it back, also with the keyboard after having drawn
+    do('.fa .tk:has-text("Build the forest") >> nth=1', "bin")
+    assert named("Build the forest") == [first]
+    strokes = lambda: p.evaluate("inkCount = document.querySelectorAll('#ig path').length")
+    box = p.locator("#sheet").bounding_box()
+    drawn = strokes()
+    p.mouse.move(box["x"] + 60, box["y"] + 60)
+    p.mouse.down()
+    p.mouse.move(box["x"] + 160, box["y"] + 120, steps=8)
+    p.mouse.up()
+    assert strokes() == drawn + 1
+    do('.fa .tk:has-text("Call with composer")', "bin")
+    assert not named("Call with composer")
+    p.keyboard.press("Control+z")
+    assert named("Call with composer") and strokes() == drawn + 1, "the last thing done is the first one undone"
+    # In the kanban a finished task is copied as one to do; a task without a day stays without one
+    p.click("#tab-proj")
+    do('#k2 .cd:has-text("Build the beach")', "copy")
+    assert [t["st"] for t in named("Build the beach")] == [2, 0]
+    do('#k0 .cd:has-text("Colours for rain")', "copy")
+    a, b = named("Colours for rain")
+    assert {**b, "id": a["id"]} == a
+    do('#k0 .cd:has-text("Colours for rain")', "bin")
+    assert len(named("Colours for rain")) == 1
+    p.click("#undo")
+    assert len(named("Colours for rain")) == 2
+    # The icons never leave the screen nor cover the symbol of the task
+    for width in (1360, 900):
+        p.set_viewport_size({"width": width, "height": 860})
+        p.click("#tab-time")
+        p.click('#now [data-v="0"]')
+        p.wait_for_timeout(300)
+        for i in range(p.locator(".zc .tk.hh").count()):
+            row = p.locator(".zc .tk.hh").nth(i)
+            p.mouse.move(5, 300)
+            row.hover(position={"x": 40, "y": 10})
+            icons, symbol = p.locator("#tools").bounding_box(), row.locator(".cr").bounding_box()
+            assert icons["x"] + icons["width"] <= width and icons["x"] >= symbol["x"] + symbol["width"], (width, i)
+
+
 def test_escape_returns_any_name(browser):
     """Projects, goals, habits and ideas follow the rule of the pencil."""
     p = in_march(browser)
@@ -911,7 +971,7 @@ def test_project_names_beside_the_month(browser):
     assert p.locator(".faint").count() == 0
     # Dropping a task on a month still works under a bar
     moved = p.locator("#day .tk .tx").first.inner_text()
-    p.locator("#day .tk").first.drag_to(bars.first, force=True)
+    p.locator("#day .tk").first.drag_to(bars.first, force=True, source_position={"x": 40, "y": 10})
     assert not task(p, moved)["s"] and task(p, moved)["m"] == 4
     # Many at once: the column grows and nothing sits outside it
     for count in (6, 12):

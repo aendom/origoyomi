@@ -104,7 +104,11 @@ const save = () => {
   } catch {}
 };
 
+// What was touched last, so that Ctrl+Z in the full day knows whether to undo a stroke or a change
+let lastTouched = 'plan';
+
 const snapshot = () => {
+  lastTouched = 'plan';
   undoStack.push(JSON.stringify(state));
   if (undoStack.length > 60) undoStack.shift();
 };

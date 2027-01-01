@@ -130,6 +130,7 @@ const saveAllInk = () => {
 };
 
 const setInk = (k, v) => {
+  lastTouched = 'ink';
   inkUndo.push([k, ink[k] || []]);
   ink[k] = v;
   saveInk(k);

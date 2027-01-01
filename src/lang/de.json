@@ -442,5 +442,6 @@
     "Einer",
     "Zwei"
   ],
-  "rename": "Umbenennen"
+  "rename": "Umbenennen",
+  "duplicate": "Duplizieren"
 }

@@ -442,5 +442,6 @@
     "Uno",
     "Due"
   ],
-  "rename": "Rinomina"
+  "rename": "Rinomina",
+  "duplicate": "Duplica"
 }

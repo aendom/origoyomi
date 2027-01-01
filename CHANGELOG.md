@@ -8,8 +8,10 @@ Versions follow [Semantic Versioning](https://semver.org). Before 1.0, features 
   are clicked in them. A setting in Dates goes back to one.
 - In the year, a line between Sunday and Monday and the name of each week above its days. A click on the name opens the week
   below, and one more goes to it.
-- A pencil beside the name of a task, on passing over it, changes the name where it is written: in the calendar, the cover,
-  the projects and the kanban. F2 does the same from the keyboard. A click on the name still opens the task.
+- Three icons beside the name of a task, on passing over it: a pencil that changes the name where it is written, one that
+  makes a copy, and one that deletes. They work in the calendar, the cover, the projects and the kanban. F2 is the pencil of
+  the keyboard. A click on the name still opens the task.
+- Ctrl+Z in the full day undoes what was done last, whether it was a stroke or a change. Before, strokes always went first.
 - Escape leaves any name as it was: tasks, projects, goals, habits and ideas. Before, some of them kept the change.
 - Escape closes the settings when they are open. Before, it closed the full day behind them.
 
