@@ -1,15 +1,24 @@
 /* Help: what each area holds, drawn with its own symbols */
 .hareas {
   display: flex;
-  flex-wrap: wrap;
   justify-content: space-between;
-  gap: 4px 8px;
   margin-bottom: 6px;
 }
 .hareas button {
+  flex: none;
   height: 26px;
-  font-size: 14px;
+  font-size: 13px;
+  white-space: nowrap;
   color: var(--mut);
+}
+/* Each name keeps the width it has in bold: choosing one does not move the others */
+.hareas button::after {
+  content: attr(data-name);
+  display: block;
+  height: 0;
+  overflow: hidden;
+  font-weight: 700;
+  visibility: hidden;
 }
 .hareas button:hover {
   color: var(--ink);

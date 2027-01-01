@@ -94,7 +94,7 @@ const helpHtml = () => {
   return `${settingsBack('help')}<nav class="hareas">${helpNames()
     .map(
       (name, i) =>
-        `<button id="help-${HELP_AREAS[i]}" data-a="helpFor" data-v="${HELP_AREAS[i]}" aria-pressed="${helpArea === HELP_AREAS[i]}">${name}</button>`,
+        `<button id="help-${HELP_AREAS[i]}" data-name="${name}" data-a="helpFor" data-v="${HELP_AREAS[i]}" aria-pressed="${helpArea === HELP_AREAS[i]}">${name}</button>`,
     )
     .join('')}</nav><div class="helps"><section>${plan
     .map((x, i) => (x[0] === 'title' && i ? '</section><section>' : '') + draw[x[0]](x))

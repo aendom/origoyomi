@@ -1404,6 +1404,8 @@ dialog select {
   border-inline-start: var(--rule, 1px) solid var(--ink);
   padding: 20px;
   overflow-y: auto;
+  /* The place of the bar is always kept, so that nothing moves when it comes */
+  scrollbar-gutter: stable;
 }
 #set h3 {
   margin: 0 0 10px;
@@ -4133,15 +4135,24 @@ main {
 /* Help: what each area holds, drawn with its own symbols */
 .hareas {
   display: flex;
-  flex-wrap: wrap;
   justify-content: space-between;
-  gap: 4px 8px;
   margin-bottom: 6px;
 }
 .hareas button {
+  flex: none;
   height: 26px;
-  font-size: 14px;
+  font-size: 13px;
+  white-space: nowrap;
   color: var(--mut);
+}
+/* Each name keeps the width it has in bold: choosing one does not move the others */
+.hareas button::after {
+  content: attr(data-name);
+  display: block;
+  height: 0;
+  overflow: hidden;
+  font-weight: 700;
+  visibility: hidden;
 }
 .hareas button:hover {
   color: var(--ink);
@@ -7162,7 +7173,7 @@ const helpHtml = () => {
   return `${settingsBack('help')}<nav class="hareas">${helpNames()
     .map(
       (name, i) =>
-        `<button id="help-${HELP_AREAS[i]}" data-a="helpFor" data-v="${HELP_AREAS[i]}" aria-pressed="${helpArea === HELP_AREAS[i]}">${name}</button>`,
+        `<button id="help-${HELP_AREAS[i]}" data-name="${name}" data-a="helpFor" data-v="${HELP_AREAS[i]}" aria-pressed="${helpArea === HELP_AREAS[i]}">${name}</button>`,
     )
     .join('')}</nav><div class="helps"><section>${plan
     .map((x, i) => (x[0] === 'title' && i ? '</section><section>' : '') + draw[x[0]](x))

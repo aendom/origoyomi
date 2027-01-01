@@ -1096,12 +1096,16 @@ def test_help(browser):
     assert on() == ["Map"] and state(p)["tab"] == "hab"
     p.click("#set-back")
     assert p.evaluate("document.activeElement.id") == "set-help"
-    # Every area is whole in every language, and fits the panel
+    # Every area is whole in every language, and fits the panel. Their names stay in one line and in their place
     for lang in ("en", "es", "fr", "de", "it", "ja"):
         p.select_option("#lng", lang)
         p.click("#set-help")
         for area in ("cover", "time", "proj", "map", "hab"):
             p.click(f"#help-{area}")
+            box = p.locator(".hareas").bounding_box()
+            lefts = p.eval_on_selector_all(".hareas button", "x => x.map(e => e.getBoundingClientRect().left)")
+            assert box["height"] < 30 and (area == "cover" or lefts == before), (lang, area, lefts)
+            before = lefts
             html = p.inner_html(".helps")
             assert "undefined" not in html and p.locator(".helps h3").count() >= 3, (lang, area)
             assert p.evaluate("(s => s.scrollWidth - s.clientWidth)(document.querySelector('#set'))") <= 0, (lang, area)
