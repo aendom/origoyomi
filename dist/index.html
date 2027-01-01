@@ -5331,7 +5331,11 @@ const yearNav = () =>
 const goalLine = o =>
   `<div class="tk go" data-of="${o.p.id}" style="${colorVar(o.p)}" title="${tr('goalOf', { x: escapeHtml(o.p.t) })}"><i class="q${goalStatus(o.g)}"></i><span class="b">${escapeHtml(o.g.t)}</span></div>`;
 
-const byProject = (a, b) => (a.r || 'zzzz').localeCompare(b.r || 'zzzz');
+// In the order of the projects, and last what belongs to none
+const byProject = (a, b) => {
+  const place = t => projectNodes().findIndex(p => p.id === t.r) >>> 0;
+  return place(a) - place(b);
+};
 
 // --- calendar
 const monthFraction = w => {
@@ -6511,10 +6515,10 @@ function fitCover() {
   // Below the columns, the logo, with less room around it on low screens
   const foot = (height >= 780 ? 6 : 4) * SQUARE;
   set('--high', columns === 4 ? inSquares(height - SQUARE - foot) + 'px' : 'auto');
-  // Projects spread over the height of their column, up to seven squares each
+  // A project takes three squares. Two more keep it apart from the next one, or one where they do not all fit
   const n = cover.querySelectorAll('.cp').length || 1,
     free = columns === 4 ? inSquares(height - SQUARE - foot - 5 * SQUARE) / SQUARE : 5 * n;
-  set('--step', Math.max(4, Math.min(7, Math.floor(free / n))) * SQUARE + 'px');
+  set('--step', (free < 5 * n ? 4 : 5) * SQUARE + 'px');
 }
 
 // The last day a task was put on

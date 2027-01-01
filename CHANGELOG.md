@@ -6,6 +6,8 @@ Versions follow [Semantic Versioning](https://semver.org). Before 1.0, features 
 
 - Projects can be put in any order. Three lines at the end of a project, open or closed, take it up or down, with the mouse,
   a finger or the arrow keys. The cover and the year follow the same order. Undo brings it back.
+- Tasks without a day, in the month and the week, follow the order of the projects too.
+- Projects stand closer together on the cover: two squares between them, or one where they do not all fit.
 
 ## 0.27.0 - 2027-01-01
 

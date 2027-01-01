@@ -933,6 +933,32 @@ def test_year_opens_into_month_and_week(browser):
         assert abs(gap - 40) < 1, (count, gap)
 
 
+def test_space_between_projects_on_the_cover(browser):
+    p = open_page(browser, 1440, 900)
+    p.click("#tab-cover")
+    for n, step in ((3, 100), (6, 100), (7, 80)):
+        p.evaluate("""n => {const s = JSON.parse(localStorage.agenda27), P = s.N.filter(x => x.k === 'project');
+            for (let i = P.length; i < n; i++) s.N.push({...P[0], id: 'zz' + i});
+            localStorage.agenda27 = JSON.stringify(s)}""", n)
+        p.reload()
+        p.wait_for_timeout(300)
+        p.click("#tab-cover")
+        tops = p.eval_on_selector_all(".cp", "x => x.map(e => e.getBoundingClientRect().top)")
+        assert len(tops) == n and {b - a for a, b in zip(tops, tops[1:])} == {step}, (n, tops)
+
+
+def test_tasks_without_a_day_follow_the_projects(browser):
+    p = in_march(browser)
+    seen = lambda: p.locator("#cover .free1 .ci").all_inner_texts()
+    p.click("#tab-cover")
+    before = seen()
+    p.click("#tab-proj")
+    p.locator(".mv").nth(0).focus()
+    p.keyboard.press("ArrowDown")
+    p.click("#tab-cover")
+    assert len(before) == 2 and seen() == before[::-1], (before, seen())
+
+
 def test_move_projects(browser):
     p = open_page(browser)
     names = lambda: [n["t"] for n in state(p)["N"] if n["k"] == "project"]

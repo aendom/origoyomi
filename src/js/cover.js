@@ -118,8 +118,8 @@ function fitCover() {
   // Below the columns, the logo, with less room around it on low screens
   const foot = (height >= 780 ? 6 : 4) * SQUARE;
   set('--high', columns === 4 ? inSquares(height - SQUARE - foot) + 'px' : 'auto');
-  // Projects spread over the height of their column, up to seven squares each
+  // A project takes three squares. Two more keep it apart from the next one, or one where they do not all fit
   const n = cover.querySelectorAll('.cp').length || 1,
     free = columns === 4 ? inSquares(height - SQUARE - foot - 5 * SQUARE) / SQUARE : 5 * n;
-  set('--step', Math.max(4, Math.min(7, Math.floor(free / n))) * SQUARE + 'px');
+  set('--step', (free < 5 * n ? 4 : 5) * SQUARE + 'px');
 }

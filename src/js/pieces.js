@@ -51,4 +51,8 @@ const yearNav = () =>
 const goalLine = o =>
   `<div class="tk go" data-of="${o.p.id}" style="${colorVar(o.p)}" title="${tr('goalOf', { x: escapeHtml(o.p.t) })}"><i class="q${goalStatus(o.g)}"></i><span class="b">${escapeHtml(o.g.t)}</span></div>`;
 
-const byProject = (a, b) => (a.r || 'zzzz').localeCompare(b.r || 'zzzz');
+// In the order of the projects, and last what belongs to none
+const byProject = (a, b) => {
+  const place = t => projectNodes().findIndex(p => p.id === t.r) >>> 0;
+  return place(a) - place(b);
+};
