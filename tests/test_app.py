@@ -585,6 +585,13 @@ def test_cover(browser):
     talk = next(n["id"] for n in state(p)["N"] if "talk" in n["t"].lower())
     assert [state(p)[k] for k in ("tab", "flt")] == ["proj", talk], "a project opens with its own kanban"
     assert set(p.locator(".cd small").all_inner_texts()) and p.locator(".pj.off").count() == 2
+    assert [k for k, v in state(p)["open"].items() if v] == [talk], "the others close, even if they were open"
+    # They can still be opened by hand, until another project is chosen
+    p.click(".pj.off .nm >> nth=0")
+    assert sum(state(p)["open"].values()) == 2
+    p.click("#tab-cover")
+    p.click(".cp >> nth=1")
+    assert list(state(p)["open"]) == [state(p)["flt"]] != [talk]
     p.click("#tab-cover")
     p.click(".cc button >> nth=8")
     assert [state(p)[k] for k in ("depth", "week", "day")] == [3, 10, 1]

@@ -359,10 +359,10 @@ const actions = {
   again: spark,
   bridge,
   del: removeSelected,
-  // A click on a project, anywhere, opens it: its goals and the kanban with its tasks only
+  // A click on a project, anywhere, opens it: its goals and the kanban with its tasks only. The others close.
   see: v => {
     const p = nodeById(v);
-    state.open[v] = 1;
+    state.open = { [v]: 1 };
     state.flt = state.lp = v;
     state.tab = 'proj';
     // The list shows one year: the one at hand if the project is in it
