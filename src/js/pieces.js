@@ -34,15 +34,13 @@ const taskLine = (t, k) =>
 const taskFlat = t =>
   `<div class="tk ${t.st === 2 ? 'dn' : ''}" style="${colorVar(projectById(t.r))}" draggable="true" data-tk="${t.id}" title="${escapeHtml(projectById(t.r)?.t || '')}"><i></i><button class="tx" data-a="edit" data-v="${t.id}" ${nameOf('task', t.id)}>${escapeHtml(t.t)}</button></div>`;
 
-// Status by shape: goal 0 empty, 1 half, 2 full; a project is finished when all of it is
-const goalStatus = g => {
-  const X = state.T.filter(t => t.g === g.id && !t.ev);
-  return !X.length || X.every(t => !t.st) ? 0 : X.every(t => t.st === 2) ? 2 : 1;
-};
+// Status by shape: a goal is empty at 0, half at 1 once a task has been started, and full at 2, which only its owner
+// decides. A project is finished when all of it is.
+const goalStatus = g => (g.ok ? 2 : state.T.some(t => t.g === g.id && !t.ev && t.st) ? 1 : 0);
 
 const projectDone = p => {
   const X = state.T.filter(t => t.r === p.id && !t.ev);
-  return X.length > 0 && X.every(t => t.st === 2) && p.g.every(g => goalStatus(g) === 2);
+  return X.length + p.g.length > 0 && X.every(t => t.st === 2) && p.g.every(g => goalStatus(g) === 2);
 };
 
 const yearNav = () =>

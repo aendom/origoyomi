@@ -13,9 +13,9 @@ const clearDrop = () => {
 };
 
 document.addEventListener('dragstart', e => {
-  const t = e.target.closest?.('[data-tk],[data-gd]');
+  const t = e.target.closest?.('[data-tk]');
   if (!t) return;
-  dragged = t.dataset.tk || 'g:' + t.dataset.gd;
+  dragged = t.dataset.tk;
   e.dataTransfer.setData('text/plain', dragged);
   e.dataTransfer.effectAllowed = 'move';
   $('time').classList.add('dragging');
@@ -41,14 +41,8 @@ document.addEventListener('drop', e => {
     k = t.dataset.drop,
     y = e.clientY;
   dragged = null;
-  const isG = i.startsWith('g:');
-  if (isG && k[0] === 'p') return;
   change(() => {
-    let x = taskById(i);
-    if (isG) {
-      x = taskFromGoal(i.slice(2));
-      state.T.unshift(x);
-    }
+    const x = taskById(i);
     if (k[0] === 'p') {
       const p = k.slice(2);
       if (x.r !== p) {

@@ -140,7 +140,11 @@ const readBackup = file => {
           .filter(([k]) => ok(k))
           .map(([k, v]) => [k, value(v)]),
       ),
-    goal = g => ({ id: id(g.id) || newId(), t: str(g.t), w: int(g.w, 0, 9999, 1) }),
+    goal = g => ({
+      ...{ id: id(g.id) || newId(), t: str(g.t), w: int(g.w, 0, 9999, 1) },
+      ...(g.d != null && { d: int(g.d, 0, 6, 4) }),
+      ...(g.ok && { ok: 1 }),
+    }),
     kinds = ['project', 'idea', 'concept', 'action', 'maybe', 'text'];
   const N = s.N.filter(n => n && id(n.id) && kinds.includes(n.k)).map(n => {
     const o = { id: n.id, k: n.k, t: str(n.t), x: num(n.x, -1e5, 1e5, 0), y: num(n.y, -1e5, 1e5, 0) };
@@ -191,9 +195,19 @@ const readBackup = file => {
   const month = int(s.month, 0, 9999, 0),
     flag = v => (v ? 1 : 0);
   const state = {
-    ...{ v: 2, v5: 1, vg: 1, tab: 'time', depth: 0, sel: null, flt: '', lp: ids.has(s.lp) ? s.lp : '' },
+    ...{
+      v: 2,
+      v5: 1,
+      vg: 1,
+      vo: s.vo ? 1 : 0,
+      tab: 'time',
+      depth: 0,
+      sel: null,
+      flt: '',
+      lp: ids.has(s.lp) ? s.lp : '',
+    },
     ...{ y: yearOfMonth(month), month, week: int(s.week, 0, 9999, 0), day: int(s.day, 0, 6, 0) },
-    open: entries(s.open, k => ids.has(k), flag),
+    open: entries(s.open, k => ids.has(k) || k === GENERAL, flag),
     fo: entries(s.fo, k => id(k), Boolean),
     ...{ N, L, T, H },
     F: entries(
@@ -225,10 +239,10 @@ const readBackup = file => {
   if (SMALL_MONTHS.includes(l.months)) look.months = l.months;
   if (OPENINGS.includes(l.opens)) look.opens = l.opens;
   if (typeof l.week === 'boolean') look.week = l.week;
-  return { state, ink: drawings, look };
+  return { state: normalize(state), ink: drawings, look };
 };
 
-// The year on screen as an iCalendar file: tasks with an hour, and goals as week-long events.
+// The year on screen as an iCalendar file: tasks with an hour, and goals as whole-day events.
 // Hours have no time zone, so they show at the same clock time everywhere.
 const calendarFile = year => {
   const pad = n => String(n).padStart(2, '0'),
@@ -253,8 +267,9 @@ const calendarFile = year => {
       end.setMinutes(end.getMinutes() + length * 60);
       event(`${t.id}-${k}`, t.t, projectById(t.r), [`DTSTART:${stamp(start)}`, `DTEND:${stamp(end)}`]);
     }
-  for (const { p, g } of goalsWhere(w => yearOfWeek(w) === year)) {
-    const times = [`DTSTART;VALUE=DATE:${day(dateOf(g.w))}`, `DTEND;VALUE=DATE:${day(dateOf(g.w + 1))}`];
+  for (const { p, g } of goalsWhere(g => goalDate(g).getFullYear() === year)) {
+    const { w, d } = dayOfGoal(goalDate(g)),
+      times = [`DTSTART;VALUE=DATE:${day(dateOf(w, d))}`, `DTEND;VALUE=DATE:${day(dateOf(w, d + 1))}`];
     event('goal-' + g.id, g.t, p, [...times, 'TRANSP:TRANSPARENT']);
   }
   out.push('END:VCALENDAR');

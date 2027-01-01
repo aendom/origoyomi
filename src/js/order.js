@@ -1,7 +1,7 @@
 // The three lines at the end of a row change its place in the list. They work with a mouse, a finger or a pen, and with the
 // arrow keys. To give them to something new, add `moveButton` to its row and, in ORDERED, how to find its rows and its list.
 const ORDERED = {
-  project: { row: '.pj', list: () => state.N, mine: n => n.k === 'project' },
+  project: { row: '.pj:not(.gen)', list: () => state.N, mine: n => n.k === 'project' },
 };
 
 const moveButton = (kind, item) =>

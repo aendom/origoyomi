@@ -26,6 +26,8 @@ One rule for the whole planner, so that what is learned in one place works in th
 - **The pencil changes it where it is,** without a window. On a task it changes the name; on a project or a habit, what that
   row holds. It is always the same drawing, and shows on passing over the row.
 - **The bin deletes, without asking.** Undo brings it back. An X never deletes a task: in the day it means achieved.
+- **A plus makes what goes inside:** in a project, a goal; in a goal, a task.
+- **A date opens a small month under it,** where it is, and a click on a day keeps it and closes it.
 - **Two squares make a copy:** new work, on the same day and, if it had an hour, right after the first one.
 - **Three icons at most** beside a name, always in this order: pencil, copy, bin.
 - **The line under the text says that it can be written.**
@@ -45,7 +47,9 @@ These icons are one piece, in `names.js`. Its first lines say how to give it to 
 | ⊗ | Day | Achieved |
 | ⊙ | Day | Left pending; an open one appears on the next day |
 | ○ ◐ ⊗ | Kanban and project tasks | Next, doing, done |
-| ◇ half ◆ | Goals | Not started, in progress, reached |
+| ◇ half ◆ | Goals | Not started, some task started, reached. Only the owner fills it, with a click |
+| □ | Projects | General: tasks without a project, so without a colour |
+| → ← | Projects, kanban | To the kanban, and back to wait in the project |
 | Outlined band | Year | Project finished |
 | Vertical bar | Year beside the month | A project, with its name; those that do not coincide share a lane |
 | Joined band | Habits, month | Days in a row; its height is the share of the daily amount |

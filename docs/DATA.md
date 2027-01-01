@@ -23,7 +23,7 @@ convert, and `weekLabel` or `weekNumber` to show a week. The planner cannot go b
 
 | Field | Meaning |
 |---|---|
-| `v`, `v5`, `vg` | Version flags used by migrations |
+| `v`, `v5`, `vg`, `vo` | Version flags used by migrations |
 | `tab`, `depth`, `y`, `month`, `week`, `day` | What is on screen |
 | `N` | Map nodes, projects included |
 | `L` | Links `[from, to, effect]`: 1 helps, -1 hinders, 0 neutral |
@@ -32,14 +32,14 @@ convert, and `weekLabel` or `weekNumber` to show a week. The planner cannot go b
 | `hy` | 1 while Habits shows the year |
 | `F` | Focus text by week. No longer shown since 0.23; kept so that nobody loses what they wrote |
 | `J` | Log text by day |
-| `open`, `fo`, `flt`, `lp`, `sel` | Open projects, folded goals, filter, last project used, selected node |
+| `open`, `fo`, `flt`, `lp`, `sel` | Open projects (`-` is General), folded goals, filter, last project used, selected node |
 
 ### Task
 
 | Field | Meaning |
 |---|---|
 | `id`, `t` | Id and text |
-| `r`, `g` | Project id (`''` for none) and goal id |
+| `r`, `g` | Project id (`''` for none, listed under General) and goal id |
 | `st` | Kanban: 0 next, 1 doing, 2 done |
 | `m`, `w` | Month and week, or `null` |
 | `s` | State on each day, `{"week-day": 0 open, 1 left pending, 2 done}` |
@@ -51,7 +51,8 @@ convert, and `weekLabel` or `weekNumber` to show a week. The planner cannot go b
 ### Node
 
 `id`, `k` (`project`, `idea`, `concept`, `action`, `maybe`, `text`), `t` text, `x`, `y`.
-Projects add `c` colour 0 to 5, `a` and `b` first and last month, and `g`, a list of goals `{id, t, w}`.
+Projects add `c` colour 0 to 5, `a` and `b` first and last month, and `g`, a list of goals:
+`{id, t, w: week, d: day 0 to 6, ok: 1 when reached}`. A goal without `d`, from before they had a day, stands on Friday.
 Possibilities (`maybe`) add `d` direction 1, 0 or -1, `h` time frame, `rw` review week and `ok` result.
 Texts add `z`, their size.
 

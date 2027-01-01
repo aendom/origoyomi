@@ -26,15 +26,13 @@ const scrollToWeek = () => {
   setTimeout(f, 340);
 };
 
-const taskFromGoal = i => {
-  const o = goalById(i);
-  return newTask(o.g.t, o.p.id, 0, {
-    g: i,
-  });
-};
+const dayOfGoal = date => ({ w: weekOfDate(date), d: weekday(date) });
 
-const setGoalWeek = (g, y, n) =>
-  (g.w = firstWeek(y) - 1 + Math.min(firstWeek(y + 1) - firstWeek(y), Math.max(1, n)));
+const sortGoals = p => p.g.sort((a, b) => goalDate(a) - goalDate(b));
+
+// The day offered for a new goal: the last one of the project, or today if that has passed
+const lastDayOf = p =>
+  dayOfGoal(new Date(Math.max(new Date(2027, p.b + 1, 0), new Date().setHours(0, 0, 0, 0))));
 
 const openAdder = k => {
   adderKey = k;
@@ -238,7 +236,22 @@ const actions = {
     scrollToWeek();
   },
   tok: v => change(() => setStatus(taskById(v), 0)),
-  gk: v => change(() => state.T.unshift(taskFromGoal(v))),
+  // Back to its project, as when it is dragged there: the days it was planned for go, and what was done on them stays
+  back: v =>
+    change(() => {
+      const t = taskById(v);
+      schedule(t, null, null);
+      t.st = 0;
+      t.bk = 1;
+    }),
+  // Only the owner says when a goal is reached, and can think again
+  reach: v =>
+    change(() => {
+      const { g } = goalById(v);
+      if (g.ok) delete g.ok;
+      else g.ok = 1;
+      delete state.fo[v];
+    }),
   edit: v => {
     openTaskId = v;
     renderDialog();
@@ -292,24 +305,36 @@ const actions = {
   },
   edp: v => {
     editingProject = editingProject === v ? null : v;
-    editingGoalWeek = taskAdderId = null;
+    taskAdderId = null;
     render();
   },
-  ge: v => {
-    editingGoalWeek = v;
-    render();
-    $('gw-' + v).focus();
-    $('gw-' + v).select();
+  daysOf: v => {
+    picking.month = +v;
+    showDays();
+  },
+  dayPicked: v => choseDay(new Date(2027, picking.month, +v)),
+  goalDay: v => {
+    const o = goalById(v);
+    pickDay($('gw-' + v), goalDate(o?.g || newGoalDay), date => {
+      if (o)
+        return change(() => {
+          Object.assign(goalById(v).g, dayOfGoal(date));
+          sortGoals(goalById(v).p);
+        });
+      newGoalDay = dayOfGoal(date);
+      $('gw-new').textContent = goalDayText(newGoalDay);
+    });
   },
   setc: (v, d) => change(() => (nodeById(v).c = +d.c)),
   step: v => {
     taskAdderId = taskAdderId === v ? null : v;
+    if (projectById(v)) newGoalDay = lastDayOf(projectById(v));
     render();
     $('gs')?.focus();
   },
   open: v => {
     state.open[v] = state.open[v] ? 0 : 1;
-    editingProject = editingGoalWeek = taskAdderId = null;
+    editingProject = taskAdderId = null;
     render();
   },
   span: (v, d) =>
@@ -329,7 +354,7 @@ const actions = {
   dp: v => change(() => removeNode(v)),
   flt: v => {
     state.flt = state.flt === v ? '' : v;
-    if (state.flt) state.lp = v;
+    if (state.flt) state.lp = v === GENERAL ? '' : v;
     render();
   },
   adv: v =>

@@ -127,19 +127,6 @@ document.addEventListener('change', e => {
     if (v.trim()) change(() => (habitById(x.dataset.ht).t = v.trim()));
     else render();
   } else if (x.dataset.hu) change(() => (habitById(x.dataset.hu).u = v.trim()));
-  else if (x.dataset.gw)
-    change(() => {
-      editingGoalWeek = null;
-      const o = goalById(x.dataset.gw);
-      setGoalWeek(o.g, yearOfWeek(o.g.w), Math.round(+v) || weekNumber(o.g.w));
-      o.p.g.sort((a, b) => a.w - b.w);
-    });
-  else if (x.dataset.gy)
-    change(() => {
-      const o = goalById(x.dataset.gy);
-      setGoalWeek(o.g, +v, weekNumber(o.g.w));
-      o.p.g.sort((a, b) => a.w - b.w);
-    });
   else if (x.dataset.gt) {
     if (v.trim()) change(() => (goalById(x.dataset.gt).g.t = v.trim()));
     else render();
@@ -187,6 +174,23 @@ document.addEventListener('change', e => {
     });
 });
 
+// What is written in a project: a goal, or a task in a goal or without a project
+function commitStep(x) {
+  const t = x.value.trim(),
+    { step, newgoal } = x.dataset;
+  x.value = '';
+  if (!t) return;
+  snapshot();
+  if (newgoal) {
+    const p = nodeById(newgoal);
+    p.g.push({ id: newId(), t, ...newGoalDay });
+    sortGoals(p);
+  } else {
+    const o = goalById(step);
+    state.T.push(newTask(t, o ? o.p.id : '', 0, { bk: 1, ...(o && { g: o.g.id }) }));
+  }
+}
+
 document.addEventListener('focusout', e => {
   const x = e.target;
   if (rendering) return;
@@ -197,11 +201,11 @@ document.addEventListener('focusout', e => {
   } else if (x.id === 'rename') {
     commitName(x);
     redrawPending = true;
-  } else if (x.id === 'gs' && !x.value.trim()) {
+  } else if (x.id === 'gs') {
+    // Choosing its day is part of writing a goal
+    if (e.relatedTarget?.closest('#cal, #gw-new')) return;
+    commitStep(x);
     taskAdderId = null;
-    redrawPending = true;
-  } else if (editingGoalWeek && x.id === 'gw-' + editingGoalWeek) {
-    editingGoalWeek = null;
     redrawPending = true;
   } else return;
   if (!pointerIsDown) setTimeout(() => redrawPending && render());
@@ -240,7 +244,7 @@ document.addEventListener('keydown', e => {
     drawing && (lastTouched === 'ink' || !undoStack.length) ? undoInk() : undo();
   }
   if (e.key === 'Escape') {
-    if (x.id === 'adder') {
+    if (x.id === 'adder' || x.id === 'gs') {
       x.value = '';
       x.blur();
     } else if (mapMode) {
@@ -265,7 +269,7 @@ document.addEventListener('keydown', e => {
     e.preventDefault();
     pickNode(d.n);
   }
-  if (e.key === 'Enter' && (x.id === 'nm' || d.ht || d.hu || d.gw || d.gt || (d.t && x.tagName === 'INPUT')))
+  if (e.key === 'Enter' && (x.id === 'nm' || d.ht || d.hu || d.gt || (d.t && x.tagName === 'INPUT')))
     return x.blur();
   if (e.key !== 'Enter' || x.tagName !== 'INPUT') return;
   const v = x.value.trim();
@@ -282,43 +286,10 @@ document.addEventListener('keydown', e => {
     change(() => state.H.push({ id: newId(), t: v, k: 'day', n: 1, u: '', d: {} }));
     $('hnew').focus();
   }
-  if (d.step) {
-    x.value = '';
-    const o = goalById(d.step);
-    change(() =>
-      state.T.push(
-        newTask(v, o ? o.p.id : d.step, 0, {
-          bk: 1,
-          ...(o
-            ? {
-                g: o.g.id,
-              }
-            : {}),
-        }),
-      ),
-    );
+  if (x.id === 'gs') {
+    commitStep(x);
+    render();
     $('gs')?.focus();
-  }
-  if (d.goal) {
-    x.value = '';
-    change(() => {
-      const m = v.match(/[,、\s]*(?:\b(?:S|W|KW)\s?(\d{1,2})|第?(\d{1,2})週)$/i),
-        p = nodeById(d.goal),
-        g = {
-          id: newId(),
-          t: m ? v.slice(0, m.index) || tr('goal') : v,
-          w: state.week,
-        };
-      if (m || yearOfWeek(state.week) !== state.y)
-        setGoalWeek(
-          g,
-          state.y,
-          m ? +(m[1] ?? m[2]) : weekNumber(Math.min(state.week, firstWeek(state.y + 1) - 1)),
-        );
-      p.g.push(g);
-      p.g.sort((a, b) => a.w - b.w);
-    });
-    $('g-' + d.goal)?.focus();
   }
 });
 

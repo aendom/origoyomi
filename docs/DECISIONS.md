@@ -71,6 +71,14 @@ What has been decided and why, so that it is not discussed again without somethi
 - **A project opens its project** (2027-01-01). For one version, a click on a band reached the month under it, because someone
   new expected the calendar. The owner found it simpler that a project is always a project and a month always a month, and now
   it arrives with the kanban of that project only.
+- **Project, goal, task** (2027-01-01). A project lasts months, a goal is a result with a day, and tasks are the steps to it.
+  Only tasks go to the kanban: sending a goal there made a task with its name, which nobody understood.
+- **The owner closes a goal.** It used to close with its last task, but more tasks may come up.
+- **General is not a project.** It holds tasks without one, and it is called so because nobody should have to sort everything.
+  A goal called General in each project was considered: it would be a goal that is never reached.
+- **The way back is in both places,** the card and the list, because it is the same act seen from two sides.
+- **A goal has a day, chosen in a month with arrows.** Twelve months at once were drawn too, for goals far away; the owner
+  preferred the simpler one.
 - **Three lines move a project, open or closed** (2027-01-01). Only on closed projects, people would have to close one to find
   out. At the left they stood apart from the other icons, without an icon nobody would find it, and six dots were lost on the
   dotted papers.

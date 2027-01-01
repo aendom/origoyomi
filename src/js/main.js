@@ -62,7 +62,7 @@ addEventListener('storage', e => {
     const { tab, depth, y, month, week, day } = state,
       theirs = JSON.parse(e.newValue);
     if (!theirs?.N) return;
-    state = { ...theirs, tab, depth, y, month, week, day, sel: null };
+    state = { ...normalize(theirs), tab, depth, y, month, week, day, sel: null };
     undoStack.length = 0;
     following = true;
     render();

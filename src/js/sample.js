@@ -373,6 +373,14 @@ function normalize(o) {
     for (const g in SAMPLE_GOALS)
       if (have.has(g)) for (const t of o.T) if (!t.g && SAMPLE_GOALS[g].includes(t.t)) t.g = g;
   }
+  // Goals used to be reached by themselves with their last task. Those that were stay so; from here on the owner says it
+  if (!o.vo) {
+    o.vo = 1;
+    for (const g of o.N.flatMap(n => n.g || [])) {
+      const X = o.T.filter(t => t.g === g.id && !t.ev);
+      if (X.length && X.every(t => t.st === 2)) g.ok = 1;
+    }
+  }
   return o;
 }
 

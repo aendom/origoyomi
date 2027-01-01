@@ -513,6 +513,9 @@ def test_today_and_name(browser):
 def test_backup(browser):
     p = open_page(browser)
     p.wait_for_timeout(300)
+    p.evaluate("()=>{const s=JSON.parse(localStorage.agenda27),g=s.N[0].g[1];g.d=6;g.ok=1;localStorage.agenda27=JSON.stringify(s)}")
+    p.reload()
+    p.wait_for_timeout(300)
     before = state(p)
     p.click("#gear")
     p.fill("#nm", "Alex")
@@ -584,7 +587,7 @@ def test_cover(browser):
     p.click(".cp:has-text('Talk')")
     talk = next(n["id"] for n in state(p)["N"] if "talk" in n["t"].lower())
     assert [state(p)[k] for k in ("tab", "flt")] == ["proj", talk], "a project opens with its own kanban"
-    assert set(p.locator(".cd small").all_inner_texts()) and p.locator(".pj.off").count() == 2
+    assert set(p.locator(".cd small").all_inner_texts()) and p.locator(".pj.off:not(.gen)").count() == 2
     assert [k for k, v in state(p)["open"].items() if v] == [talk], "the others close, even if they were open"
     # They can still be opened by hand, until another project is chosen
     p.click(".pj.off .nm >> nth=0")
@@ -959,6 +962,154 @@ def test_tasks_without_a_day_follow_the_projects(browser):
     assert len(before) == 2 and seen() == before[::-1], (before, seen())
 
 
+def goals(page, project=0):
+    return [n for n in state(page)["N"] if n["k"] == "project"][project]["g"]
+
+
+def test_goals_are_written_and_dated_in_place(browser):
+    p = in_march(browser)
+    p.click("#tab-proj")
+    plus = p.locator(".pj [data-a=step]").first
+    p.locator(".pj .ph").first.hover()
+    plus.click()
+    p.keyboard.type("Consoles")
+    # It offers the last day of the project. Choosing another one does not lose what was written
+    assert p.inner_text("#gw-new") == "30 Sep"
+    p.click("#gw-new")
+    assert p.inner_text("#cal b") == "September 2027"
+    p.click("#cal [data-a=daysOf] >> nth=1")
+    p.click("#cal [data-a=dayPicked] >> nth=11")
+    assert p.inner_text("#gw-new") == "12 Oct" and p.input_value("#gs") == "Consoles"
+    assert not p.locator("#cal").is_visible()
+    p.keyboard.press("Enter")
+    made = goals(p)[-1]
+    assert made["t"] == "Consoles" and (made["w"], made["d"]) == (41, 1), made
+    # No task is made with it, and nothing empty or called off is kept
+    assert not [t for t in state(p)["T"] if t["t"] == "Consoles"]
+    p.keyboard.type("wrong")
+    p.keyboard.press("Escape")
+    p.wait_for_timeout(100)
+    assert len(goals(p)) == 4 and not p.locator("#gs").count()
+    # A click outside keeps it, like any other name
+    p.locator(".pj .ph").first.hover()
+    plus.click()
+    p.keyboard.type("Kept")
+    p.click("#k2 h2")
+    p.wait_for_timeout(100)
+    assert "Kept" in [g["t"] for g in goals(p)]
+    # The day of one that exists, with the keyboard. Goals stay in the order of their days, and undo brings it back
+    p.click("#gw-g3")
+    p.keyboard.press("ArrowLeft")
+    p.keyboard.press("ArrowUp")
+    p.keyboard.press("ArrowUp")
+    p.keyboard.press("ArrowUp")
+    assert p.inner_text("#cal b") == "July 2027"
+    p.keyboard.press("Enter")
+    assert p.inner_text("#gw-g3") == "29 Jul"
+    p.click("#undo")
+    assert p.inner_text("#gw-g3") == "20 Aug"
+    p.click("#gw-g3")
+    p.keyboard.press("Escape")
+    assert not p.locator("#cal").is_visible() and p.evaluate("document.activeElement.id") == "gw-g3"
+    # The cover and the year put it on its day
+    p.click("#gw-g2")
+    p.click("#cal [data-a=dayPicked] >> nth=20")
+    p.click("#tab-cover")
+    assert "goal" in p.get_attribute('#cover [data-a=openDay][data-v="11-6"]', "class")
+
+def test_the_owner_says_when_a_goal_is_reached(browser):
+    p = in_march(browser)
+    p.click("#tab-proj")
+    full = lambda g: p.get_attribute(f'.gb[data-v="{g}"]', "aria-pressed") == "true"
+    # Every task done is not enough
+    for t in state(p)["T"]:
+        if t.get("g") == "g2" and t["st"] < 2:
+            p.click(f'.pk[data-tk="{t["id"]}"] .ks')
+            if t["st"] == 0:
+                p.click(f'.pk[data-tk="{t["id"]}"] .ks')
+    assert all(t["st"] == 2 for t in state(p)["T"] if t.get("g") == "g2") and not full("g2")
+    p.click('.gb[data-v="g2"]')
+    assert full("g2") and next(g for g in goals(p) if g["id"] == "g2")["ok"] == 1
+    p.click('.gb[data-v="g2"]')
+    assert not full("g2")
+    # Its name hides its tasks
+    rows = p.locator(".pj:not(.gen) .pk").count()
+    p.click('.gn[data-v="g3"]')
+    assert p.locator(".pj:not(.gen) .pk").count() < rows
+    # A goal is not a card
+    assert not p.locator("[data-gd], [data-a=gk]").count()
+
+
+def test_old_goals_keep_their_state_and_week(browser):
+    p = open_page(browser)
+    p.evaluate("""() => {const s = JSON.parse(localStorage.agenda27); delete s.vo;
+        for (const n of s.N) for (const g of n.g || []) {delete g.ok; delete g.d}
+        localStorage.agenda27 = JSON.stringify(s)}""")
+    p.reload()
+    p.wait_for_timeout(300)
+    p.click("#tab-proj")
+    reached = {g["id"] for i in range(3) for g in goals(p, i) if g.get("ok")}
+    assert reached == {"g1", "g4"}, reached
+    assert p.inner_text("#gw-g2") == "26 Mar"
+    # Only once: one that is opened again stays open
+    p.click('.gb[data-v="g1"]')
+    p.reload()
+    p.wait_for_timeout(300)
+    assert not goals(p)[0].get("ok")
+
+
+def test_back_to_the_project(browser):
+    p = in_march(browser)
+    p.click("#tab-proj")
+    wait = lambda text: task(p, text).get("bk") == 1
+    # From its card, and from the list, where the arrow that sends it is
+    card = p.locator("#k0 .cd", has_text="Night lighting")
+    card.hover(position={"x": 200, "y": 30})
+    card.locator("[data-a=back]").click()
+    assert wait("Night lighting") and task(p, "Night lighting")["w"] is None and task(p, "Night lighting")["g"] == "g3"
+    assert not card.count()
+    row = p.locator(".pk", has_text="Night lighting")
+    row.locator("[data-a=tok]").click()
+    assert not wait("Night lighting") and card.count() == 1
+    row.hover(position={"x": 250, "y": 10})
+    row.locator("[data-a=back]").click()
+    assert wait("Night lighting")
+    p.click("#undo")
+    assert not wait("Night lighting")
+    # What has been started has no way back
+    assert not p.locator("#k1 [data-a=back], #k2 [data-a=back]").count()
+
+
+def test_general(browser):
+    p = in_march(browser)
+    p.click("#tab-proj")
+    names = p.locator(".gen .pk")
+    assert not names.count()
+    p.click(".gen .nm")
+    assert names.all_inner_texts() == ["Swim"], names.all_inner_texts()
+    p.locator(".gen .ph").hover()
+    p.click(".gen [data-a=step]")
+    p.keyboard.type("Pay the bill")
+    p.keyboard.press("Enter")
+    p.keyboard.press("Escape")
+    t = task(p, "Pay the bill")
+    assert t["r"] == "" and t["bk"] == 1 and "g" not in t
+    p.locator(".pk", has_text="Pay the bill").locator("[data-a=tok]").click()
+    # Its square leaves only these cards
+    p.click(".gen .fq")
+    assert sorted(x.split("\n")[0] for x in p.locator("#k0 .cd").all_inner_texts()) == ["Pay the bill", "Swim"]
+    assert p.locator(".pj.off").count() == 3
+    p.click(".gen .fq")
+    # It stays last, without the three lines, and what is done leaves it
+    assert "gen" in p.locator(".pj").last.get_attribute("class") and not p.locator(".gen .mv").count()
+    for _ in range(2):
+        p.locator(".pk", has_text="Pay the bill").locator(".ks").click()
+    assert names.all_inner_texts() == ["Swim"]
+    p.reload()
+    p.wait_for_timeout(300)
+    assert names.all_inner_texts() == ["Swim"]
+
+
 def test_move_projects(browser):
     p = open_page(browser)
     names = lambda: [n["t"] for n in state(p)["N"] if n["k"] == "project"]
@@ -990,7 +1141,7 @@ def test_move_projects(browser):
     assert p.locator(".lifted").count() == 1 and abs(p.locator(".lands").bounding_box()["y"] - top(0)) < 3
     p.mouse.up()
     p.wait_for_timeout(150)
-    assert names() == [c, a, b] == shown(".pj .nm") and others() == rest and state(p)["open"] == opened
+    assert names() == [c, a, b] == shown(".pj:not(.gen) .nm") and others() == rest and state(p)["open"] == opened
     assert not p.locator(".lifted, .lands, .moving, .leaving").count()
     # One undo brings it back. To the end, whatever is open on the way
     p.keyboard.press("Control+z")
@@ -1028,7 +1179,7 @@ def test_move_projects(browser):
     p.reload()
     p.wait_for_timeout(300)
     p.click("#tab-proj")
-    assert p.locator(".pj").count() == 1 and not p.locator(".mv").count()
+    assert p.locator(".pj:not(.gen)").count() == 1 and not p.locator(".mv").count()
 
 
 def test_move_projects_with_a_finger(browser):
@@ -1339,7 +1490,7 @@ def test_calendar_file(browser):
     assert all(len(line) <= 75 for line in raw.split(b"\r\n"))
     text = raw.decode().replace("\r\n ", "")
     assert "DTSTART:20270323T100000\r\nDTEND:20270323T110000\r\nSUMMARY:Call with composer" in text
-    assert "DTSTART;VALUE=DATE:20270322\r\nDTEND;VALUE=DATE:20270329\r\nTRANSP:TRANSPARENT\r\nSUMMARY:First island" in text
+    assert "DTSTART;VALUE=DATE:20270326\r\nDTEND;VALUE=DATE:20270327\r\nTRANSP:TRANSPARENT\r\nSUMMARY:First island" in text
     assert text.count("BEGIN:VEVENT") == text.count("END:VEVENT") == 11
 
 

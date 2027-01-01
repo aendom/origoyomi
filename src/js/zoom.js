@@ -13,7 +13,15 @@ const daysOfMonth = m => new Date(2027, m + 1, 0).getDate();
 
 const keyOfDate = d => weekOfDate(d) + '-' + weekday(d);
 
-const goalDate = g => dateOf(g.w, 4);
+// The day of a goal. Goals from before they had one fall on the Friday of their week
+const goalDate = g => dateOf(g.w, g.d ?? 4);
+
+// Its place in the months, as a number: 2.5 is the middle of March
+const goalPlace = g => {
+  const d = goalDate(g),
+    m = monthOf(d);
+  return m + (d.getDate() - 0.5) / daysOfMonth(m);
+};
 
 const FAR = 100 / 31;
 
@@ -27,8 +35,8 @@ function bandGoals(p, a, b, width) {
   const Y0 = yearStart(),
     room = (width * (b - a + 1)) / 12,
     G = p.g
-      .filter(g => monthFraction(g.w) >= Y0 + a && monthFraction(g.w) < Y0 + b + 1)
-      .map(g => ({ g, x: Math.max(10, ((monthFraction(g.w) - Y0 - a) / (b - a + 1)) * room) }));
+      .filter(g => goalPlace(g) >= Y0 + a && goalPlace(g) < Y0 + b + 1)
+      .map(g => ({ g, x: Math.max(10, ((goalPlace(g) - Y0 - a) / (b - a + 1)) * room) }));
   const long = p.t.length * (/[^\u0000-\u2fff]/.test(p.t) ? 16 : 8);
   let start = 10;
   for (const { x } of G) if (x - 8 < start + long && x + 8 > start) start = x + 14;
@@ -47,8 +55,8 @@ function bandGoals(p, a, b, width) {
                 ? 'before'
                 : '';
       taken = Math.max(taken, x + (side === 'after' ? w : 14));
-      const name = `${escapeHtml(g.t)}, ${weekLabel(g.w)}`;
-      return `<button class="dm q${goalStatus(g)}" style="left:${(x / room) * 100}%" data-a="zoomGoal" data-v="${g.w}" title="${name}" aria-label="${escapeHtml(g.t)}, ${tr('week', { n: weekNumber(g.w) })}, ${tr('goalStates')[goalStatus(g)]}">${side ? `<span class="${side}">${escapeHtml(g.t)}</span>` : ''}</button>`;
+      const name = `${escapeHtml(g.t)}, ${goalDayText(g)}`;
+      return `<button class="dm q${goalStatus(g)}" style="left:${(x / room) * 100}%" data-a="zoomGoal" data-v="${g.w}" title="${name}" aria-label="${escapeHtml(g.t)}, ${goalDayText(g)}, ${tr('goalStates')[goalStatus(g)]}">${side ? `<span class="${side}">${escapeHtml(g.t)}</span>` : ''}</button>`;
     }).join('')
   );
 }
@@ -78,7 +86,7 @@ function zoomMonth(open) {
   const m = state.month,
     today = todayPlace(),
     days = Array.from({ length: daysOfMonth(m) }, (_, i) => new Date(2027, m, i + 1)),
-    G = goalsWhere(w => monthOfWeek(w) === m).map(o => ({ ...o, d: goalDate(o.g) })),
+    G = goalsWhere(g => monthOf(goalDate(g)) === m).map(o => ({ ...o, d: goalDate(o.g) })),
     rows = {};
   // Goals share a row unless they fall in the same week
   G.forEach(o => (o.row = rows[o.g.w] = (rows[o.g.w] || 0) + 1));
@@ -117,13 +125,9 @@ const zoomWeek = w =>
         q,
       )
         .map(t => taskLine(t, q))
-        .join('')}${adderHtml('d:' + q)}${
-        d === 4
-          ? goalsWhere(y => y === w)
-              .map(goalLine)
-              .join('')
-          : ''
-      }</div></div>`;
+        .join('')}${adderHtml('d:' + q)}${goalsWhere(g => keyOfDate(goalDate(g)) === q)
+        .map(goalLine)
+        .join('')}</div></div>`;
     })
     .join('')}</div>`;
 

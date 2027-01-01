@@ -129,7 +129,7 @@ const todayPlace = () => {
 // A planner with nothing in it, opened on today
 const emptyData = () => {
   return {
-    ...{ v: 2, v5: 1, vg: 1, tab: 'time', depth: 0, sel: null, lp: '', flt: '', open: {}, fo: {} },
+    ...{ v: 2, v5: 1, vg: 1, vo: 1, tab: 'time', depth: 0, sel: null, lp: '', flt: '', open: {}, fo: {} },
     ...todayPlace(),
     ...{ N: [], L: [], T: [], F: {}, J: {}, H: [] },
   };
@@ -170,12 +170,10 @@ const weekOfKey = k => +k.split('-')[0];
 
 const goalsWhere = f =>
   projectNodes().flatMap(p =>
-    p.g
-      .filter(g => f(g.w))
-      .map(g => ({
-        p,
-        g,
-      })),
+    p.g.filter(f).map(g => ({
+      p,
+      g,
+    })),
   );
 
 const statusIcon = (s, ev) =>

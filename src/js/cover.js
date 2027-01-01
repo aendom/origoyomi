@@ -41,7 +41,7 @@ function coverMonth(now) {
   const m = now.month,
     first = weekday(new Date(2027, m, 1)),
     T = state.T.filter(t => t.m === m && t.w == null && !Object.keys(t.s).length).sort(byProject),
-    G = goalsWhere(w => monthOfWeek(w) === m),
+    G = goalsWhere(g => monthOf(goalDate(g)) === m),
     today = new Date();
   today.setHours(0, 0, 0, 0);
   const days = Array.from({ length: daysOfMonth(m) }, (_, i) => {

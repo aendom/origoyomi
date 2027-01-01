@@ -26,6 +26,7 @@ Drawings are the exception: strokes go to `ink` and IndexedDB, and have their ow
 | `pieces.js` | Small HTML pieces shared by views, goal and project status |
 | `calendar.js` | Month, week, day and the strip of hours; the narrow year beside them and on phones |
 | `projects.js` | Project list, kanban, task dialog |
+| `pick-day.js` | The small month that chooses a day: `pickDay(button, date, done)` |
 | `habits.js` | Habits: month, year and editing |
 | `about.js` | About page and its folded strip |
 | `today.js` | Today's date, the name, how hours are written, and the settings for all three |

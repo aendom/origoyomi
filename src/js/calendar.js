@@ -1,12 +1,4 @@
 // --- calendar
-const monthFraction = w => {
-  const d = dateOf(w, 3);
-  return Math.max(
-    0,
-    monthOf(d) + (d.getDate() - 1) / new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate(),
-  );
-};
-
 const clipToYear = p => [Math.max(0, p.a - yearStart()), Math.min(11, p.b - yearStart())];
 
 const projectsThisYear = () => projectNodes().filter(p => p.b >= yearStart() && p.a < yearStart() + 12);
@@ -153,8 +145,8 @@ function renderCalendar() {
             const fr = state.T.filter(t => t.w === x && !Object.keys(t.s).some(q => weekOfKey(q) === x)).sort(
                 byProject,
               ),
-              G = goalsWhere(y => y === x);
-            return `<div class="wm" data-drop="w:${x}"><button class="wb" data-a="week" data-v="${x}" aria-label="${tr('open', { x: tr('week', { n: weekNumber(x) }) })}" title="${tr('open', { x: tr('week', { n: weekNumber(x) }) })}"><b class="${D0 > 1 && w === x ? 'on' : 'b'} ${x === today.week ? 'now' : ''}">${weekShort(x)}</b></button><div>${G.length || fr.length ? `<div class="mw">${G.map(goalLine).join('')}${fr.map(t => taskLine(t)).join('')}</div>` : ''}${[
+              G = goalsWhere(g => g.w === x);
+            return `<div class="wm" data-drop="w:${x}"><button class="wb" data-a="week" data-v="${x}" aria-label="${tr('open', { x: tr('week', { n: weekNumber(x) }) })}" title="${tr('open', { x: tr('week', { n: weekNumber(x) }) })}"><b class="${D0 > 1 && w === x ? 'on' : 'b'} ${x === today.week ? 'now' : ''}">${weekShort(x)}</b></button><div>${fr.length ? `<div class="mw">${fr.map(t => taskLine(t)).join('')}</div>` : ''}${[
               ...tr('dayInitials'),
             ]
               .map((l, d) => {
@@ -163,7 +155,11 @@ function renderCalendar() {
                   T = dayTasks(q);
                 return monthOf(dt) !== state.month && monthOf(dt) >= 0
                   ? ''
-                  : `<div class="md d${d} ${monthOf(dt) !== state.month ? 'out' : ''}" data-blank="d:${q}" data-drop="d:${q}"><button class="mn ${D0 === 3 && q === k ? 'on' : ''} ${isT(dt) ? 'now' : ''}" data-a="mday" data-v="${q}" aria-label="${tr('open', { x: dayTitle(dt) })}"><span>${dt.getDate()}</span>${l}</button><div class="mw">${T.map(t => taskLine(t, q)).join('')}${adderHtml('d:' + q)}</div></div>`;
+                  : `<div class="md d${d} ${monthOf(dt) !== state.month ? 'out' : ''}" data-blank="d:${q}" data-drop="d:${q}"><button class="mn ${D0 === 3 && q === k ? 'on' : ''} ${isT(dt) ? 'now' : ''}" data-a="mday" data-v="${q}" aria-label="${tr('open', { x: dayTitle(dt) })}"><span>${dt.getDate()}</span>${l}</button><div class="mw">${G.filter(
+                      o => keyOfDate(goalDate(o.g)) === q,
+                    )
+                      .map(goalLine)
+                      .join('')}${T.map(t => taskLine(t, q)).join('')}${adderHtml('d:' + q)}</div></div>`;
               })
               .join('')}</div></div>`;
           })

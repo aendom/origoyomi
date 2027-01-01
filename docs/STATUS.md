@@ -13,6 +13,7 @@
 ## Just finished
 
 On 2027-01-01: a project opens from the cover and the calendar with its own kanban, and projects can be put in order.
+Goals have a day and are closed by their owner, tasks can go back to their project, and General holds those without one.
 
 On 2026-12-31: weeks divided and named in the year, two small months in the full day, and three icons beside a task to change
 its name, copy it or delete it, with [one rule for changing things](DESIGN.md#changing-things). The day before: the
@@ -20,6 +21,8 @@ its name, copy it or delete it, with [one rule for changing things](DESIGN.md#ch
 
 ## Waiting for the owner
 
+- Try goals with a day, and General, with real projects.
+- Choose where help for each area would live: a guide to the symbols and the method, from one icon beside the settings.
 - Use the cover and the new year for some days with real plans.
 - Try Habits with real ones.
 - Try the pen on a drawing tablet.
