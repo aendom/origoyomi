@@ -163,9 +163,6 @@ document.addEventListener('change', e => {
           setStatus(t, n);
         }
       }
-      if (i === 'e-m') schedule(t, n, null);
-      if (i === 'e-w') schedule(t, t.m, n);
-      if (i === 'e-d') schedule(t, t.m, t.w, n);
       if (i === 'e-h' && k) {
         if (n == null) delete t.hr?.[k];
         else (t.hr ??= {})[k] = [n, t.hr?.[k]?.[1] || 1];

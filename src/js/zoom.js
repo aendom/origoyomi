@@ -121,13 +121,11 @@ const zoomWeek = w =>
     .map((name, d) => {
       const q = w + '-' + d,
         date = dateOf(w, d);
-      return `<div class="zc d${d}" data-blank="d:${q}" data-drop="d:${q}"><button data-a="mday" data-v="${q}" aria-label="${tr('open', { x: dayTitle(date) })}"><b class="${isT(date) ? 'now' : ''}">${date.getDate()}</b><span>${name}</span></button><div>${dayTasks(
+      return `<div class="zc d${d}" data-blank="d:${q}" data-drop="d:${q}"><button data-a="mday" data-v="${q}" aria-label="${tr('open', { x: dayTitle(date) })}"><b class="${isT(date) ? 'now' : ''}">${date.getDate()}</b><span>${name}</span></button><div>${goalLines(q)}${dayTasks(
         q,
       )
         .map(t => taskLine(t, q))
-        .join('')}${adderHtml('d:' + q)}${goalsWhere(g => keyOfDate(goalDate(g)) === q)
-        .map(goalLine)
-        .join('')}</div></div>`;
+        .join('')}${adderHtml('d:' + q)}</div></div>`;
     })
     .join('')}</div>`;
 

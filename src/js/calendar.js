@@ -104,10 +104,12 @@ const dayTasks = q =>
   );
 
 const untimedTasks = k =>
+  goalLines(k) +
   state.T.filter(t => t.s[k] != null && !t.hr?.[k])
     .sort(byProject)
     .map(t => taskLine(t, k))
-    .join('') + adderHtml('d:' + k);
+    .join('') +
+  adderHtml('d:' + k);
 
 const logBox = (k, r) =>
   `<div class="lg hh"><textarea class="log" id="log" data-j="${k}" ${r ? `rows="${r}"` : ''} placeholder="${tr('writeHere')}" aria-label="${tr('notes')}">${escapeHtml(state.J[k] || '')}</textarea><button class="ib hv" data-a="tomap" aria-label="${tr('lineToMap')}" title="${tr('lineToMap')}">${ICONS.map}</button></div>`;
@@ -143,9 +145,8 @@ function renderCalendar() {
         )
           .map(x => {
             const fr = state.T.filter(t => t.w === x && !Object.keys(t.s).some(q => weekOfKey(q) === x)).sort(
-                byProject,
-              ),
-              G = goalsWhere(g => g.w === x);
+              byProject,
+            );
             return `<div class="wm" data-drop="w:${x}"><button class="wb" data-a="week" data-v="${x}" aria-label="${tr('open', { x: tr('week', { n: weekNumber(x) }) })}" title="${tr('open', { x: tr('week', { n: weekNumber(x) }) })}"><b class="${D0 > 1 && w === x ? 'on' : 'b'} ${x === today.week ? 'now' : ''}">${weekShort(x)}</b></button><div>${fr.length ? `<div class="mw">${fr.map(t => taskLine(t)).join('')}</div>` : ''}${[
               ...tr('dayInitials'),
             ]
@@ -155,11 +156,7 @@ function renderCalendar() {
                   T = dayTasks(q);
                 return monthOf(dt) !== state.month && monthOf(dt) >= 0
                   ? ''
-                  : `<div class="md d${d} ${monthOf(dt) !== state.month ? 'out' : ''}" data-blank="d:${q}" data-drop="d:${q}"><button class="mn ${D0 === 3 && q === k ? 'on' : ''} ${isT(dt) ? 'now' : ''}" data-a="mday" data-v="${q}" aria-label="${tr('open', { x: dayTitle(dt) })}"><span>${dt.getDate()}</span>${l}</button><div class="mw">${G.filter(
-                      o => keyOfDate(goalDate(o.g)) === q,
-                    )
-                      .map(goalLine)
-                      .join('')}${T.map(t => taskLine(t, q)).join('')}${adderHtml('d:' + q)}</div></div>`;
+                  : `<div class="md d${d} ${monthOf(dt) !== state.month ? 'out' : ''}" data-blank="d:${q}" data-drop="d:${q}"><button class="mn ${D0 === 3 && q === k ? 'on' : ''} ${isT(dt) ? 'now' : ''}" data-a="mday" data-v="${q}" aria-label="${tr('open', { x: dayTitle(dt) })}"><span>${dt.getDate()}</span>${l}</button><div class="mw">${goalLines(q)}${T.map(t => taskLine(t, q)).join('')}${adderHtml('d:' + q)}</div></div>`;
               })
               .join('')}</div></div>`;
           })
@@ -170,7 +167,10 @@ function renderCalendar() {
     ask = state.N.filter(n => n.k === 'maybe' && n.rw === w && n.ok == null),
     // What each day holds, so that the seven share the height of the window
     needs = [0, 1, 2, 3, 4, 5, 6].map(
-      d => dayTasks(w + '-' + d).length + ((state.J[w + '-' + d] || '').trim() ? 1 : 0),
+      d =>
+        goalsOn(w + '-' + d).length +
+        dayTasks(w + '-' + d).length +
+        ((state.J[w + '-' + d] || '').trim() ? 1 : 0),
     ),
     dayRows = rowsOfDay(ask.length + (free.length ? free.length + 1 : 0), needs);
   renderingColumn = 'week';
@@ -190,7 +190,7 @@ function renderCalendar() {
             const q = w + '-' + d,
               j = (state.J[q] || '').trim().split('\n')[0],
               T = dayTasks(q);
-            return `<div class="dy d${d} hh" data-blank="d:${q}" data-drop="d:${q}"><button class="dn7 ${D0 === 3 && state.day === d ? 'on' : ''} ${isT(dateOf(w, d)) ? 'now' : ''}" data-a="day" data-v="${d}" aria-label="${tr('open', { x: dayTitle(dateOf(w, d)) })}">${dateOf(w, d).getDate()}<span>${l}</span></button><div>${T.map(t => taskLine(t, q)).join('')}${j ? `<button class="jl" data-a="day" data-v="${d}">${escapeHtml(j)}</button>` : ''}${adderHtml('d:' + q)}</div>${addButton('d:' + q, `${tr('add')}: ${dayTitle(dateOf(w, d))}`)}</div>`;
+            return `<div class="dy d${d} hh" data-blank="d:${q}" data-drop="d:${q}"><button class="dn7 ${D0 === 3 && state.day === d ? 'on' : ''} ${isT(dateOf(w, d)) ? 'now' : ''}" data-a="day" data-v="${d}" aria-label="${tr('open', { x: dayTitle(dateOf(w, d)) })}">${dateOf(w, d).getDate()}<span>${l}</span></button><div>${goalLines(q)}${T.map(t => taskLine(t, q)).join('')}${j ? `<button class="jl" data-a="day" data-v="${d}">${escapeHtml(j)}</button>` : ''}${adderHtml('d:' + q)}</div>${addButton('d:' + q, `${tr('add')}: ${dayTitle(dateOf(w, d))}`)}</div>`;
           })
           .join('')}</div>`;
   const name = dayTitle(dt);

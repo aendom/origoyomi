@@ -79,6 +79,9 @@ What has been decided and why, so that it is not discussed again without somethi
 - **The way back is in both places,** the card and the list, because it is the same act seen from two sides.
 - **A goal has a day, chosen in a month with arrows.** Twelve months at once were drawn too, for goals far away; the owner
   preferred the simpler one.
+- **What is touched is what is chosen.** The date of a task was a list of months, one of weeks and one of days, and nobody knows
+  a week by its number. One small month holds the three scales.
+- **A goal goes first on its day,** because missing it costs more than missing a task.
 - **Three lines move a project, open or closed** (2027-01-01). Only on closed projects, people would have to close one to find
   out. At the left they stood apart from the other icons, without an icon nobody would find it, and six dots were lost on the
   dotted papers.

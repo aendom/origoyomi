@@ -66,10 +66,10 @@ function coverWeek(now) {
     ).length;
   return `${coverHead(2, tr('week', { n: weekNumber(w) }), counted(['pendingCount', pending]))}<div class="cl">${days
     .map(([d, q]) =>
-      dayTasks(q)
+      [...goalsOn(q).map(goalLine), ...dayTasks(q).map(t => taskLine(t, q))]
         .map(
-          (t, i) =>
-            `<div class="ci cw">${i ? '<span></span>' : `<button class="${isT(dateOf(w, d)) ? 'now' : ''}" data-a="openDay" data-v="${q}" aria-label="${dayTitle(dateOf(w, d))}"><b>${dateOf(w, d).getDate()}</b> ${tr('dayInitials')[d]}</button>`}${taskLine(t, q)}</div>`,
+          (line, i) =>
+            `<div class="ci cw">${i ? '<span></span>' : `<button class="${isT(dateOf(w, d)) ? 'now' : ''}" data-a="openDay" data-v="${q}" aria-label="${dayTitle(dateOf(w, d))}"><b>${dateOf(w, d).getDate()}</b> ${tr('dayInitials')[d]}</button>`}${line}</div>`,
         )
         .join(''),
     )
@@ -81,9 +81,11 @@ function coverWeek(now) {
 function coverDay(now) {
   const q = now.week + '-' + now.day;
   renderingColumn = null;
-  return `<button class="cn" data-a="today" data-v="3" aria-label="${tr('open', { x: dayTitle(dateOf(now.week, now.day)) })}"><b>${tr('days')[now.day]}</b><strong>${dateOf(now.week, now.day).getDate()}</strong></button><div class="cl">${dayTasks(
+  return `<button class="cn" data-a="today" data-v="3" aria-label="${tr('open', { x: dayTitle(dateOf(now.week, now.day)) })}"><b>${tr('days')[now.day]}</b><strong>${dateOf(now.week, now.day).getDate()}</strong></button><div class="cl">${goalsOn(
     q,
   )
+    .map(o => `<div class="ci ct ${settings.hours === '24' ? '' : 'half'}"><span></span>${goalLine(o)}</div>`)
+    .join('')}${dayTasks(q)
     .map(
       t =>
         `<div class="ci ct ${settings.hours === '24' ? '' : 'half'}"><span>${

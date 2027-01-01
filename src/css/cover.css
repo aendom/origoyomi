@@ -311,3 +311,10 @@
     font-size: 14px;
   }
 }
+/* On the red of today a goal is white, like its tasks */
+.cvd .go {
+  --c: var(--bg) !important;
+}
+.cvd .go .b {
+  background: none;
+}

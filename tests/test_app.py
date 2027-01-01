@@ -1020,7 +1020,7 @@ def test_goals_are_written_and_dated_in_place(browser):
 def test_the_owner_says_when_a_goal_is_reached(browser):
     p = in_march(browser)
     p.click("#tab-proj")
-    full = lambda g: p.get_attribute(f'.gb[data-v="{g}"]', "aria-pressed") == "true"
+    full = lambda g: p.get_attribute(f'#pj .gb[data-v="{g}"]', "aria-pressed") == "true"
     # Every task done is not enough
     for t in state(p)["T"]:
         if t.get("g") == "g2" and t["st"] < 2:
@@ -1028,9 +1028,9 @@ def test_the_owner_says_when_a_goal_is_reached(browser):
             if t["st"] == 0:
                 p.click(f'.pk[data-tk="{t["id"]}"] .ks')
     assert all(t["st"] == 2 for t in state(p)["T"] if t.get("g") == "g2") and not full("g2")
-    p.click('.gb[data-v="g2"]')
+    p.click('#pj .gb[data-v="g2"]')
     assert full("g2") and next(g for g in goals(p) if g["id"] == "g2")["ok"] == 1
-    p.click('.gb[data-v="g2"]')
+    p.click('#pj .gb[data-v="g2"]')
     assert not full("g2")
     # Its name hides its tasks
     rows = p.locator(".pj:not(.gen) .pk").count()
@@ -1052,7 +1052,7 @@ def test_old_goals_keep_their_state_and_week(browser):
     assert reached == {"g1", "g4"}, reached
     assert p.inner_text("#gw-g2") == "26 Mar"
     # Only once: one that is opened again stays open
-    p.click('.gb[data-v="g1"]')
+    p.click('#pj .gb[data-v="g1"]')
     p.reload()
     p.wait_for_timeout(300)
     assert not goals(p)[0].get("ok")
@@ -1078,6 +1078,70 @@ def test_back_to_the_project(browser):
     assert not wait("Night lighting")
     # What has been started has no way back
     assert not p.locator("#k1 [data-a=back], #k2 [data-a=back]").count()
+
+
+def test_goals_stand_on_their_day(browser):
+    p = in_march(browser)
+    p.evaluate("()=>{const s=JSON.parse(localStorage.agenda27);s.N[0].g[1].d=1;localStorage.agenda27=JSON.stringify(s)}")
+    p.reload()
+    p.wait_for_timeout(300)
+    first = lambda where: p.locator(f"{where} .tk").first.inner_text().strip()
+    p.click("#tab-cover")
+    assert first(".cvd") == "First island"
+    week = p.locator(".cw").all_inner_texts()
+    assert sum("First island" in x for x in week) == 1 and "23" in next(x for x in week if "First island" in x)
+    for page, where in ((2, "#week .dy.d1"), (3, "#day .un"), (4, "#day .un")):
+        p.evaluate("d=>{const s=JSON.parse(localStorage.agenda27);Object.assign(s,{tab:'time',depth:d,month:2,week:12,day:1});localStorage.agenda27=JSON.stringify(s)}", page)
+        p.reload()
+        p.wait_for_timeout(300)
+        p.click("#tab-time")
+        p.wait_for_timeout(100)
+        assert first(where) == "First island", (page, first(where))
+    # Its diamond says that it is reached, and its name opens its project
+    p.click("#day .go .gb")
+    assert next(g for g in goals(p) if g["id"] == "g2")["ok"] == 1
+    p.click("#undo")
+    p.click("#day .go .b")
+    assert state(p)["tab"] == "proj" and state(p)["flt"] == "p1"
+
+
+def test_date_of_a_task(browser):
+    p = in_march(browser)
+    p.click("#tab-proj")
+    now = lambda: task(p, "Pick the title song")
+    p.click('#k0 .cd:has-text("Pick the title song") small')
+    shown = lambda: p.inner_text("#e-date")
+    assert shown() == "Tuesday 23 Mar", shown()
+    assert not p.locator("#e-m, #e-w, #e-d").count()
+    # A day keeps the hour it had
+    p.select_option("#e-h", "9")
+    p.click("#e-date")
+    p.click("#cal [data-a=dayPicked] >> nth=24")
+    assert now()["s"] == {"12-3": 0} and now()["hr"] == {"12-3": [9, 1]} and shown() == "Thursday 25 Mar", now()
+    # The name of a week is the whole week, and the name of the month the whole month
+    p.click("#e-date")
+    p.click("#cal [data-a=weekPicked] >> nth=3")
+    assert (now()["w"], now()["s"]) == (12, {}) and shown().startswith("Week 12"), now()
+    p.click("#e-date")
+    assert p.locator("#cal .pd-week.on").inner_text() == "W12" and p.locator("#cal .in").count() == 7
+    p.click("#cal [data-a=daysOf] >> nth=1")
+    p.click("#cal [data-a=monthPicked]")
+    assert (now()["m"], now()["w"]) == (3, None) and shown() == "April", now()
+    p.click("#e-date")
+    p.click("#cal [data-a=noDay]")
+    assert (now()["m"], now()["w"]) == (None, None) and shown() == "No date"
+    # Escape closes the month and not the window behind it
+    p.click("#e-date")
+    assert p.inner_text("#cal .pd-month") == "March 2027"
+    p.keyboard.press("Escape")
+    assert p.locator("#dlg").is_visible() and not p.locator("#cal").is_visible()
+    p.keyboard.press("Escape")
+    assert not p.locator("#dlg").is_visible()
+    # One that waits in its project keeps waiting when it has no date to lose
+    p.click('.pk:has-text("Save system") .tx span')
+    p.click("#e-date")
+    p.click("#cal [data-a=noDay]")
+    assert task(p, "Save system")["bk"] == 1
 
 
 def test_general(browser):

@@ -109,6 +109,24 @@ function renderProjects() {
   fitProjects();
 }
 
+// What a task has as its date: a day, a week, a month or nothing
+const taskDate = t => {
+  const k = lastDay(t);
+  if (k && weekOfKey(k) === t.w) return { scale: 'd', at: k };
+  return t.w != null ? { scale: 'w', at: t.w } : t.m != null ? { scale: 'm', at: t.m } : {};
+};
+
+const taskDateText = t => {
+  const { scale, at } = taskDate(t);
+  if (scale === 'd') {
+    const [w, d] = at.split('-').map(Number),
+      date = dateOf(w, d);
+    return `${tr('days')[d]} ${dayMonth(date)}${yearSuffix(date.getFullYear())}`;
+  }
+  if (scale === 'w') return `${tr('week', { n: weekNumber(at) })}, ${weekRange(at)}`;
+  return scale === 'm' ? monthName(at) + yearSuffix(yearOfMonth(at)) : tr('noDate');
+};
+
 function renderDialog() {
   const t = taskById(openTaskId);
   if (!t) {
@@ -132,35 +150,7 @@ function renderDialog() {
       .map((n, i) => op(i, n, !t.ev && t.st === i))
       .join(
         '',
-      )}${op('ev', tr('event'), t.ev)}</select></label><label>${tr('month')}<select id="e-m">${op('', tr('noDate'), t.m == null)}${Array.from(
-      {
-        length: Math.max(state.y, t.m == null ? 0 : yearOfMonth(t.m)) - 2025,
-      },
-      (_, y) =>
-        `<optgroup label="${2027 + y}">${tr('months')
-          .map((m, i) =>
-            op(
-              y * 12 + i,
-              y + 2027 === state.y ? m : tr('monthYear', { m, y: 2027 + y }),
-              t.m === y * 12 + i,
-            ),
-          )
-          .join('')}</optgroup>`,
-    ).join(
-      '',
-    )}</select></label><label>${tr('weekField')}<select id="e-w" ${t.m == null ? 'disabled' : ''}>${op('', tr('noWeek'), t.w == null)}${
-      t.m == null
-        ? ''
-        : weeksOfMonth(t.m)
-            .map(w => op(w, `${weekShort(w)}, ${weekRange(w)}`, t.w === w))
-            .join('')
-    }</select></label><label>${tr('day')}<select id="e-d" ${t.w == null ? 'disabled' : ''}>${op('', tr('noDay'), !k || weekOfKey(k) !== t.w)}${
-      t.w == null
-        ? ''
-        : tr('days')
-            .map((d, i) => op(i, dayTitle(dateOf(t.w, i)), k === t.w + '-' + i))
-            .join('')
-    }</select></label>${
+      )}${op('ev', tr('event'), t.ev)}</select></label><div class="lb"><span id="e-when">${tr('date')}</span><button id="e-date" data-a="taskDay" data-v="${t.id}" aria-describedby="e-when">${taskDateText(t)}</button></div>${
       k && weekOfKey(k) === t.w
         ? `<label>${tr('hour')}<select id="e-h">${op('', tr('noHour'), !hr)}${Array.from(
             {

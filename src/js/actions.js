@@ -313,6 +313,31 @@ const actions = {
     showDays();
   },
   dayPicked: v => choseDay(new Date(2027, picking.month, +v)),
+  weekPicked: v => choseDay(+v, 'w'),
+  monthPicked: v => choseDay(+v, 'm'),
+  noDay: () => choseDay(null, ''),
+  taskDay: v => {
+    const { scale, at } = taskDate(taskById(v)),
+      [w, d] = scale === 'd' ? at.split('-').map(Number) : [],
+      value = scale === 'd' ? dateOf(w, d) : at;
+    const done = (to, by) =>
+      change(() => {
+        const t = taskById(v),
+          waits = t.bk,
+          hour = scale === 'd' && t.hr?.[at];
+        if (by === 'w' || by === 'm') moveTo(t, by + ':' + to);
+        else if (!to) {
+          schedule(t, null, null);
+          if (waits) t.bk = 1;
+        } else {
+          const k = keyOfDate(to);
+          moveTo(t, 'd:' + k);
+          // On another day, at the same hour
+          if (hour && !t.hr?.[k]) (t.hr ??= {})[k] = hour;
+        }
+      });
+    pickDay($('e-date'), value, done, scale || '');
+  },
   goalDay: v => {
     const o = goalById(v);
     pickDay($('gw-' + v), goalDate(o?.g || newGoalDay), date => {

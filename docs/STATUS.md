@@ -22,7 +22,7 @@ its name, copy it or delete it, with [one rule for changing things](DESIGN.md#ch
 ## Waiting for the owner
 
 - Try goals with a day, and General, with real projects.
-- Choose where help for each area would live: a guide to the symbols and the method, from one icon beside the settings.
+- Choose how to open the help of each area. What it says is approved: the symbols and the method, in a panel at the side.
 - Use the cover and the new year for some days with real plans.
 - Try Habits with real ones.
 - Try the pen on a drawing tablet.

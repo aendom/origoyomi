@@ -470,7 +470,8 @@ dialog label {
   color: var(--mut);
 }
 dialog select,
-dialog input {
+dialog input,
+#e-date {
   font-size: 16px;
   color: var(--ink);
   width: 100%;
@@ -841,4 +842,65 @@ dialog input {
   .gl > .gn + .hv {
     opacity: 0.55;
   }
+}
+/* The same month when it also offers weeks and the whole month */
+#cal:has(.wide) {
+  width: 342px;
+}
+.pd-days.wide {
+  grid-template-columns: repeat(8, 40px);
+}
+.pd-days .pd-week {
+  color: var(--mut);
+  font-size: 14px;
+  font-weight: 700;
+}
+.pd-days .in {
+  background: color-mix(in srgb, var(--ink) 14%, var(--bg));
+}
+.pd-days .pd-week.on,
+.pd-head .pd-month.on {
+  background: var(--ink);
+  color: var(--bg);
+}
+.pd-head .pd-month {
+  width: auto;
+  height: 28px;
+  margin-block: 6px;
+  padding-inline: 10px;
+  line-height: 28px;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 700;
+}
+.pd-head .pd-month:hover,
+.pd-foot button:hover {
+  box-shadow: inset 0 -2px var(--ink);
+}
+.pd-foot {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 8px;
+}
+.pd-foot button {
+  padding-inline: 8px;
+  color: var(--mut);
+}
+.pd-foot .on {
+  color: var(--ink);
+  font-weight: 700;
+}
+dialog .lb {
+  display: grid;
+  gap: 4px;
+  grid-column: span 2;
+  font-size: 14px;
+  color: var(--mut);
+}
+#e-date {
+  text-align: start;
+}
+#e-date.picking {
+  box-shadow: inset 0 -1px var(--ink);
+  border-color: var(--ink);
 }

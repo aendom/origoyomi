@@ -232,11 +232,15 @@ button.vb {
   color: var(--c);
   font-weight: 700;
 }
-.go > i {
-  transform: rotate(45deg);
-  width: 9px;
-  height: 9px;
-  margin: 5.5px;
+.go .gb {
+  margin-inline: 0 5px;
+}
+.go .b {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.go .b:hover {
+  text-decoration: underline;
 }
 .dy {
   flex: none;

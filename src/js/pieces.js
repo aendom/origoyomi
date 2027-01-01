@@ -46,8 +46,14 @@ const projectDone = p => {
 const yearNav = () =>
   `<span class="yn"><button data-a="year" data-v="-1" aria-label="${tr('prevYear')}" ${state.y < 2028 ? 'disabled' : ''}>‹</button>${state.y}<button data-a="year" data-v="1" aria-label="${tr('nextYear')}">›</button></span>`;
 
+// A goal on its day. As in the projects, its diamond says that it is reached; its name opens its project.
 const goalLine = o =>
-  `<div class="tk go" data-of="${o.p.id}" style="${colorVar(o.p)}" title="${tr('goalOf', { x: escapeHtml(o.p.t) })}"><i class="q${goalStatus(o.g)}"></i><span class="b">${escapeHtml(o.g.t)}</span></div>`;
+  `<div class="tk go ${o.g.ok ? 'dn' : ''}" data-of="${o.p.id}" style="${colorVar(o.p)}"><button class="gb" data-a="reach" data-v="${o.g.id}" aria-pressed="${!!o.g.ok}" aria-label="${tr(o.g.ok ? 'goalReopen' : 'goalReach')}: ${escapeHtml(o.g.t)}" title="${tr(o.g.ok ? 'goalReopen' : 'goalReach')}"><i class="q${goalStatus(o.g)}"></i></button><button class="b" data-a="see" data-v="${o.p.id}" title="${tr('goalOf', { x: escapeHtml(o.p.t) })}">${escapeHtml(o.g.t)}</button></div>`;
+
+// The goals of a day go before its tasks
+const goalsOn = k => goalsWhere(g => keyOfDate(goalDate(g)) === k);
+
+const goalLines = k => goalsOn(k).map(goalLine).join('');
 
 // In the order of the projects, and last what belongs to none
 const byProject = (a, b) => {

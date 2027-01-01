@@ -9,6 +9,10 @@ Versions follow [Semantic Versioning](https://semver.org). Before 1.0, features 
 - Each plus makes what goes inside: the one of a project writes a goal, the one of a goal writes a task.
 - A goal has a day, chosen in a small month that opens on its date. Goals from before stand on the Friday of their week. The
   cover, the year, the month and the calendar file put them on that day.
+- On its day, a goal stands before the tasks: on the cover, in the week, in the day and in the full day. Its diamond marks it as
+  reached there too, and its name opens its project.
+- A task has one date instead of three lists. It opens the same small month: a day, the name of a week for the whole week, or
+  the name of the month for the whole month. On another day, a task keeps its hour.
 - A goal is reached when its owner says so, with a click on its diamond. Before, it closed by itself with its last task. A
   click on its name shows or hides its tasks.
 - Goals do not go to the kanban any more, only their tasks. The tasks that were made from a goal stay, and are now seen in

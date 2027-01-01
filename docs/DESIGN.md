@@ -27,7 +27,8 @@ One rule for the whole planner, so that what is learned in one place works in th
   row holds. It is always the same drawing, and shows on passing over the row.
 - **The bin deletes, without asking.** Undo brings it back. An X never deletes a task: in the day it means achieved.
 - **A plus makes what goes inside:** in a project, a goal; in a goal, a task.
-- **A date opens a small month under it,** where it is, and a click on a day keeps it and closes it.
+- **A date opens a small month under it,** where it is, and a click on a day keeps it and closes it. A task can also take a whole
+  week or a whole month, with a click on its name.
 - **Two squares make a copy:** new work, on the same day and, if it had an hour, right after the first one.
 - **Three icons at most** beside a name, always in this order: pencil, copy, bin.
 - **The line under the text says that it can be written.**
