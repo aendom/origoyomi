@@ -14,7 +14,7 @@ const goalById = i => {
 };
 
 const projectTask = (t, lo) =>
-  `<div class="pk ${lo === 1 ? 'lo' : ''} ${t.st === 2 ? 'dn' : ''}" draggable="true" data-tk="${t.id}">${t.bk ? '<i class="ks"></i>' : `<button class="ks" data-a="adv" data-v="${t.id}" aria-label="${tr('columns')[t.st]}" title="${tr('columns')[t.st]}">${columnIcon(t.st)}</button>`}<button class="tx" data-a="edit" data-v="${t.id}"><span class="b">${escapeHtml(t.t)}</span></button>${!t.bk ? '' : `<button class="ib" data-a="tok" data-v="${t.id}" aria-label="${tr('toKanban')}: ${escapeHtml(t.t)}" title="${tr('toKanban')}">${ICONS.next}</button>`}</div>`;
+  `<div class="pk ${lo === 1 ? 'lo' : ''} ${t.st === 2 ? 'dn' : ''}" draggable="true" data-tk="${t.id}">${t.bk ? '<i class="ks"></i>' : `<button class="ks" data-a="adv" data-v="${t.id}" aria-label="${tr('columns')[t.st]}" title="${tr('columns')[t.st]}">${columnIcon(t.st)}</button>`}<button class="tx" data-a="edit" data-v="${t.id}"><span class="b" ${nameOf('task', t.id)}>${escapeHtml(t.t)}</span></button>${!t.bk ? '' : `<button class="ib" data-a="tok" data-v="${t.id}" aria-label="${tr('toKanban')}: ${escapeHtml(t.t)}" title="${tr('toKanban')}">${ICONS.next}</button>`}</div>`;
 
 const byStatus = (a, b) => (q => q(a) - q(b))(t => (t.bk ? 2 : [1, 0, 3][t.st]));
 
@@ -81,7 +81,7 @@ function renderProjects() {
       `<div class="hd hh"><h2>${columnIcon(s)}<span class="b">${n}</span></h2>${s ? '' : addButton('k:0', tr('add'))}</div><div class="sc" data-sc="k${s}" data-drop="k:${s}">${s ? '' : adderHtml('k:0')}${X.map(
         t => {
           const g = t.g && goalById(t.g);
-          return `<div class="cd hh ${s === 2 ? 'dn' : ''}" style="${colorVar(projectById(t.r))}" draggable="true" data-tk="${t.id}" data-drop="c:${t.id}" data-a="edit" data-v="${t.id}" title="${escapeHtml(projectById(t.r)?.t || tr('noProject'))}"><button class="tx" data-a="edit" data-v="${t.id}">${escapeHtml(t.t)}<small>${g ? escapeHtml(g.g.t) + ', ' : ''}${whenText(t)}</small></button><button class="cr hv" data-a="adv" data-v="${t.id}" aria-label="${tr('steps')[s]}" title="${tr('steps')[s]}">${columnIcon((s + 1) % 3)}</button></div>`;
+          return `<div class="cd hh ${s === 2 ? 'dn' : ''}" style="${colorVar(projectById(t.r))}" draggable="true" data-tk="${t.id}" data-drop="c:${t.id}" data-a="edit" data-v="${t.id}" title="${escapeHtml(projectById(t.r)?.t || tr('noProject'))}"><button class="tx" data-a="edit" data-v="${t.id}"><span ${nameOf('task', t.id)}>${escapeHtml(t.t)}</span><small>${g ? escapeHtml(g.g.t) + ', ' : ''}${whenText(t)}</small></button><button class="cr hv" data-a="adv" data-v="${t.id}" aria-label="${tr('steps')[s]}" title="${tr('steps')[s]}">${columnIcon((s + 1) % 3)}</button></div>`;
         },
       ).join('')}</div>`;
   });

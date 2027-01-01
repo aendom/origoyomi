@@ -642,6 +642,102 @@ def test_small_month_of_the_full_day(browser):
         p.click(".shut")
 
 
+def test_pencil_changes_a_name_in_place(browser):
+    p = in_march(browser)
+
+    def pencil(row, text):
+        """The pencil of a row, a new ending for the name, and what is left there."""
+        p.mouse.move(5, 300)
+        p.locator(row).first.hover(position={"x": 40, "y": 10})
+        p.click("#pencil")
+        assert not p.locator("dialog[open]").count(), "the pencil does not open the task"
+        p.keyboard.press("End")
+        p.keyboard.type(text)
+
+    def key(name):
+        p.keyboard.press(name)
+        p.wait_for_selector("#rename", state="detached")
+
+    # The same in every place where a task has a name
+    places = (
+        (['#now [data-v="3"]', "#day .go-full"], '.fa .tk:has-text("Build the forest")'),
+        ([".shut"], '#week .tk:has-text("Build the forest")'),
+        (['#now [data-v="0"]'], '.zc .tk:has-text("Build the forest")'),
+        (["#tab-cover"], '.cvd .tk:has-text("Build the forest")'),
+        (["#tab-proj"], '.cd:has-text("Build the forest")'),
+        ([], '.pk:has-text("Build the forest")'),
+    )
+    for clicks, row in places:
+        for c in clicks:
+            p.click(c)
+        p.wait_for_timeout(400)
+        pencil(row, " 2")
+        key("Enter")
+        assert task(p, "Build the forest 2"), row
+        p.click("#undo")
+        assert task(p, "Build the forest"), row
+    # Escape leaves it as it was, an empty name is not kept, and a click outside keeps the change
+    row = places[-1][1]
+    before = state(p)["T"]
+    pencil(row, " wrong")
+    key("Escape")
+    assert state(p)["T"] == before and state(p)["tab"] == "proj"
+    pencil(row, "")
+    p.fill("#rename", "  ")
+    key("Enter")
+    assert state(p)["T"] == before
+    pencil(row, " again")
+    p.click("#k2 h2")
+    p.wait_for_selector("#rename", state="detached")
+    assert task(p, "Build the forest again")
+    # A click on the name still opens the task, and F2 is the pencil of the keyboard
+    p.click('.pk .tx:has-text("again")')
+    assert p.locator("dialog[open]").count()
+    p.click("#dlg [data-a=close]")
+    p.focus('.pk .tx:has-text("again")')
+    p.keyboard.press("F2")
+    p.fill("#rename", "Build the forest")
+    key("Enter")
+    assert task(p, "Build the forest")
+    # Writing inside a block of the day neither moves it nor changes its hour
+    p.click("#tab-time")
+    p.click('#now [data-v="3"]')
+    p.wait_for_timeout(400)
+    hours = task(p, "Build the forest")["hr"]
+    pencil('#day .el:has-text("Build the forest")', "")
+    box = p.locator("#rename").bounding_box()
+    p.mouse.move(box["x"] + 60, box["y"] + 10)
+    p.mouse.down()
+    p.mouse.move(box["x"] + 60, box["y"] + 90, steps=5)
+    p.mouse.up()
+    key("Escape")
+    assert task(p, "Build the forest")["hr"] == hours
+
+
+def test_escape_returns_any_name(browser):
+    """Projects, goals, habits and ideas follow the rule of the pencil."""
+    p = in_march(browser)
+    p.click("#tab-proj")
+    if not p.locator(".pj [data-a=edp]").count():
+        p.click(".pj .nm >> nth=0")
+    p.locator(".pj .ph").first.hover()
+    p.locator("[data-a=edp]").first.click()
+    before = state(p)["N"]
+    for field in ("input[data-t]", "[data-gt]"):
+        p.locator(field).first.focus()
+        p.keyboard.type("wrong")
+        p.keyboard.press("Escape")
+        assert state(p)["N"] == before, field
+    p.click("#tab-hab")
+    p.locator(".hr").first.hover()
+    p.locator("[data-a=habitEdit]").first.click()
+    habits = state(p)["H"]
+    p.locator("[data-ht]").first.focus()
+    p.keyboard.type("wrong")
+    p.keyboard.press("Escape")
+    assert state(p)["H"] == habits
+
+
 def test_two_small_months(browser):
     p = open_page(browser)
     names = lambda: [t.strip() for t in p.locator(".mc > :first-child").all_inner_texts()]

@@ -441,5 +441,6 @@
   "oneOrTwo": [
     "One",
     "Two"
-  ]
+  ],
+  "rename": "Rename"
 }

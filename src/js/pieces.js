@@ -20,7 +20,7 @@ const HALF_ICON = `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" st
 
 const taskRow = (t, k) => {
   const s = k ? t.s[k] : t.st === 2 ? 2 : 0;
-  return `<button class="cr" data-a="state" data-v="${t.id}" data-k="${k || ''}" aria-label="${t.ev ? tr('event') : tr('dayStates')[s]}" title="${t.ev ? tr('event') : tr('dayStates')[s]}">${statusIcon(s, t.ev)}</button><button class="tx" data-a="edit" data-v="${t.id}">${escapeHtml(t.t)}</button>`;
+  return `<button class="cr" data-a="state" data-v="${t.id}" data-k="${k || ''}" aria-label="${t.ev ? tr('event') : tr('dayStates')[s]}" title="${t.ev ? tr('event') : tr('dayStates')[s]}">${statusIcon(s, t.ev)}</button><button class="tx" data-a="edit" data-v="${t.id}" ${nameOf('task', t.id)}>${escapeHtml(t.t)}</button>`;
 };
 
 const nextDay = k => {
@@ -32,7 +32,7 @@ const taskLine = (t, k) =>
   `<div class="tk hh ${(k ? t.s[k] : t.st) === 2 ? 'dn' : ''}" style="${colorVar(projectById(t.r))}" draggable="true" data-tk="${t.id}">${taskRow(t, k)}</div>`;
 
 const taskFlat = t =>
-  `<div class="tk ${t.st === 2 ? 'dn' : ''}" style="${colorVar(projectById(t.r))}" draggable="true" data-tk="${t.id}" title="${escapeHtml(projectById(t.r)?.t || '')}"><i></i><button class="tx" data-a="edit" data-v="${t.id}">${escapeHtml(t.t)}</button></div>`;
+  `<div class="tk ${t.st === 2 ? 'dn' : ''}" style="${colorVar(projectById(t.r))}" draggable="true" data-tk="${t.id}" title="${escapeHtml(projectById(t.r)?.t || '')}"><i></i><button class="tx" data-a="edit" data-v="${t.id}" ${nameOf('task', t.id)}>${escapeHtml(t.t)}</button></div>`;
 
 // Status by shape: goal 0 empty, 1 half, 2 full; a project is finished when all of it is
 const goalStatus = g => {

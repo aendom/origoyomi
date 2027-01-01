@@ -89,7 +89,7 @@ document.addEventListener('pointerdown', e => {
   skipClick = false;
   const v = e.target.closest('[data-ev]'),
     g = e.target.closest('[data-eg]');
-  if (e.button) return;
+  if (e.button || e.target.id === 'rename') return;
   if (v) {
     const s = v.closest('[data-h24]'),
       k = s.dataset.h24,

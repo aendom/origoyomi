@@ -14,7 +14,7 @@ LANGS = ["es", "en", "fr", "de", "it", "ja"]
 JS = [
     "icons.js", "i18n.js", "dates.js", "sample.js", "state.js", "look.js", "ink.js", "paper.js", "pieces.js", "calendar.js",
     "projects.js", "habits.js", "about.js", "today.js", "logo.js", "day.js", "zoom.js", "cover.js", "tasks.js", "map.js", "render.js", "map-view.js", "actions.js", "events.js", "drag.js",
-    "pen.js", "map-pointer.js", "files.js", "main.js",
+    "pen.js", "map-pointer.js", "files.js", "names.js", "main.js",
 ]
 
 

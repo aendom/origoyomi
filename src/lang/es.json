@@ -373,5 +373,6 @@
   "oneOrTwo": [
     "Uno",
     "Dos"
-  ]
+  ],
+  "rename": "Cambiar nombre"
 }

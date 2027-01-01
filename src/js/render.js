@@ -1,6 +1,7 @@
 function render() {
   redrawPending = false;
   rendering = true;
+  hidePencil();
   save();
   document.querySelectorAll('[data-tab]').forEach(b => {
     b.setAttribute('aria-selected', b.dataset.tab === state.tab);

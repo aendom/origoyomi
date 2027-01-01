@@ -320,6 +320,56 @@ button.vb {
   border-bottom: 1px solid var(--ink);
   height: 20px;
 }
+/* A name being changed: the same line as any other name that is written */
+#rename {
+  flex: 1;
+  min-width: 0;
+  display: block;
+  margin-inline-start: 5px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  resize: none;
+  overflow: clip;
+  font: inherit;
+  line-height: 20px;
+  color: inherit;
+  background: none;
+  box-shadow: inset 0 -1px;
+  outline: none;
+  overflow-wrap: anywhere;
+}
+:is(.pk, .cd) #rename {
+  margin: 0;
+}
+/* In a card, the rest of its text stays below the name */
+.cd.naming {
+  flex-wrap: wrap;
+  row-gap: 0;
+}
+.cd.naming #rename {
+  flex: 1 1 calc(100% - 40px);
+}
+.cd.naming > .tx {
+  order: 1;
+  flex: 1 1 100%;
+}
+#pencil {
+  position: fixed;
+  z-index: 5;
+  width: 26px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+}
+#pencil[hidden] {
+  display: none;
+}
+#pencil svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+}
 .over {
   box-shadow: 0 0 0 2px var(--ink);
 }

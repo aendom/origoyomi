@@ -10,12 +10,26 @@ The reference is a Japanese paper planner: quiet, precise, one ink, plenty of pa
 - **In the list of projects, what is left to do is bold.** Done items are regular and muted.
 - **Habits use the ink,** not a colour, because colour means project. A missed day is simply empty.
 - **Contrast:** at least 4.5:1 for text, in both light and dark.
-- **Text:** as little as possible. Reading mode shows names; the pencil opens editing. No help text.
+- **Text:** as little as possible. Reading mode shows names; the pencil edits. No help text.
 - **Settings:** a label and its value share one line.
 - **One screen:** on a computer the page itself does not scroll; columns do. The cover on a phone and a year with many
   projects are the exceptions.
 - **Light joins two scales.** In the year, the open month and the open week are lit and open into the next row: in the colour
   of today if today is there, in ink if not.
+
+## Changing things
+
+One rule for the whole planner, so that what is learned in one place works in the others:
+
+- **A click on a thing opens it.** On a task, its details; on a month, a week or a day, its page.
+- **The pencil changes it where it is,** without a window. On a task it changes the name; on a project or a habit, what that
+  row holds. It is always the same drawing, and shows on passing over the row.
+- **The line under the text says that it can be written.**
+- **Enter or a click outside keeps it. Escape leaves it as it was.** An empty name is not kept. Undo brings the last one back.
+- **F2** is the pencil of the keyboard.
+- **Touch screens have no pencil on tasks:** a tap opens the details, which start with the name.
+
+The pencil of names is one piece, in `names.js`. Its first lines say how to give it to something new.
 
 ## Symbols
 

@@ -5,8 +5,9 @@ document.addEventListener('click', e => {
     skipClick = false;
     return;
   }
-  const q = e.target,
-    b = q.closest('[data-a]'),
+  const q = e.target;
+  if (q.id === 'rename') return;
+  const b = q.closest('[data-a]'),
     t = q.closest('[data-tab]');
   if (q === $('dlg')) return $('dlg').close();
   if (b) {
@@ -193,6 +194,9 @@ document.addEventListener('focusout', e => {
     commitAdder(x);
     adderKey = null;
     redrawPending = true;
+  } else if (x.id === 'rename') {
+    commitName(x);
+    redrawPending = true;
   } else if (x.id === 'gs' && !x.value.trim()) {
     taskAdderId = null;
     redrawPending = true;
@@ -242,8 +246,14 @@ document.addEventListener('keydown', e => {
       mapMode = null;
       renderMap();
     } else if (clearAsked) askClear(false);
-    else if (typing) x.blur();
-    else if (settingsOpen && !document.querySelector('dialog[open]')) {
+    else if (typing) {
+      // Names go back to what they were. Notes are long: they stay as they are.
+      if (x.matches('#rename, #e-t, input[data-t], [data-ht], [data-gt]') && x.value !== x.defaultValue) {
+        x.value = x.defaultValue;
+        x.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+      x.blur();
+    } else if (settingsOpen && !document.querySelector('dialog[open]')) {
       $('gear').click();
       $('gear').focus();
     } else if (state.tab === 'time' && state.depth === 4 && !document.querySelector('dialog[open]'))

@@ -55,6 +55,8 @@ What has been decided and why, so that it is not discussed again without somethi
 - **AM and PM only where each half of the day starts.** On every number they were noise. The sun and the moon are offered too,
   but someone new would have to guess them, so 24 hours stays as the first choice.
 - **AM and PM are capitals,** as the owner prefers.
+- **The pencil changes the name, and the name opens the task.** Writing straight on the name was drawn too, with the details
+  behind an icon, but it would have changed what a click does everywhere else.
 - **Two small months, not three.** The owner's rule: near the end of a month the next one matters, and near its start the one
   before. They go in order, so nothing moves when a month ends; the change falls on the 16th. Three months, as in Franklin
   planners, took room from the notes. One month stays as a setting.
