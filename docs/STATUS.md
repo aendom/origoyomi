@@ -1,6 +1,6 @@
 # Status
 
-**Version:** 0.26.0. GitHub and the online page have 0.25.0. **Stage:** working prototype, used and adjusted by the owner. Not final.
+**Version:** 0.26.0, also on GitHub and online. **Stage:** working prototype, used and adjusted by the owner. Not final.
 
 ## Works today
 
@@ -12,9 +12,9 @@
 
 ## Just finished
 
-On 2026-12-30: the [cover and the new year](proposals/0010-cover-and-year.md), hours in 12 or 24, the small month of the full
-day, dotted papers, today in colour at every scale, and the name of the app in three places. Details are in the
-[changelog](../CHANGELOG.md).
+On 2026-12-31: weeks divided and named in the year, two small months in the full day, and three icons beside a task to change
+its name, copy it or delete it, with [one rule for changing things](DESIGN.md#changing-things). The day before: the
+[cover and the new year](proposals/0010-cover-and-year.md). Details are in the [changelog](../CHANGELOG.md).
 
 ## Waiting for the owner
 

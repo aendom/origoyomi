@@ -37,6 +37,8 @@ go there.
 From there a month, a week and a day open side by side, and nothing you came from leaves the screen. Each project keeps its
 colour at every scale.
 
+Pass over a task, here or anywhere else, to change its name where it is written, copy it or delete it.
+
 ![A day open beside its week, its month and the year](docs/images/day.png)
 
 ## Full day
