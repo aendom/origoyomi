@@ -1,0 +1,185 @@
+/* Help: what each area holds, drawn with its own symbols */
+.hareas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 8px;
+  margin-bottom: 6px;
+}
+.hareas button {
+  height: 26px;
+  font-size: 14px;
+  color: var(--mut);
+}
+.hareas button:hover {
+  color: var(--ink);
+}
+.hareas [aria-pressed='true'] {
+  color: var(--ink);
+  font-weight: 700;
+  box-shadow: inset 0 -2px var(--ink);
+}
+.helps {
+  --c: var(--p0);
+}
+#set .helps h3 {
+  margin: 18px 0 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--line);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.helps p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 22px;
+}
+.hrow + p,
+.hpath + p {
+  margin-top: 6px;
+  color: var(--mut);
+}
+.hrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 29px;
+  padding-inline-start: calc(var(--deep) * 23px);
+}
+.hrow > b {
+  font-weight: 600;
+}
+.hrow > span:last-child {
+  flex: 1;
+  text-align: end;
+  font-size: 15px;
+  line-height: 18px;
+  color: var(--mut);
+}
+.hdraw {
+  flex: none;
+  display: grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  color: var(--c);
+}
+#set .helps section:first-child h3 {
+  margin-top: 12px;
+}
+.hdraw svg,
+.hpath > span > svg {
+  width: 18px;
+  height: 18px;
+}
+.htool {
+  color: var(--ink);
+}
+.hsq {
+  width: 16px;
+  height: 16px;
+  background: var(--c);
+}
+.hsq.no {
+  background: none;
+  box-shadow: inset 0 0 0 1.5px var(--ink);
+}
+.hgo {
+  width: 10px;
+  height: 10px;
+  transform: rotate(45deg);
+  background: var(--c);
+}
+.hnum {
+  font-size: 17px;
+  line-height: 20px;
+}
+/* Names stand in one line when a drawing of the group is wide */
+section:has(.hnum, .hbars, .hline, .hnode) > .hrow > .hdraw {
+  min-width: 44px;
+  justify-items: start;
+}
+.hdraw:has(.hnum) {
+  color: var(--ink);
+}
+.hnow {
+  color: var(--p1);
+}
+.hpath {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 0 2px;
+}
+.hpath > svg {
+  flex: none;
+  color: var(--mut);
+}
+.hpath > span {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 4px;
+  min-width: 48px;
+  color: var(--c);
+}
+.hpath > span:has(.hnum) {
+  color: var(--ink);
+}
+.hpath .hnow {
+  color: var(--p1);
+}
+.hpath small {
+  color: var(--ink);
+  text-align: center;
+  line-height: 16px;
+}
+.hpath > span > :first-child {
+  height: 20px;
+}
+.hpath > span > .hsq {
+  height: 16px;
+  margin-block: 2px;
+}
+.hbars {
+  display: flex;
+  align-items: flex-end;
+  gap: 1px;
+  width: 44px;
+  height: 16px;
+}
+.hbars i {
+  background: var(--c);
+}
+.hsoft {
+  opacity: 0.3;
+}
+.hline {
+  width: 44px;
+  border-top: 1px solid var(--mut);
+}
+.hline.helps {
+  border-top: 2px solid var(--ink);
+}
+.hline.slows {
+  border-top: 2px dashed var(--p1);
+}
+.hnode {
+  width: 30px;
+  height: 16px;
+  border: 1.5px solid var(--ink);
+}
+.hnode.project {
+  width: 18px;
+  height: 18px;
+  margin-inline: 6px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--c);
+}
+.hnode.idea {
+  border-radius: 8px;
+}
+.hnode.maybe {
+  background: var(--ink);
+}

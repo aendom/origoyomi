@@ -35,6 +35,7 @@ Drawings are the exception: strokes go to `ink` and IndexedDB, and have their ow
 | `zoom.js` | The year on wide screens: year, open month and open week |
 | `cover.js` | The cover: year, month, week and today |
 | `tasks.js` | Moving and scheduling tasks: `setStatus`, `schedule`, `moveTo` |
+| `help.js` | The help of each area: what is drawn. Its words are the lists `help...` in `src/lang` |
 | `map.js` | Map nodes, links, effects of possibilities |
 | `render.js` | `render()` |
 | `map-view.js` | Fit, new nodes, linking two loose ideas |

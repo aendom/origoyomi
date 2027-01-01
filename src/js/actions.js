@@ -96,10 +96,16 @@ const actions = {
   setPage: v => {
     const from = settingsPage;
     settingsPage = v;
+    helpArea = state.tab;
     wipeAsked = restoring = null;
     note = '';
     applyLook();
     $(v ? 'set-back' : 'set-' + from).focus();
+  },
+  helpFor: v => {
+    helpArea = v;
+    applyLook();
+    $('set').scrollTop = 0;
   },
   look: (v, d) => {
     settings[d.k] = d.k === 'week' ? !!v : v;

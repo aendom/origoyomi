@@ -1,6 +1,6 @@
 # 0006 Tutorial
 
-**State:** proposed
+**State:** done
 
 ## Problem
 
@@ -36,4 +36,5 @@ palette and do not go out of date when an icon changes.
 
 ## Decision
 
-Pending. The owner asked for it, to be designed later, when the areas have settled.
+Done in 0.28.0, in another form. The owner saw a full page and a panel at the side, and understood the panel better: a symbol
+is read next to the real screen. It is called Help, is one line near the end of the settings, and opens on the area at hand.

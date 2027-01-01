@@ -79,6 +79,9 @@ What has been decided and why, so that it is not discussed again without somethi
 - **The way back is in both places,** the card and the list, because it is the same act seen from two sides.
 - **A goal has a day, chosen in a month with arrows.** Twelve months at once were drawn too, for goals far away; the owner
   preferred the simpler one.
+- **Help is one line of the settings,** near the end and without an icon, as the owner prefers it discreet. An icon in the bar, the
+  foot and beside the name of each area were drawn and left out. It opens at the side, because a symbol is easier to learn
+  next to one's own projects than on a page of its own.
 - **What is touched is what is chosen.** The date of a task was a list of months, one of weeks and one of days, and nobody knows
   a week by its number. One small month holds the three scales.
 - **A goal goes first on its day,** because missing it costs more than missing a task.

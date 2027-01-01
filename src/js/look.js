@@ -157,8 +157,8 @@ function applyLook() {
   // The panel is drawn again: keep the keyboard where it was
   const focused = document.activeElement?.id;
   $('set').innerHTML =
-    ({ look: appearanceHtml, date: dateSettingsHtml, data: dataHtml }[settingsPage]?.(c) ?? settingsHtml()) +
-    `<div class="foot">${COMPACT_LOGO}</div>`;
+    ({ look: appearanceHtml, date: dateSettingsHtml, data: dataHtml, help: helpHtml }[settingsPage]?.(c) ??
+      settingsHtml()) + `<div class="foot">${COMPACT_LOGO}</div>`;
   if (focused && $('set').contains($(focused))) $(focused).focus({ preventScroll: true });
   showToday();
 }
@@ -204,5 +204,5 @@ const settingsHtml = () => {
   return `<label class="one"><b>${tr('title')}</b><input id="nm" maxlength="40" value="${escapeHtml(settings.name)}" placeholder="${tr('titleHint')}" autocomplete="off"></label>
 <label class="one"><b>${tr('language')}</b><select id="lng">${languages}</select></label>
 <label class="one"><b>${tr('opens')}</b><select id="opn">${OPENINGS.map(o => `<option value="${o}" ${settings.opens === o ? 'selected' : ''}>${tr(o === 'day' ? 'today' : o)}</option>`).join('')}</select></label>
-<div class="pages">${settingsLine('look', 'appearance', `${PALETTES[settings.pal][0]}, ${tr(isDark() ? 'lightOff' : 'lightOn').toLowerCase()}`)}${settingsLine('date', 'dates', tr('orders')[DATE_ORDERS.indexOf(settings.order)])}${settingsLine('data', 'data', settings.saved ? tr('lastBackup', { d: dayMonth(new Date(settings.saved + 'T12:00')) }) : tr('noBackup'))}<button class="set2" id="abl" data-a="about"><span>${tr('about')}</span><svg width="10" height="16" viewBox="0 0 10 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 2l6 6-6 6"/></svg></button></div>`;
+<div class="pages">${settingsLine('look', 'appearance', `${PALETTES[settings.pal][0]}, ${tr(isDark() ? 'lightOff' : 'lightOn').toLowerCase()}`)}${settingsLine('date', 'dates', tr('orders')[DATE_ORDERS.indexOf(settings.order)])}${settingsLine('data', 'data', settings.saved ? tr('lastBackup', { d: dayMonth(new Date(settings.saved + 'T12:00')) }) : tr('noBackup'))}${settingsLine('help', 'help', '')}<button class="set2" id="abl" data-a="about"><span>${tr('about')}</span><svg width="10" height="16" viewBox="0 0 10 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 2l6 6-6 6"/></svg></button></div>`;
 };

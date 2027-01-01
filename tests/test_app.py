@@ -1080,6 +1080,34 @@ def test_back_to_the_project(browser):
     assert not p.locator("#k1 [data-a=back], #k2 [data-a=back]").count()
 
 
+def test_help(browser):
+    p = open_page(browser)
+    p.click("#tab-proj")
+    p.click("#gear")
+    # Discreet: near the end, before About
+    assert p.locator("#set .pages > button").evaluate_all("x => x.map(e => e.id)")[-2:] == ["set-help", "abl"]
+    p.click("#set-help")
+    on = lambda: p.locator(".hareas [aria-pressed=true]").all_inner_texts()
+    assert on() == ["Projects"] and "How it is built" in p.inner_text("#set")
+    # It follows the area, and any other is one click away
+    p.click("#tab-hab")
+    assert on() == ["Habits"] and "Three ways to count" in p.inner_text("#set")
+    p.click("#help-map")
+    assert on() == ["Map"] and state(p)["tab"] == "hab"
+    p.click("#set-back")
+    assert p.evaluate("document.activeElement.id") == "set-help"
+    # Every area is whole in every language, and fits the panel
+    for lang in ("en", "es", "fr", "de", "it", "ja"):
+        p.select_option("#lng", lang)
+        p.click("#set-help")
+        for area in ("cover", "time", "proj", "map", "hab"):
+            p.click(f"#help-{area}")
+            html = p.inner_html(".helps")
+            assert "undefined" not in html and p.locator(".helps h3").count() >= 3, (lang, area)
+            assert p.evaluate("(s => s.scrollWidth - s.clientWidth)(document.querySelector('#set'))") <= 0, (lang, area)
+        p.click("#set-back")
+
+
 def test_goals_stand_on_their_day(browser):
     p = in_march(browser)
     p.evaluate("()=>{const s=JSON.parse(localStorage.agenda27);s.N[0].g[1].d=1;localStorage.agenda27=JSON.stringify(s)}")

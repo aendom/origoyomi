@@ -15,7 +15,7 @@ One file for each idea that changes what the planner does. It is a place to thin
 | [0003 Today's date and the name](0003-today-and-name.md) | Done |
 | [0004 Settings for the date and the name](0004-personal-settings.md) | Done |
 | [0005 Logo](0005-logo.md) | Done |
-| [0006 Tutorial](0006-tutorial.md) | Proposed |
+| [0006 Tutorial](0006-tutorial.md) | Done |
 | [0007 A palette from the logo](0007-logo-palette.md) | Proposed |
 | [0008 Choice of app icon](0008-app-icon-choice.md) | Refused |
 | [0009 What the planner shows when it opens](0009-opening.md) | Done |

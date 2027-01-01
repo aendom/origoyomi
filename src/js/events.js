@@ -20,6 +20,8 @@ document.addEventListener('click', e => {
     adderKey = null;
     render();
     if (state.tab === 'map' && mapView.auto) fitMap();
+    // The help follows the area
+    if (settingsOpen && settingsPage === 'help') actions.helpFor(state.tab);
     return;
   }
   if (q.closest('.ad,input,textarea,.tk,dialog')) return;

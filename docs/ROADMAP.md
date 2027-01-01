@@ -15,10 +15,6 @@ What comes next, in the order the owner has agreed to. There are no dates. What 
 
 The last two are plans to write and discuss, not features to build yet.
 
-## After that
-
-- **Tutorial.** A page that explains the planner with drawings and very few words. [Proposal](proposals/0006-tutorial.md).
-
 ## Later
 
 Ideas the owner wants to keep, without a decision on when or how.

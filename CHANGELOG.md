@@ -15,6 +15,8 @@ Versions follow [Semantic Versioning](https://semver.org). Before 1.0, features 
   the name of the month for the whole month. On another day, a task keeps its hour.
 - A goal is reached when its owner says so, with a click on its diamond. Before, it closed by itself with its last task. A
   click on its name shows or hides its tasks.
+- Help, in the settings, explains the area at hand with its own symbols and says why it works that way. The other areas are one
+  click away.
 - Goals do not go to the kanban any more, only their tasks. The tasks that were made from a goal stay, and are now seen in
   the project too.
 - An arrow takes a task that has not been started back to its project, from its card and from the list.

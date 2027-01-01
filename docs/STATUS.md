@@ -8,6 +8,7 @@
 - **Calendar** from 2027 on: year, month, week and day, and a full day with hours, tasks, notes, drawing and small months.
 - **Projects** with goals and a kanban, a **map** of ideas, and **habits**.
 - Ten palettes, six papers and six languages.
+- **Help** for each area, in the settings.
 - A backup file, and export to other calendars.
 
 ## Just finished
@@ -22,7 +23,7 @@ its name, copy it or delete it, with [one rule for changing things](DESIGN.md#ch
 ## Waiting for the owner
 
 - Try goals with a day, and General, with real projects.
-- Choose how to open the help of each area. What it says is approved: the symbols and the method, in a panel at the side.
+- Read the help of each area, in the settings, and say what is missing or too much.
 - Use the cover and the new year for some days with real plans.
 - Try Habits with real ones.
 - Try the pen on a drawing tablet.
