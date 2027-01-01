@@ -21,7 +21,8 @@ The reference is a Japanese paper planner: quiet, precise, one ink, plenty of pa
 
 One rule for the whole planner, so that what is learned in one place works in the others:
 
-- **A click on a thing opens it.** On a task, its details; on a month, a week or a day, its page.
+- **A click on a thing opens it.** On a task, its details; on a project, its goals and its own kanban; on a
+  month, a week or a day, its page.
 - **The pencil changes it where it is,** without a window. On a task it changes the name; on a project or a habit, what that
   row holds. It is always the same drawing, and shows on passing over the row.
 - **The bin deletes, without asking.** Undo brings it back. An X never deletes a task: in the day it means achieved.

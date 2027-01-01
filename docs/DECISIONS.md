@@ -67,8 +67,10 @@ What has been decided and why, so that it is not discussed again without somethi
 - **The logo appears on the cover,** in the middle and only there, in the place of the name at the foot.
 - **Weeks are divided in the year,** with the short name where each one starts. The full name, the name in the middle and only
   the line were drawn too; the short one at the left weighs the least and still says which week a day is in.
-- **In the year, the first click looks and the second one goes.** Projects have no click of their own there: the click
-  reaches the month under them.
+- **In the year, the first click on a month looks and the second one goes.**
+- **A project opens its project** (2027-01-01). For one version, a click on a band reached the month under it, because someone
+  new expected the calendar. The owner found it simpler that a project is always a project and a month always a month, and now
+  it arrives with the kanban of that project only.
 - **One app icon, red.** Letting people choose it was considered and refused: one icon is easier to recognise.
 - **Settings are short pages.** The first page keeps what is used once or must be easy to find: title, language,
   what it opens on, and About. The rest goes in pages of its own, one level deep.

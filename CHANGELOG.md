@@ -2,6 +2,11 @@
 
 Versions follow [Semantic Versioning](https://semver.org). Before 1.0, features may change.
 
+## 0.27.0 - 2027-01-01
+
+- A click on a project, on the cover or anywhere in the calendar, opens it in Projects with its goals and a kanban of its own
+  tasks. In the year, the months still open their month and the goals their week.
+
 ## 0.26.0 - 2026-12-31
 
 - Two small months in the full day: the one before until the 15th, the one after from the 16th. They stay in place while days

@@ -34,7 +34,7 @@ function bandGoals(p, a, b, width) {
   for (const { x } of G) if (x - 8 < start + long && x + 8 > start) start = x + 14;
   let taken = start + long + 10;
   return (
-    `<b style="margin-inline-start:${start}px">${escapeHtml(p.t)}</b>` +
+    `<button class="bt" style="margin-inline-start:${start}px" data-a="see" data-v="${p.id}">${escapeHtml(p.t)}</button>` +
     G.map(({ g, x }, i) => {
       const w = 18 + g.t.length * 8,
         next = i + 1 < G.length ? G[i + 1].x - 10 : room - 6,
@@ -69,7 +69,7 @@ function zoomYear(width, squares) {
     )}${projectNodes().length ? '' : `<button class="first" data-a="newp">${ICONS.plus}${tr('newProject')}</button>`}${P.map(
     (p, i) => {
       const [a, b] = clipToYear(p);
-      return `<div class="bn ${squares < 2 ? 'low' : ''} ${projectDone(p) ? 'fin' : ''}" style="${colorVar(p)};grid-column:${a + 1}/${b + 2};grid-row:${i + 2}" data-bn="${p.id}" title="${escapeHtml(p.t)}">${bandGoals(p, a, b, width)}<i class="eg" data-eg="a" style="left:0" title="${tr('changeStart')}"></i><i class="eg" data-eg="b" style="right:0" title="${tr('changeEnd')}"></i></div>`;
+      return `<div class="bn ${squares < 2 ? 'low' : ''} ${projectDone(p) ? 'fin' : ''}" style="${colorVar(p)};grid-column:${a + 1}/${b + 2};grid-row:${i + 2}" data-bn="${p.id}" data-a="see" data-v="${p.id}" title="${escapeHtml(p.t)}">${bandGoals(p, a, b, width)}<i class="eg" data-eg="a" style="left:0" title="${tr('changeStart')}"></i><i class="eg" data-eg="b" style="right:0" title="${tr('changeEnd')}"></i></div>`;
     },
   ).join('')}</div>`;
 }

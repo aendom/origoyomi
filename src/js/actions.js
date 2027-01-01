@@ -142,15 +142,6 @@ const actions = {
     state.week = +v;
     render();
   },
-  // A project in its year, open on the month at hand or on its first one
-  inYear: v => {
-    const p = nodeById(v),
-      from = state.tab === 'cover' ? todayPlace().month : state.month,
-      month = Math.max(0, from >= p.a && from <= p.b ? from : p.a);
-    Object.assign(state, { tab: 'time', depth: 0, month, y: yearOfMonth(month) });
-    state.week = openWeek();
-    render();
-  },
   openDay: v => {
     state.tab = 'time';
     state.month = Math.max(0, monthOf(dateOf(...v.split('-').map(Number))));
@@ -368,9 +359,16 @@ const actions = {
   again: spark,
   bridge,
   del: removeSelected,
+  // A click on a project, anywhere, opens it: its goals and the kanban with its tasks only
   see: v => {
+    const p = nodeById(v);
     state.open[v] = 1;
+    state.flt = state.lp = v;
     state.tab = 'proj';
+    // The list shows one year: the one at hand if the project is in it
+    const y = Math.max(yearOfMonth(p.a), Math.min(yearOfMonth(p.b), state.y));
+    state.month += (y - state.y) * 12;
+    state.y = y;
     editingProject = null;
     render();
     $('o-' + v)?.scrollIntoView({

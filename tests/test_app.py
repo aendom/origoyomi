@@ -35,11 +35,15 @@ def add_on(page, row, text):
     page.keyboard.press("Escape")
 
 
+# The name of a month in the year: the bands of the projects lie below it
+MONTH = {"x": 30, "y": 10}
+
+
 def open_month(page, i):
     """From the year: a click brings the month into the page, and a click on the one that is there goes to it."""
     for _ in range(2):
         if page.locator(".ym").count():
-            page.click(f".ym >> nth={i}")
+            page.click(f".ym >> nth={i}", position=MONTH)
 
 
 def test_day_symbols(browser):
@@ -578,7 +582,9 @@ def test_cover(browser):
         assert [state(p)[k] for k in ("tab", "depth", "month", "week", "day")] == ["time", depth, 2, 12, 1], part
     p.click("#tab-cover")
     p.click(".cp:has-text('Talk')")
-    assert [state(p)[k] for k in ("tab", "depth", "month")] == ["time", 0, 7], "a project opens its year on its first month"
+    talk = next(n["id"] for n in state(p)["N"] if "talk" in n["t"].lower())
+    assert [state(p)[k] for k in ("tab", "flt")] == ["proj", talk], "a project opens with its own kanban"
+    assert set(p.locator(".cd small").all_inner_texts()) and p.locator(".pj.off").count() == 2
     p.click("#tab-cover")
     p.click(".cc button >> nth=8")
     assert [state(p)[k] for k in ("depth", "week", "day")] == [3, 10, 1]
@@ -853,12 +859,12 @@ def test_year_opens_into_month_and_week(browser):
     dates = lambda: [int(t) for t in p.locator(".zc > button b").all_inner_texts()]
     place = lambda: [state(p)[k] for k in ("tab", "depth", "month", "week")]
     assert names() == ["March", "Week 12"] and dates() == [22, 23, 24, 25, 26, 27, 28]
-    p.click(".ym >> nth=7")
+    p.click(".ym >> nth=7", position=MONTH)
     assert names() == ["August", "Week 30"] and dates()[-1] == 1 and p.locator(".zd").count() == 31
     p.click(".zd >> nth=11")
     assert names() == ["August", "Week 32"] and 12 in dates() and place()[1] == 0
     # The weeks of a month that starts and ends in the middle of one
-    p.click(".ym >> nth=4")
+    p.click(".ym >> nth=4", position=MONTH)
     assert p.locator(".zs").all_inner_texts() == ["W17", "W18", "W19", "W20", "W21", "W22"]
     edges = p.evaluate("""() => [[...document.querySelectorAll('.zs')], [...document.querySelectorAll('.zd:first-child, .zd.d0')]]
         .map(l => l.map(e => Math.round(e.getBoundingClientRect().left)))""")
@@ -868,10 +874,23 @@ def test_year_opens_into_month_and_week(browser):
     p.click(".zs >> nth=3")
     assert place() == ["time", 2, 4, 20], place()
     p.click('#now [data-v="0"]')
-    # A click on a band reaches the month under it; a click on a goal opens its week
+    # A click on a band opens its project, by its name or anywhere along it, and the calendar waits where it was
     band = p.locator(".bn").first.bounding_box()
-    p.mouse.click(band["x"] + band["width"] * 0.61, band["y"] + 20)
-    assert place() == ["time", 0, 5, 22], place()
+    was = place()
+    for x in (0.61, 0.02):
+        p.mouse.click(band["x"] + band["width"] * x + 4, band["y"] + 20)
+        assert [state(p)["tab"], state(p)["flt"]] == ["proj", state(p)["N"][0]["id"]]
+        p.click("#tab-time")
+        assert place() == was
+    # A click on a month beside the bands opens the month, and a task can be dropped on a month through a band
+    p.click(".ym >> nth=5", position=MONTH)
+    assert place()[1:3] == [0, 5]
+    p.click(".ym >> nth=2", position=MONTH)
+    name = p.locator(".zc .tk .tx").first.inner_text()
+    p.locator(".zc .tk").first.drag_to(p.locator(".bn").first, source_position={"x": 40, "y": 10}, target_position={"x": band["width"] * 0.61, "y": 20})
+    assert task(p, name)["m"] == 5 and 0 not in task(p, name)["s"].values(), task(p, name)
+    p.click("#undo")
+    # A click on a goal opens its week
     p.locator(".dm").nth(1).click()
     assert place() == ["time", 0, 2, 12]
     p.locator(".zc").nth(5).click(position={"x": 60, "y": 90})
@@ -987,7 +1006,7 @@ def test_project_names_beside_the_month(browser):
         ends = p.eval_on_selector_all("#year .vb", "b => b.map(x => x.getBoundingClientRect().right)")
         assert max(ends) < edge and edge < 300, (count, max(ends), edge)
     bars.first.click()
-    assert [state(p)[k] for k in ("tab", "depth")] == ["time", 0], "a project does not leave the calendar"
+    assert state(p)["tab"] == "proj" and state(p)["flt"] in [n["id"] for n in state(p)["N"]]
 
 
 def test_everything_sits_on_the_paper(browser):

@@ -328,18 +328,6 @@ header {
   color: var(--on);
   display: flex;
 }
-.bn > button:first-child {
-  flex: 1;
-  padding: 0 14px;
-  font-weight: 700;
-  font-size: 20px;
-  line-height: 40px;
-  white-space: nowrap;
-  overflow: hidden;
-  display: flex;
-  align-items: flex-start;
-  align-self: stretch;
-}
 .dm {
   position: absolute;
   bottom: 4px;
@@ -3360,16 +3348,18 @@ main {
 .zoom .ym:hover b {
   box-shadow: none;
 }
-/* A band is painted thinner than its two squares. Clicks on it reach the month under the pointer. */
+/* A band is painted thinner than its two squares. A click opens its project; while a task is
+   dragged, it lets the month below take it. */
 .zoom .bn {
   height: 40px;
   border-block: 5px solid transparent;
   background-clip: padding-box;
-  pointer-events: none;
+  cursor: pointer;
   align-items: center;
 }
-.zoom .bn > b {
+.zoom .bt {
   font-size: 16px;
+  font-weight: 700;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -3378,7 +3368,7 @@ main {
   height: 20px;
   border-block-width: 0 1px;
 }
-.zoom .bn.low > b {
+.zoom .bn.low .bt {
   font-size: 14px;
 }
 .zoom .bn.fin {
@@ -3389,8 +3379,12 @@ main {
 .zoom .bn.low.fin {
   outline-offset: -1.5px;
 }
-.zoom :is(.dm, .eg) {
-  pointer-events: auto;
+.zoom .bn:hover:not(:has(.dm:hover)) .bt {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.dragging .bn {
+  pointer-events: none;
 }
 .zoom .dm {
   top: 0;
@@ -5346,7 +5340,7 @@ function narrowBars(P) {
   yearWidth = Math.max(6 * SQUARE, LANES_LEFT + Math.ceil((n * W) / SQUARE + 1) * SQUARE);
   return P.map(
     (p, i) =>
-      `<button class="vb ${projectDone(p) ? 'fin' : ''}" data-a="inYear" data-v="${p.id}" data-bar="${p.id}" style="${colorVar(p)};left:${LANES_LEFT + lane[i] * W}px;width:${W - 1}px;${barPlace(clipToYear(p))}" title="${escapeHtml(p.t)}" aria-label="${escapeHtml(p.t)}">${W < 18 ? '' : escapeHtml(p.t)}</button>`,
+      `<button class="vb ${projectDone(p) ? 'fin' : ''}" data-a="see" data-v="${p.id}" data-bar="${p.id}" style="${colorVar(p)};left:${LANES_LEFT + lane[i] * W}px;width:${W - 1}px;${barPlace(clipToYear(p))}" title="${escapeHtml(p.t)}" aria-label="${escapeHtml(p.t)}">${W < 18 ? '' : escapeHtml(p.t)}</button>`,
   ).join('');
 }
 
@@ -5828,7 +5822,7 @@ function renderHabits() {
 }
 
 // About: a full page over the planner, opened from the last line of the settings.
-const VERSION = '0.26.0';
+const VERSION = '0.27.0';
 
 // The folded strip shows today's date; the bands on it are only a drawing.
 // Each band is [left, width, top, project colour], in percent.
@@ -6243,7 +6237,7 @@ function bandGoals(p, a, b, width) {
   for (const { x } of G) if (x - 8 < start + long && x + 8 > start) start = x + 14;
   let taken = start + long + 10;
   return (
-    `<b style="margin-inline-start:${start}px">${escapeHtml(p.t)}</b>` +
+    `<button class="bt" style="margin-inline-start:${start}px" data-a="see" data-v="${p.id}">${escapeHtml(p.t)}</button>` +
     G.map(({ g, x }, i) => {
       const w = 18 + g.t.length * 8,
         next = i + 1 < G.length ? G[i + 1].x - 10 : room - 6,
@@ -6278,7 +6272,7 @@ function zoomYear(width, squares) {
     )}${projectNodes().length ? '' : `<button class="first" data-a="newp">${ICONS.plus}${tr('newProject')}</button>`}${P.map(
     (p, i) => {
       const [a, b] = clipToYear(p);
-      return `<div class="bn ${squares < 2 ? 'low' : ''} ${projectDone(p) ? 'fin' : ''}" style="${colorVar(p)};grid-column:${a + 1}/${b + 2};grid-row:${i + 2}" data-bn="${p.id}" title="${escapeHtml(p.t)}">${bandGoals(p, a, b, width)}<i class="eg" data-eg="a" style="left:0" title="${tr('changeStart')}"></i><i class="eg" data-eg="b" style="right:0" title="${tr('changeEnd')}"></i></div>`;
+      return `<div class="bn ${squares < 2 ? 'low' : ''} ${projectDone(p) ? 'fin' : ''}" style="${colorVar(p)};grid-column:${a + 1}/${b + 2};grid-row:${i + 2}" data-bn="${p.id}" data-a="see" data-v="${p.id}" title="${escapeHtml(p.t)}">${bandGoals(p, a, b, width)}<i class="eg" data-eg="a" style="left:0" title="${tr('changeStart')}"></i><i class="eg" data-eg="b" style="right:0" title="${tr('changeEnd')}"></i></div>`;
     },
   ).join('')}</div>`;
 }
@@ -6398,7 +6392,7 @@ function coverYear(now) {
       month = i => tr('monthsShort')[i % 12],
       g = p.g.find(x => goalStatus(x) < 2),
       done = Math.max(a, Math.min(b, gone));
-    return `<button class="cp" style="${colorVar(p)}" data-a="inYear" data-v="${p.id}"><span><b>${escapeHtml(p.t)}</b><small>${p.a === p.b ? month(p.a) : tr('range', { a: month(p.a), b: month(p.b) })}</small></span><i><i style="left:${a * 100}%;width:${(b - a) * 100}%"></i><i style="left:${a * 100}%;width:${(done - a) * 100}%"></i></i><span>${g ? `<i class="q${goalStatus(g)}"></i><em>${escapeHtml(g.t)}</em><small>${dayMonth(goalDate(g))}</small>` : ''}</span></button>`;
+    return `<button class="cp" style="${colorVar(p)}" data-a="see" data-v="${p.id}"><span><b>${escapeHtml(p.t)}</b><small>${p.a === p.b ? month(p.a) : tr('range', { a: month(p.a), b: month(p.b) })}</small></span><i><i style="left:${a * 100}%;width:${(b - a) * 100}%"></i><i style="left:${a * 100}%;width:${(done - a) * 100}%"></i></i><span>${g ? `<i class="q${goalStatus(g)}"></i><em>${escapeHtml(g.t)}</em><small>${dayMonth(goalDate(g))}</small>` : ''}</span></button>`;
   }).join(
     '',
   )}${projectNodes().length ? '' : `<button class="first" data-a="newp">${ICONS.plus}${tr('newProject')}</button>`}</div>`;
@@ -7015,15 +7009,6 @@ const actions = {
     state.week = +v;
     render();
   },
-  // A project in its year, open on the month at hand or on its first one
-  inYear: v => {
-    const p = nodeById(v),
-      from = state.tab === 'cover' ? todayPlace().month : state.month,
-      month = Math.max(0, from >= p.a && from <= p.b ? from : p.a);
-    Object.assign(state, { tab: 'time', depth: 0, month, y: yearOfMonth(month) });
-    state.week = openWeek();
-    render();
-  },
   openDay: v => {
     state.tab = 'time';
     state.month = Math.max(0, monthOf(dateOf(...v.split('-').map(Number))));
@@ -7241,9 +7226,16 @@ const actions = {
   again: spark,
   bridge,
   del: removeSelected,
+  // A click on a project, anywhere, opens it: its goals and the kanban with its tasks only
   see: v => {
+    const p = nodeById(v);
     state.open[v] = 1;
+    state.flt = state.lp = v;
     state.tab = 'proj';
+    // The list shows one year: the one at hand if the project is in it
+    const y = Math.max(yearOfMonth(p.a), Math.min(yearOfMonth(p.b), state.y));
+    state.month += (y - state.y) * 12;
+    state.y = y;
     editingProject = null;
     render();
     $('o-' + v)?.scrollIntoView({

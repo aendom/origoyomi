@@ -94,18 +94,6 @@
   color: var(--on);
   display: flex;
 }
-.bn > button:first-child {
-  flex: 1;
-  padding: 0 14px;
-  font-weight: 700;
-  font-size: 20px;
-  line-height: 40px;
-  white-space: nowrap;
-  overflow: hidden;
-  display: flex;
-  align-items: flex-start;
-  align-self: stretch;
-}
 .dm {
   position: absolute;
   bottom: 4px;

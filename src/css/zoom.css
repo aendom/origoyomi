@@ -76,16 +76,18 @@
 .zoom .ym:hover b {
   box-shadow: none;
 }
-/* A band is painted thinner than its two squares. Clicks on it reach the month under the pointer. */
+/* A band is painted thinner than its two squares. A click opens its project; while a task is
+   dragged, it lets the month below take it. */
 .zoom .bn {
   height: 40px;
   border-block: 5px solid transparent;
   background-clip: padding-box;
-  pointer-events: none;
+  cursor: pointer;
   align-items: center;
 }
-.zoom .bn > b {
+.zoom .bt {
   font-size: 16px;
+  font-weight: 700;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -94,7 +96,7 @@
   height: 20px;
   border-block-width: 0 1px;
 }
-.zoom .bn.low > b {
+.zoom .bn.low .bt {
   font-size: 14px;
 }
 .zoom .bn.fin {
@@ -105,8 +107,12 @@
 .zoom .bn.low.fin {
   outline-offset: -1.5px;
 }
-.zoom :is(.dm, .eg) {
-  pointer-events: auto;
+.zoom .bn:hover:not(:has(.dm:hover)) .bt {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.dragging .bn {
+  pointer-events: none;
 }
 .zoom .dm {
   top: 0;

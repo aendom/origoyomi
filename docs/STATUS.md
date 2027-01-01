@@ -1,6 +1,6 @@
 # Status
 
-**Version:** 0.26.0, also on GitHub and online. **Stage:** working prototype, used and adjusted by the owner. Not final.
+**Version:** 0.27.0. GitHub and the online page have 0.26.0. **Stage:** working prototype, used and adjusted by the owner. Not final.
 
 ## Works today
 

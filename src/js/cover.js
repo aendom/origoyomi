@@ -31,7 +31,7 @@ function coverYear(now) {
       month = i => tr('monthsShort')[i % 12],
       g = p.g.find(x => goalStatus(x) < 2),
       done = Math.max(a, Math.min(b, gone));
-    return `<button class="cp" style="${colorVar(p)}" data-a="inYear" data-v="${p.id}"><span><b>${escapeHtml(p.t)}</b><small>${p.a === p.b ? month(p.a) : tr('range', { a: month(p.a), b: month(p.b) })}</small></span><i><i style="left:${a * 100}%;width:${(b - a) * 100}%"></i><i style="left:${a * 100}%;width:${(done - a) * 100}%"></i></i><span>${g ? `<i class="q${goalStatus(g)}"></i><em>${escapeHtml(g.t)}</em><small>${dayMonth(goalDate(g))}</small>` : ''}</span></button>`;
+    return `<button class="cp" style="${colorVar(p)}" data-a="see" data-v="${p.id}"><span><b>${escapeHtml(p.t)}</b><small>${p.a === p.b ? month(p.a) : tr('range', { a: month(p.a), b: month(p.b) })}</small></span><i><i style="left:${a * 100}%;width:${(b - a) * 100}%"></i><i style="left:${a * 100}%;width:${(done - a) * 100}%"></i></i><span>${g ? `<i class="q${goalStatus(g)}"></i><em>${escapeHtml(g.t)}</em><small>${dayMonth(goalDate(g))}</small>` : ''}</span></button>`;
   }).join(
     '',
   )}${projectNodes().length ? '' : `<button class="first" data-a="newp">${ICONS.plus}${tr('newProject')}</button>`}</div>`;
