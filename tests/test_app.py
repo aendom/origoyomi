@@ -933,6 +933,106 @@ def test_year_opens_into_month_and_week(browser):
         assert abs(gap - 40) < 1, (count, gap)
 
 
+def test_move_projects(browser):
+    p = open_page(browser)
+    names = lambda: [n["t"] for n in state(p)["N"] if n["k"] == "project"]
+    shown = lambda s: [n.strip() for n in p.locator(s).all_inner_texts()]
+    others = lambda: [n["id"] for n in state(p)["N"] if n["k"] != "project"]
+    p.click("#tab-proj")
+    p.wait_for_timeout(200)
+    a, b, c = names()
+    rest = others()
+
+    def grab(i, to, drop=True):
+        """Takes a project by its three lines to a height of the page."""
+        p.locator(".ph").nth(i).hover()
+        box = p.locator(".mv").nth(i).bounding_box()
+        p.mouse.move(box["x"] + 9, box["y"] + 9)
+        p.mouse.down()
+        p.mouse.move(box["x"] + 9, box["y"] + 20)
+        p.mouse.move(box["x"] + 9, to, steps=4)
+        p.wait_for_timeout(80)
+        if drop:
+            p.mouse.up()
+            p.wait_for_timeout(150)
+
+    top = lambda i: p.locator(".pj").nth(i).bounding_box()["y"]
+    end = lambda: top(2) + p.locator(".pj").nth(2).bounding_box()["height"]
+    # The last one to the top, with a line where it will land. Nothing opens, and the ideas of the map keep their order
+    opened = state(p)["open"]
+    grab(2, top(0) + 2, drop=False)
+    assert p.locator(".lifted").count() == 1 and abs(p.locator(".lands").bounding_box()["y"] - top(0)) < 3
+    p.mouse.up()
+    p.wait_for_timeout(150)
+    assert names() == [c, a, b] == shown(".pj .nm") and others() == rest and state(p)["open"] == opened
+    assert not p.locator(".lifted, .lands, .moving, .leaving").count()
+    # One undo brings it back. To the end, whatever is open on the way
+    p.keyboard.press("Control+z")
+    assert names() == [a, b, c]
+    grab(0, end() - 2)
+    assert names() == [b, c, a]
+    p.keyboard.press("Control+z")
+    # Escape, and letting it go where it was, change nothing and leave nothing to undo
+    grab(2, top(0) + 2, drop=False)
+    p.keyboard.press("Escape")
+    p.mouse.up()
+    assert names() == [a, b, c] and not p.locator(".lifted").count()
+    grab(0, top(0) + 8)
+    assert names() == [a, b, c]
+    # The arrows, which stop at both ends and keep the focus
+    p.locator(".mv").nth(0).focus()
+    p.keyboard.press("ArrowUp")
+    assert names() == [a, b, c]
+    p.keyboard.press("ArrowDown")
+    p.keyboard.press("ArrowDown")
+    p.keyboard.press("ArrowDown")
+    assert names() == [b, c, a]
+    assert p.evaluate("document.activeElement.dataset.mv") == p.locator(".mv").nth(2).get_attribute("data-mv")
+    # The same place for the three lines, open or closed
+    assert len(set(p.eval_on_selector_all(".mv", "x => x.map(e => Math.round(e.getBoundingClientRect().right))"))) == 1
+    # The order reaches the cover and the year, and is kept
+    p.reload()
+    p.wait_for_timeout(300)
+    p.click("#tab-cover")
+    p.wait_for_timeout(150)
+    cover = shown(".cp")
+    assert [next(i for i, x in enumerate(cover) if n in x) for n in (b, c, a)] == [0, 1, 2], cover
+    # One project alone has nowhere to go
+    p.evaluate("()=>{const s=JSON.parse(localStorage.agenda27);let k=0;s.N=s.N.filter(n=>n.k!=='project'||!k++);localStorage.agenda27=JSON.stringify(s)}")
+    p.reload()
+    p.wait_for_timeout(300)
+    p.click("#tab-proj")
+    assert p.locator(".pj").count() == 1 and not p.locator(".mv").count()
+
+
+def test_move_projects_with_a_finger(browser):
+    context = browser.new_context(viewport={"width": 390, "height": 800}, has_touch=True, is_mobile=True)
+    p = context.new_page()
+    p.on("pageerror", lambda e: errors.append(str(e)))
+    p.goto(PAGE)
+    p.wait_for_timeout(300)
+    p.click("#tab-proj")
+    p.wait_for_timeout(200)
+    names = lambda: [n["t"] for n in state(p)["N"] if n["k"] == "project"]
+    a, b, c = names()
+    for o in p.locator(".nm[aria-expanded=true]").all():
+        o.click()
+    box = p.locator(".mv").nth(0).bounding_box()
+    x, y = box["x"] + 20, box["y"] + 20
+    last = p.locator(".pj").nth(1).bounding_box()
+    to = last["y"] + last["height"] - 3
+    cdp = context.new_cdp_session(p)
+    touch = lambda kind, *at: cdp.send("Input.dispatchTouchEvent", {"type": kind, "touchPoints": [{"x": x, "y": n} for n in at]})
+    touch("touchStart", y)
+    for i in range(1, 9):
+        touch("touchMove", y + (to - y) * i / 8)
+        p.wait_for_timeout(20)
+    p.wait_for_timeout(80)
+    touch("touchEnd")
+    p.wait_for_timeout(150)
+    assert names() == [b, a, c], names()
+
+
 def test_bad_backups(browser):
     p = open_page(browser)
     before = state(p)["T"]

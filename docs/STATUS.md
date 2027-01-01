@@ -1,6 +1,6 @@
 # Status
 
-**Version:** 0.27.0. GitHub and the online page have 0.26.0. **Stage:** working prototype, used and adjusted by the owner. Not final.
+**Version:** 0.28.0. GitHub and the online page have 0.26.0. **Stage:** working prototype, used and adjusted by the owner. Not final.
 
 ## Works today
 
@@ -11,6 +11,8 @@
 - A backup file, and export to other calendars.
 
 ## Just finished
+
+On 2027-01-01: a project opens from the cover and the calendar with its own kanban, and projects can be put in order.
 
 On 2026-12-31: weeks divided and named in the year, two small months in the full day, and three icons beside a task to change
 its name, copy it or delete it, with [one rule for changing things](DESIGN.md#changing-things). The day before: the

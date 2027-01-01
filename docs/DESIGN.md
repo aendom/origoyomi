@@ -30,6 +30,8 @@ One rule for the whole planner, so that what is learned in one place works in th
 - **Three icons at most** beside a name, always in this order: pencil, copy, bin.
 - **The line under the text says that it can be written.**
 - **Enter or a click outside keeps it. Escape leaves it as it was.** An empty name is not kept. Undo brings the last one back.
+- **Three lines move a row** up or down its list. They are always the last thing at the right, whether the row is open or closed.
+  A thick line in ink shows where it will land, and Escape leaves it where it was. The arrow keys do the same.
 - **F2** is the pencil of the keyboard.
 - **Touch screens do not show these icons on tasks:** a tap opens the details, with the name at the top and the bin below.
 

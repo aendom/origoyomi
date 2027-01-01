@@ -16,6 +16,7 @@ const ICONS = {
   ok: svgIcon('<path d="M4 10.5l4 4 8-9"/>'),
   x: svgIcon('<path d="M5.5 5.5l9 9M14.5 5.5l-9 9"/>'),
   plus: svgIcon('<path d="M10 4.5v11M4.5 10h11"/>'),
+  move: svgIcon('<path d="M4 6.5h12M4 10h12M4 13.5h12"/>'),
   next: svgIcon('<path d="M4 10h11M11 5.5l4.500 4.500-4.500 4.500"/>'),
   open: svgIcon('<path d="M12 3.500h4.500V8M16.500 3.500L11 9M8 16.500H3.500V12M3.500 16.500L9 11"/>'),
   map: svgIcon(

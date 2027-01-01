@@ -71,6 +71,9 @@ What has been decided and why, so that it is not discussed again without somethi
 - **A project opens its project** (2027-01-01). For one version, a click on a band reached the month under it, because someone
   new expected the calendar. The owner found it simpler that a project is always a project and a month always a month, and now
   it arrives with the kanban of that project only.
+- **Three lines move a project, open or closed** (2027-01-01). Only on closed projects, people would have to close one to find
+  out. At the left they stood apart from the other icons, without an icon nobody would find it, and six dots were lost on the
+  dotted papers.
 - **One app icon, red.** Letting people choose it was considered and refused: one icon is easier to recognise.
 - **Settings are short pages.** The first page keeps what is used once or must be easy to find: title, language,
   what it opens on, and About. The rest goes in pages of its own, one level deep.

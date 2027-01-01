@@ -40,6 +40,7 @@ Drawings are the exception: strokes go to `ink` and IndexedDB, and have their ow
 | `actions.js` | `actions`: one function for each `data-a` value |
 | `events.js` | Click, input, change, keyboard |
 | `drag.js` | Dragging tasks, hours and project ends |
+| `order.js` | The three lines that change the order of the projects |
 | `pen.js` | Pen, touch and mouse drawing |
 | `map-pointer.js` | Pan, zoom and move on the map |
 | `files.js` | Backups, `readBackup`, calendar export |

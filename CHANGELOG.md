@@ -2,6 +2,11 @@
 
 Versions follow [Semantic Versioning](https://semver.org). Before 1.0, features may change.
 
+## 0.28.0 - 2027-01-01
+
+- Projects can be put in any order. Three lines at the end of a project, open or closed, take it up or down, with the mouse,
+  a finger or the arrow keys. The cover and the year follow the same order. Undo brings it back.
+
 ## 0.27.0 - 2027-01-01
 
 - A click on a project, on the cover or anywhere in the calendar, opens it in Projects with its goals and a kanban of its own

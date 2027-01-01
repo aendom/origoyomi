@@ -47,6 +47,37 @@
     0 0 0 3px var(--bg),
     0 0 0 4px var(--c);
 }
+.mv {
+  cursor: grab;
+  touch-action: none;
+}
+.leaving {
+  opacity: 0.25;
+}
+.lifted {
+  position: fixed;
+  z-index: 30;
+  background: var(--bg);
+  box-shadow:
+    0 0 0 4px var(--bg),
+    0 0 0 5px var(--ink);
+  pointer-events: none;
+}
+.lifted .mv {
+  opacity: 1;
+}
+.lands {
+  position: fixed;
+  z-index: 29;
+  height: 3px;
+  background: var(--ink);
+  pointer-events: none;
+}
+.moving,
+.moving * {
+  cursor: grabbing !important;
+  user-select: none;
+}
 .ph .nm {
   flex: 1;
   font-weight: 700;
