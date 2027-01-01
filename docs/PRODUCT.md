@@ -21,7 +21,8 @@ open source so that anyone can use it and adapt it. It is not a tool for teams.
 - **Cover:** see what there is, from the year to today.
 - **Year and month:** decide what to do and when. Projects are bands across the year.
 - **Week and day:** a log of what happened, more than a schedule.
-- **Projects:** goals and tasks; the kanban holds what is moving now.
+- **Projects:** a project lasts months, a goal is a result with a day, and a task is a step. The project keeps everything; the
+  kanban holds what is moving now.
 - **Map:** think, connect ideas, and note what might happen and what it would affect.
 - **Habits:** mark the day and see the pattern.
 

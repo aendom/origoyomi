@@ -1,12 +1,12 @@
 # Status
 
-**Version:** 0.28.0. GitHub and the online page have 0.26.0. **Stage:** working prototype, used and adjusted by the owner. Not final.
+**Version:** 0.28.0, also on GitHub and on the online page. **Stage:** working prototype, used and adjusted by the owner. Not final.
 
 ## Works today
 
 - **Cover:** the projects of the year, the month, the week and today on one page.
 - **Calendar** from 2027 on: year, month, week and day, and a full day with hours, tasks, notes, drawing and small months.
-- **Projects** with goals and a kanban, a **map** of ideas, and **habits**.
+- **Projects** in any order, with goals that have a day and a kanban; **General** for tasks without one, a **map** of ideas, and **habits**.
 - Ten palettes, six papers and six languages.
 - **Help** for each area, in the settings.
 - A backup file, and export to other calendars.
@@ -14,7 +14,8 @@
 ## Just finished
 
 On 2027-01-01: a project opens from the cover and the calendar with its own kanban, and projects can be put in order.
-Goals have a day and are closed by their owner, tasks can go back to their project, and General holds those without one.
+Goals have a day and are closed by their owner, tasks can go back to their project, General holds those without one, a task has
+one date instead of three lists, and each area has its help.
 
 On 2026-12-31: weeks divided and named in the year, two small months in the full day, and three icons beside a task to change
 its name, copy it or delete it, with [one rule for changing things](DESIGN.md#changing-things). The day before: the

@@ -31,7 +31,7 @@ What has been decided and why, so that it is not discussed again without somethi
 - **Status by shape, not colour.** Colour already identifies the project.
 - **Pending days are marked by hand.** Marking ⊙ is a choice, so nothing rolls over by itself.
 - **Possibilities live on the map.** They affect ideas and projects instead of having their own section.
-- **Calendars receive a copy.** The `.ics` file has tasks with an hour and goals as week-long events. Other tasks
+- **Calendars receive a copy.** The `.ics` file has tasks with an hour and goals as whole-day events. Other tasks
   stay out, and the kanban, map and drawings have no place in a calendar.
 - **The name is Origoyomi,** after 折暦, the folded calendars of old Japan, because the year unfolds into months,
   weeks and days. It does not use the Hobonichi name, a registered trademark.

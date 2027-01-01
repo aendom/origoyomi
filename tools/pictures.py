@@ -68,6 +68,12 @@ def screens(browser, tmp, prepare):
     page.wait_for_timeout(700)
     page.screenshot(path=tmp / "s.png")
     save(Image.open(tmp / "s.png"), "day.png")
+    for c in ("#tab-proj", "#gear", "#set-help"):
+        page.click(c)
+    page.mouse.move(700, 20)
+    page.wait_for_timeout(400)
+    page.screenshot(path=tmp / "s.png")
+    save(Image.open(tmp / "s.png"), "help.png")
 
 
 class Film:
@@ -185,7 +191,7 @@ def unfolding(browser, tmp, prepare):
 
 
 def kanban(browser, tmp, prepare):
-    """Two tasks reach Done, and the goal they belong to completes itself."""
+    """Two tasks reach Done, and a click marks the goal they belong to as reached."""
     page = open_page(browser, prepare=prepare)
     page.click("#tab-proj")
     page.wait_for_timeout(400)
@@ -227,7 +233,7 @@ def kanban(browser, tmp, prepare):
     drag("Hide the treasure", 2)
     drag("Build the forest", 3)
     drag("Hide the treasure", 3)
-    film.frame(20)
+    film.click('#pj .gb[data-v="g2"]', 2)
     film.save()
 
 

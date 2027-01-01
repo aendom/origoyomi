@@ -30,12 +30,12 @@ the week, and today. Every part leads to its place in the calendar.
 ## Calendar
 
 The year opens into a month, and the month into a week, on one page. Click on another month to look into it, and once more to
-go there.
+go there. A goal stands on its day, before the tasks.
 
 ![The bands of the projects over the year, the days of March and the seven days of week 12](docs/images/year.png)
 
 From there a month, a week and a day open side by side, and nothing you came from leaves the screen. Each project keeps its
-colour at every scale.
+colour at every scale, and a click on one opens it with its goals and its own kanban.
 
 Pass over a task, here or anywhere else, to change its name where it is written, copy it or delete it.
 
@@ -50,10 +50,13 @@ between days and a page to draw on: pen pressure, three colours, three widths, a
 
 ## Projects
 
-Projects have goals, goals have tasks, and tasks move through *Next*, *Doing* and *Done*. When the tasks of a goal are
-done, the goal completes itself. Shapes show progress; colour always means the project.
+A project lasts months, a goal is a result with its day, and tasks are the steps to it. A project keeps everything, also
+what can wait; an arrow sends a task to the kanban when its time comes, and another brings it back. There it moves through
+*Next*, *Doing* and *Done*. You decide when a goal is reached. Tasks without a project wait in *General*.
 
-![Two tasks are dragged to Done and the goal of the project completes itself](docs/images/kanban.gif)
+Shapes show progress; colour always means the project.
+
+![Two tasks are dragged to Done, and then a click on the diamond of their goal marks it as reached](docs/images/kanban.gif)
 
 ## Map
 
@@ -86,6 +89,12 @@ Mark each day and see the month as bands, or the year week by week.
 | **Hours** | 24, 12 with AM and PM, or 12 with a sun and a moon |
 | **Today** | The number or the whole row |
 | **Weekend** | No shade, soft Saturday or both days |
+
+## Help
+
+Settings has a short guide to each part, drawn with its own symbols: what they mean, and why it works that way.
+
+![The help of the projects, beside the projects themselves](docs/images/help.png)
 
 ## On a phone
 
